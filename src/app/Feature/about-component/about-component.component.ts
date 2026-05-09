@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { AdminService } from '../../shared/services/admin/admin.service';
 import { PdfFile } from '../../shared/models/admin/admin.models';
+import { PdfService } from '../../shared/services/pdf/pdf.service';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-about-component',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './about-component.component.html',
   styleUrl: './about-component.component.css',
 })
@@ -33,11 +34,11 @@ export class AboutComponentComponent implements OnInit {
 
   constructor(
     private sanitizer: DomSanitizer,
-    private adminService: AdminService
+    private pdfService: PdfService
   ) {}
 
   ngOnInit(): void {
-    this.adminService.getPdfFiles().subscribe((pdfs) => {
+    this.pdfService.getPdfs().subscribe((pdfs) => {
       this.pdfFiles = pdfs;
       this.products = pdfs.map((pdf, i) => ({
         id: i + 1,

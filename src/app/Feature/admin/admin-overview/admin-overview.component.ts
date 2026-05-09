@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AdminService } from '../../../shared/services/admin/admin.service';
+import { CategoryService } from '../../../shared/services/category/category.service';
+import { ProductService } from '../../../shared/services/product/product.service';
+import { NewsService } from '../../../shared/services/news/news.service';
+import { PdfService } from '../../../shared/services/pdf/pdf.service';
 
 @Component({
   selector: 'app-admin-overview',
@@ -17,23 +20,28 @@ export class AdminOverviewComponent implements OnInit {
     pdfs: 0,
   };
 
-  constructor(private adminService: AdminService) {}
+  constructor(
+    private categoryService: CategoryService,
+    private productService: ProductService,
+    private newsService: NewsService,
+    private pdfService: PdfService
+  ) {}
 
   ngOnInit(): void {
     this.loadStats();
   }
 
   loadStats(): void {
-    this.adminService.getCategories().subscribe((cats) => {
+    this.categoryService.getCategories().subscribe((cats) => {
       this.stats.categories = cats.length;
     });
-    this.adminService.getProducts().subscribe((prods) => {
+    this.productService.getProducts().subscribe((prods) => {
       this.stats.products = prods.length;
     });
-    this.adminService.getNewsArticles().subscribe((news) => {
+    this.newsService.getNews().subscribe((news) => {
       this.stats.news = news.length;
     });
-    this.adminService.getPdfFiles().subscribe((pdfs) => {
+    this.pdfService.getPdfs().subscribe((pdfs) => {
       this.stats.pdfs = pdfs.length;
     });
   }

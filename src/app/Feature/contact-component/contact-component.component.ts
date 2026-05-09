@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ContentService } from '../../shared/services/content/content.service';
 import { ContactMailService } from '../../shared/services/contact-mail/contact-mail.service';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 interface ContactInfo {
   address: string;
@@ -12,7 +13,7 @@ interface ContactInfo {
 
 @Component({
   selector: 'app-contact-component',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './contact-component.component.html',
   styleUrls: ['./contact-component.component.css'],
 })

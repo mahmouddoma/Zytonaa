@@ -1,0 +1,276 @@
+import { CommonModule } from '@angular/common';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  NgZone,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import {
+  LiveEditRecord,
+  LiveEditType,
+  LiveEditorService,
+} from '../../../shared/services/live-editor/live-editor.service';
+
+interface SelectedEditable {
+  selector: string;
+  label: string;
+  type: LiveEditType;
+  value: string;
+}
+
+@Component({
+  selector: 'app-admin-live-editor',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './admin-live-editor.component.html',
+  styleUrl: './admin-live-editor.component.css',
+})
+export class AdminLiveEditorComponent implements OnInit {
+  @ViewChild('previewFrame') previewFrame?: ElementRef<HTMLIFrameElement>;
+
+  routes = [
+    { label: 'Home', path: '/' },
+    { label: 'About', path: '/about' },
+    { label: 'Products', path: '/products' },
+    { label: 'News', path: '/news' },
+    { label: 'Contact', path: '/contact' },
+  ];
+
+  selectedRoute = '/';
+  previewUrl = '/';
+  safePreviewUrl: SafeResourceUrl;
+  selected: SelectedEditable | null = null;
+  routeEdits: LiveEditRecord[] = [];
+  statusMessage = '';
+
+  constructor(
+    private liveEditorService: LiveEditorService,
+    private sanitizer: DomSanitizer,
+    private zone: NgZone,
+    private cdr: ChangeDetectorRef
+  ) {
+    this.safePreviewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.previewUrl);
+  }
+
+  ngOnInit(): void {
+    this.loadRouteEdits();
+  }
+
+  changeRoute(): void {
+    this.previewUrl = this.selectedRoute;
+    this.safePreviewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.previewUrl);
+    this.selected = null;
+    this.loadRouteEdits();
+  }
+
+  onFrameLoad(): void {
+    const frame = this.previewFrame?.nativeElement;
+    const doc = frame?.contentDocument;
+    if (!doc) return;
+
+    this.liveEditorService.applyToDocument(doc, this.selectedRoute);
+    this.injectEditorStyles(doc);
+
+    const selectionHandler = (event: Event) => this.handleFrameSelection(event);
+    doc.addEventListener('pointerdown', selectionHandler, true);
+    doc.addEventListener('click', selectionHandler, true);
+  }
+
+  saveSelected(): void {
+    if (!this.selected) return;
+
+    this.liveEditorService.save({
+      route: this.selectedRoute,
+      selector: this.selected.selector,
+      type: this.selected.type,
+      value: this.selected.value,
+      label: this.selected.label,
+    });
+
+    this.applySelectedToFrame();
+    this.loadRouteEdits();
+    this.statusMessage = 'Saved';
+  }
+
+  editRecord(record: LiveEditRecord): void {
+    this.selected = {
+      selector: record.selector,
+      label: record.label,
+      type: record.type,
+      value: record.value,
+    };
+  }
+
+  deleteRecord(record: LiveEditRecord): void {
+    this.liveEditorService.delete(record.id);
+    this.loadRouteEdits();
+    this.reloadFrame();
+  }
+
+  clearRoute(): void {
+    if (!confirm('Delete all edits for this page?')) return;
+    this.liveEditorService.clearRoute(this.selectedRoute);
+    this.loadRouteEdits();
+    this.reloadFrame();
+  }
+
+  onImageSelect(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file || !this.selected) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.zone.run(() => {
+        if (this.selected) {
+          this.selected.value = String(reader.result);
+          this.cdr.detectChanges();
+        }
+      });
+    };
+    reader.readAsDataURL(file);
+  }
+
+  private loadRouteEdits(): void {
+    this.routeEdits = this.liveEditorService.getByRoute(this.selectedRoute);
+  }
+
+  private selectElement(element: HTMLElement): void {
+    const selector = this.getSelector(element);
+    const existing = this.routeEdits.find((edit) => edit.selector === selector);
+    const isImage = this.isImageElement(element);
+
+    this.selected = {
+      selector,
+      label: this.createLabel(element),
+      type: isImage ? 'image' : 'text',
+      value:
+        existing?.value ??
+        (isImage
+          ? element.getAttribute('src') || ''
+          : element.textContent?.trim() ?? ''),
+    };
+
+    this.highlightElement(element);
+    this.statusMessage = '';
+    this.cdr.detectChanges();
+  }
+
+  private handleFrameSelection(event: Event): void {
+    const target = event.target;
+    if (!this.isElementLike(target)) return;
+
+    const editable = this.findEditableElement(target);
+    if (!editable) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.zone.run(() => {
+      this.selectElement(editable);
+      setTimeout(() => this.cdr.detectChanges());
+    });
+  }
+
+  private findEditableElement(target: Element): HTMLElement | null {
+    const element = target.closest('img, h1, h2, h3, h4, h5, h6, p, span, a, button, li, label');
+    return element ? (element as HTMLElement) : null;
+  }
+
+  private applySelectedToFrame(): void {
+    const doc = this.previewFrame?.nativeElement.contentDocument;
+    if (!doc || !this.selected) return;
+
+    const element = doc.querySelector(this.selected.selector) as HTMLElement | null;
+    if (!element) return;
+
+    if (this.selected.type === 'image' && this.isImageElement(element)) {
+      element.setAttribute('src', this.selected.value);
+    } else {
+      element.textContent = this.selected.value;
+    }
+  }
+
+  private reloadFrame(): void {
+    const frame = this.previewFrame?.nativeElement;
+    if (frame) {
+      frame.src = this.previewUrl;
+    }
+  }
+
+  private injectEditorStyles(doc: Document): void {
+    if (doc.getElementById('zytonaa-live-editor-style')) return;
+
+    const style = doc.createElement('style');
+    style.id = 'zytonaa-live-editor-style';
+    style.textContent = `
+      img:hover, h1:hover, h2:hover, h3:hover, h4:hover, h5:hover, h6:hover,
+      p:hover, span:hover, a:hover, button:hover, li:hover, label:hover {
+        outline: 2px solid #f8a116 !important;
+        outline-offset: 3px !important;
+        cursor: pointer !important;
+      }
+      .zytonaa-live-selected {
+        outline: 3px solid #2ea35f !important;
+        outline-offset: 4px !important;
+      }
+    `;
+    doc.head.appendChild(style);
+  }
+
+  private highlightElement(element: HTMLElement): void {
+    const doc = element.ownerDocument;
+    doc
+      .querySelectorAll('.zytonaa-live-selected')
+      .forEach((item) => item.classList.remove('zytonaa-live-selected'));
+    element.classList.add('zytonaa-live-selected');
+  }
+
+  private getSelector(element: HTMLElement): string {
+    const parts: string[] = [];
+    let current: HTMLElement | null = element;
+
+    while (current && current.tagName.toLowerCase() !== 'html') {
+      const tag = current.tagName.toLowerCase();
+      const parent: HTMLElement | null = current.parentElement;
+      let part = tag;
+
+      if (parent) {
+        const children = Array.from(parent.children) as Element[];
+        const sameTagSiblings = children.filter(
+          (child: Element) => child.tagName.toLowerCase() === tag
+        );
+        const index = sameTagSiblings.indexOf(current) + 1;
+        part += `:nth-of-type(${index})`;
+      }
+
+      parts.unshift(part);
+
+      if (tag === 'app-root') break;
+      current = parent;
+    }
+
+    return parts.join(' > ');
+  }
+
+  private createLabel(element: HTMLElement): string {
+    if (this.isImageElement(element)) {
+      return element.getAttribute('alt') || 'Image';
+    }
+
+    const text = element.textContent?.trim().replace(/\s+/g, ' ') || element.tagName;
+    return text.length > 60 ? `${text.slice(0, 60)}...` : text;
+  }
+
+  private isElementLike(value: EventTarget | null): value is Element {
+    return !!value && typeof (value as Element).closest === 'function';
+  }
+
+  private isImageElement(element: Element): boolean {
+    return element.tagName.toLowerCase() === 'img';
+  }
+}

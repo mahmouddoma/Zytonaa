@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: radial-gradient(circle at 30% 10%, #234239 0%, #101815 55%);
   padding: 20px;
   direction: rtl;
 }
@@ -76,8 +76,8 @@
 }
 
 .form-input:focus {
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #2ea35f;
+  box-shadow: 0 0 0 3px rgba(46, 163, 95, 0.12);
 }
 
 .password-input-wrapper {
@@ -133,7 +133,7 @@
 }
 
 .login-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2ea35f 0%, #1f7a47 100%);
   color: white;
   padding: 14px;
   border: none;
@@ -147,7 +147,7 @@
 
 .login-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8px 20px rgba(46, 163, 95, 0.35);
 }
 
 .login-btn:active {
@@ -159,4 +159,24 @@
   text-align: center;
   color: #999;
   font-size: 13px;
+}
+
+.secondary-btn {
+  background: #eef5f2;
+  color: #1f342b;
+  padding: 12px;
+  border: 1px solid #d9e7e1;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dev-otp {
+  background: #eef8f2;
+  border: 1px solid #c7e8d4;
+  border-radius: 10px;
+  color: #1b5f38;
+  padding: 12px;
+  text-align: center;
 }

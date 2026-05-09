@@ -1,46 +1,35 @@
 <div class="container container-narrow">
-    <!-- Hero -->
     <section class="hero mb-5">
         <div class="hero-content text-white">
-            <span class="badge badge-accent mb-3 d-inline-block">زراعتك أجود مع زيتونة</span>
+            <span class="badge badge-accent mb-3 d-inline-block">{{ 'homeBadge' | tr }}</span>
 
             <h1 class="fw-bold mb-3 mb-md-4 hero-title">
-                حلول أسمدة ذكية
-                <br class="d-none d-md-block">
-                لصحة التربة وجودة المحصول
+                {{ 'homeHeroTitle' | tr }}
             </h1>
 
             <p class="lead mb-4 hero-subtitle">
-                نوفّر منتجات وأساليب تغذية نباتية مستدامة، مدعومة بخبرة ميدانية وفريق دعم فني متخصص.
+                {{ 'homeHeroSubtitle' | tr }}
             </p>
 
             <div class="d-flex flex-column flex-sm-row gap-3 gap-md-3 hero-actions">
                 <a routerLink="/products" class="btn btn-brand btn-lg px-4 py-3">
-                    <i class="bi bi-box-seam me-2"></i>تصفح المنتجات
+                    <i class="bi bi-box-seam me-2"></i>{{ 'browseProducts' | tr }}
                 </a>
                 <a routerLink="/contact" class="btn btn-outline-light btn-lg px-4 py-3">
-                    <i class="bi bi-chat-dots me-2"></i>تواصل معنا
+                    <i class="bi bi-chat-dots me-2"></i>{{ 'contact' | tr }}
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Categories Grid -->
     <section class="categories-section my-5">
         <div class="row g-4 align-items-center">
-            <!-- Text Content (Right in RTL) -->
             <div class="col-lg-5 order-lg-last">
-                <h2 class="section-title mb-4">زيتونة للكيماويات والحلول الزراعية</h2>
-                <p class="lead-muted mb-4">
-                    نقدم مجموعة وفيرة من المنتجات الزراعية التي تتضمن المبيدات الحشرية والمبيدات الفطرية ومبيدات الحشائش
-                    ومبيدات النيماتودا، وكذلك أكثر من 100 منتج من الأسمدة والصحة العامة.
-                </p>
-                <p class="lead-muted">
-                    نعمل مع كبرى الشركات العالمية لتقديم أفضل التكنولوجيا الزراعية في السوق المصري.
-                </p>
+                <h2 class="section-title mb-4">{{ 'homeIntroTitle' | tr }}</h2>
+                <p class="lead-muted mb-4">{{ 'homeIntroP1' | tr }}</p>
+                <p class="lead-muted">{{ 'homeIntroP2' | tr }}</p>
             </div>
 
-            <!-- Bento Grid (Left in RTL) -->
             <div class="col-lg-7 order-lg-first">
                 <div class="bento-grid">
                     <a routerLink="/products" class="bento-item" [class.wide]="cat.size === 'large'"
@@ -54,97 +43,68 @@
         </div>
     </section>
 
-    <!-- What we serve -->
     <section class="my-5 services-section">
-        <h2 class="section-title text-center">خدماتنا للمزارع والموزعين</h2>
+        <h2 class="section-title text-center">{{ 'servicesTitle' | tr }}</h2>
         <p class="lead-muted mb-5 section-subtitle text-center mx-auto">
-            نقدم حلولاً متكاملة لتحسين الإنتاج الزراعي من خلال تركيبات أسمدة عالية الجودة ودعم فني متخصص
+            {{ 'servicesSubtitle' | tr }}
         </p>
 
         <div class="row g-4 services-grid">
-            <!-- Service 1 -->
             <div class="col-12 col-md-6 service-item" style="--item-delay: 0.1s;">
                 <article class="service-card">
-                    <div class="service-icon">
-                        <i class="bi bi-boxes"></i>
-                    </div>
+                    <div class="service-icon"><i class="bi bi-boxes"></i></div>
                     <div class="service-content">
-                        <h3 class="service-title">توريد أسمدة ومخصبات</h3>
-                        <p class="service-desc">
-                            نوفر مجموعة واسعة من الأسمدة العضوية والكيميائية والمخصبات الزراعية عالية الجودة.
-                            منتجاتنا معتمدة ومطابقة للمواصفات العالمية لضمان أفضل النتائج لمحاصيلك.
-                            نلتزم بالتوريد السريع والمستمر لضمان عدم انقطاع احتياجاتك الزراعية.
-                        </p>
+                        <h3 class="service-title">{{ 'service1Title' | tr }}</h3>
+                        <p class="service-desc">{{ 'service1Desc' | tr }}</p>
                         <ul class="service-features">
-                            <li><i class="bi bi-check-circle-fill"></i> منتجات معتمدة ومضمونة</li>
-                            <li><i class="bi bi-check-circle-fill"></i> توريد سريع ومستمر</li>
-                            <li><i class="bi bi-check-circle-fill"></i> أسعار تنافسية</li>
+                            <li><i class="bi bi-check-circle-fill"></i>{{ 'certifiedProducts' | tr }}</li>
+                            <li><i class="bi bi-check-circle-fill"></i>{{ 'fastSupply' | tr }}</li>
+                            <li><i class="bi bi-check-circle-fill"></i>{{ 'competitivePrices' | tr }}</li>
                         </ul>
                     </div>
                 </article>
             </div>
 
-            <!-- Service 2 -->
             <div class="col-12 col-md-6 service-item" style="--item-delay: 0.2s;">
                 <article class="service-card">
-                    <div class="service-icon">
-                        <i class="bi bi-clipboard-data"></i>
-                    </div>
+                    <div class="service-icon"><i class="bi bi-clipboard-data"></i></div>
                     <div class="service-content">
-                        <h3 class="service-title">خطط تغذية نباتية متكاملة</h3>
-                        <p class="service-desc">
-                            نصمم برامج تسميد مخصصة بناءً على تحليل دقيق لنوع التربة والمحصول والظروف المناخية.
-                            خططنا تضمن التوازن الأمثل للعناصر الغذائية في كل مرحلة من مراحل النمو،
-                            مما يحقق أقصى إنتاجية بأقل تكلفة ممكنة.
-                        </p>
+                        <h3 class="service-title">{{ 'service2Title' | tr }}</h3>
+                        <p class="service-desc">{{ 'service2Desc' | tr }}</p>
                         <ul class="service-features">
-                            <li><i class="bi bi-check-circle-fill"></i> تحليل شامل للتربة</li>
-                            <li><i class="bi bi-check-circle-fill"></i> برامج مخصصة لكل محصول</li>
-                            <li><i class="bi bi-check-circle-fill"></i> متابعة دورية</li>
+                            <li><i class="bi bi-check-circle-fill"></i>{{ 'soilAnalysis' | tr }}</li>
+                            <li><i class="bi bi-check-circle-fill"></i>{{ 'customPrograms' | tr }}</li>
+                            <li><i class="bi bi-check-circle-fill"></i>{{ 'regularFollowup' | tr }}</li>
                         </ul>
                     </div>
                 </article>
             </div>
 
-            <!-- Service 3 -->
             <div class="col-12 col-md-6 service-item" style="--item-delay: 0.3s;">
                 <article class="service-card">
-                    <div class="service-icon">
-                        <i class="bi bi-headset"></i>
-                    </div>
+                    <div class="service-icon"><i class="bi bi-headset"></i></div>
                     <div class="service-content">
-                        <h3 class="service-title">خدمات الدعم الفني والاستشارات</h3>
-                        <p class="service-desc">
-                            فريقنا من المهندسين الزراعيين المتخصصين متاح دائماً لتقديم المشورة والدعم الفني.
-                            نساعدك في حل المشاكل الزراعية، تحسين جودة المحصول، وتطوير استراتيجيات الإنتاج.
-                            الاستشارات متاحة ميدانياً وعن بُعد لضمان استجابة سريعة.
-                        </p>
+                        <h3 class="service-title">{{ 'service3Title' | tr }}</h3>
+                        <p class="service-desc">{{ 'service3Desc' | tr }}</p>
                         <ul class="service-features">
-                            <li><i class="bi bi-check-circle-fill"></i> استشارات مجانية</li>
-                            <li><i class="bi bi-check-circle-fill"></i> زيارات ميدانية</li>
-                            <li><i class="bi bi-check-circle-fill"></i> دعم فني على مدار الساعة</li>
+                            <li><i class="bi bi-check-circle-fill"></i>{{ 'freeConsulting' | tr }}</li>
+                            <li><i class="bi bi-check-circle-fill"></i>{{ 'fieldVisits' | tr }}</li>
+                            <li><i class="bi bi-check-circle-fill"></i>{{ 'support247' | tr }}</li>
                         </ul>
                     </div>
                 </article>
             </div>
 
-            <!-- Service 4 -->
             <div class="col-12 col-md-6 service-item" style="--item-delay: 0.4s;">
                 <article class="service-card">
-                    <div class="service-icon">
-                        <i class="bi bi-globe2"></i>
-                    </div>
+                    <div class="service-icon"><i class="bi bi-globe2"></i></div>
                     <div class="service-content">
-                        <h3 class="service-title">توصيات بيئية واستدامة</h3>
-                        <p class="service-desc">
-                            نلتزم بتقديم حلول زراعية صديقة للبيئة تحافظ على صحة التربة والموارد الطبيعية.
-                            نوفر استشارات متخصصة في الزراعة العضوية، إدارة النفايات الزراعية،
-                            وتقنيات الري الذكي لتحقيق إنتاج مستدام وآمن.
-                        </p>
+                        <h3 class="service-title">{{ 'service4Title' | tr }}</h3>
+                        <p class="service-desc">{{ 'service4Desc' | tr }}</p>
                         <ul class="service-features">
-                            <li><i class="bi bi-check-circle-fill"></i> حلول صديقة للبيئة</li>
-                            <li><i class="bi bi-check-circle-fill"></i> إدارة موارد مستدامة</li>
-                            <li><i class="bi bi-check-circle-fill"></i> شهادات عضوية</li>
+                            <li><i class="bi bi-check-circle-fill"></i>{{ 'ecoSolutions' | tr }}</li>
+                            <li><i class="bi bi-check-circle-fill"></i>{{ 'sustainableResources' | tr }}</li>
+                            <li><i class="bi bi-check-circle-fill"></i>{{ 'organicCertificates' | tr }}</li>
                         </ul>
                     </div>
                 </article>
@@ -152,41 +112,30 @@
         </div>
     </section>
 
-    <!-- CTA Section -->
     <section class="my-5 py-5 cta-section">
         <div class="container">
             <div class="row g-4">
-                <!-- Sales Card -->
                 <div class="col-md-6">
                     <div class="cta-card sales-card">
                         <div class="cta-content">
-                            <div class="icon-wrapper mb-3">
-                                <i class="bi bi-bag-check-fill"></i>
-                            </div>
-                            <h3 class="cta-title">ابدأ موسمك بقوة</h3>
-                            <p class="cta-desc">
-                                اكتشف تشكيلة واسعة من الأسمدة والمبيدات المتخصصة لضمان أفضل إنتاجية لمحصولك.
-                            </p>
+                            <div class="icon-wrapper mb-3"><i class="bi bi-bag-check-fill"></i></div>
+                            <h3 class="cta-title">{{ 'ctaSalesTitle' | tr }}</h3>
+                            <p class="cta-desc">{{ 'ctaSalesDesc' | tr }}</p>
                             <a routerLink="/products" class="btn btn-primary cta-btn">
-                                تصفح المنتجات <i class="bi bi-arrow-left ms-2"></i>
+                                {{ 'browseProducts' | tr }} <i class="bi bi-arrow-left ms-2"></i>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Support Card -->
                 <div class="col-md-6">
                     <div class="cta-card support-card">
                         <div class="cta-content">
-                            <div class="icon-wrapper mb-3">
-                                <i class="bi bi-headset"></i>
-                            </div>
-                            <h3 class="cta-title">دعم فني متخصص</h3>
-                            <p class="cta-desc">
-                                فريق من المهندسين الزراعيين جاهز للرد على استفساراتك وتقديم جداول تسميد مخصصة.
-                            </p>
+                            <div class="icon-wrapper mb-3"><i class="bi bi-headset"></i></div>
+                            <h3 class="cta-title">{{ 'ctaSupportTitle' | tr }}</h3>
+                            <p class="cta-desc">{{ 'ctaSupportDesc' | tr }}</p>
                             <a routerLink="/contact" class="btn btn-outline-light cta-btn glass-btn">
-                                تواصل معنا <i class="bi bi-whatsapp ms-2"></i>
+                                {{ 'contact' | tr }} <i class="bi bi-whatsapp ms-2"></i>
                             </a>
                         </div>
                     </div>

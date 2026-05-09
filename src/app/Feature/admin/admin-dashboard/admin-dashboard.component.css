@@ -1,18 +1,19 @@
 .admin-container {
   display: flex;
   min-height: 100vh;
-  background: #f5f7fa;
+  background: var(--zy-bg-radial);
+  color: var(--zy-text);
   direction: rtl;
 }
 
 /* ========== Sidebar ========== */
 .sidebar {
   width: 280px;
-  background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
-  color: white;
+  background: linear-gradient(180deg, rgba(15, 20, 18, 0.98), rgba(26, 36, 33, 0.96));
+  color: var(--zy-text);
   display: flex;
   flex-direction: column;
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  box-shadow: -10px 0 30px var(--zy-shadow);
   transition: all 0.3s ease;
   position: fixed;
   right: 0;
@@ -27,7 +28,7 @@
 
 .sidebar-header {
   padding: 24px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--zy-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -42,7 +43,7 @@
 .close-btn {
   background: transparent;
   border: none;
-  color: white;
+  color: var(--zy-text);
   cursor: pointer;
   padding: 8px;
   border-radius: 8px;
@@ -51,7 +52,7 @@
 }
 
 .close-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--zy-surface-soft);
 }
 
 .sidebar-nav {
@@ -65,7 +66,7 @@
   align-items: center;
   gap: 12px;
   padding: 14px 20px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--zy-muted);
   text-decoration: none;
   transition: all 0.2s;
   margin: 4px 12px;
@@ -74,14 +75,14 @@
 }
 
 .nav-item:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
+  background: var(--zy-surface-soft);
+  color: var(--zy-heading);
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  background: linear-gradient(135deg, var(--zy-primary), var(--zy-accent));
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(46, 163, 95, 0.26);
 }
 
 .nav-item svg {
@@ -90,7 +91,7 @@
 
 .sidebar-footer {
   padding: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--zy-border);
 }
 
 .logout-btn {
@@ -100,9 +101,9 @@
   justify-content: center;
   gap: 12px;
   padding: 12px;
-  background: rgba(231, 76, 60, 0.2);
-  border: 1px solid rgba(231, 76, 60, 0.4);
-  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.12);
+  border: 1px solid rgba(231, 76, 60, 0.35);
+  color: var(--zy-danger);
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.2s;
@@ -129,9 +130,9 @@
 }
 
 .top-bar {
-  background: white;
+  background: color-mix(in srgb, var(--zy-surface) 92%, transparent);
   padding: 20px 30px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 28px var(--zy-shadow);
   display: flex;
   align-items: center;
   gap: 20px;
@@ -143,14 +144,14 @@
 .top-bar h1 {
   font-size: 24px;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--zy-heading);
   margin: 0;
 }
 
 .menu-btn {
   background: transparent;
   border: none;
-  color: #2c3e50;
+  color: var(--zy-heading);
   cursor: pointer;
   padding: 8px;
   border-radius: 8px;
@@ -159,7 +160,7 @@
 }
 
 .menu-btn:hover {
-  background: #f0f0f0;
+  background: var(--zy-surface-soft);
 }
 
 .spacer {
@@ -170,6 +171,61 @@
   flex: 1;
   padding: 30px;
   overflow-y: auto;
+  color: var(--zy-text);
+}
+
+body.theme-light .sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #eef7f1 100%);
+  border-left: 1px solid var(--zy-border);
+  color: var(--zy-text);
+  box-shadow: -12px 0 34px rgba(23, 54, 36, 0.12);
+}
+
+body.theme-light .sidebar-header {
+  border-bottom-color: rgba(16, 32, 24, 0.12);
+}
+
+body.theme-light .sidebar-header h2 {
+  color: var(--zy-heading);
+}
+
+body.theme-light .close-btn {
+  color: var(--zy-heading);
+}
+
+body.theme-light .close-btn:hover {
+  background: rgba(35, 136, 79, 0.08);
+}
+
+body.theme-light .nav-item {
+  color: #42574d;
+}
+
+body.theme-light .nav-item:hover {
+  background: rgba(35, 136, 79, 0.08);
+  color: #102018;
+}
+
+body.theme-light .nav-item.active {
+  background: linear-gradient(135deg, #23884f, #d18a13);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(35, 136, 79, 0.22);
+}
+
+body.theme-light .sidebar-footer {
+  border-top-color: rgba(16, 32, 24, 0.12);
+}
+
+body.theme-light .logout-btn {
+  background: #fff4f2;
+  border-color: rgba(180, 35, 24, 0.28);
+  color: #b42318;
+}
+
+body.theme-light .logout-btn:hover {
+  background: #b42318;
+  border-color: #b42318;
+  color: #fff;
 }
 
 /* ========== Responsive ========== */

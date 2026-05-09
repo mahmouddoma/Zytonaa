@@ -106,6 +106,22 @@ export const routes: Routes = [
           ),
         title: 'إدارة المعلومات — لوحة التحكم',
       },
+      {
+        path: 'pages',
+        loadComponent: () =>
+          import(
+            './Feature/admin/admin-page-content/admin-page-content.component'
+          ).then((m) => m.AdminPageContentComponent),
+        title: 'Page Content - Admin',
+      },
+      {
+        path: 'live-editor',
+        loadComponent: () =>
+          import(
+            './Feature/admin/admin-live-editor/admin-live-editor.component'
+          ).then((m) => m.AdminLiveEditorComponent),
+        title: 'Live Editor - Admin',
+      },
     ],
   },
   { path: '**', redirectTo: '' },

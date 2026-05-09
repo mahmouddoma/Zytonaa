@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../shared/services/auth/auth.service';
-import { LoginRequest } from '../../../shared/models/auth/auth.models';
 
 @Component({
   selector: 'app-admin-login',
@@ -14,49 +13,52 @@ import { LoginRequest } from '../../../shared/models/auth/auth.models';
 })
 export class AdminLoginComponent {
   email = '';
-  password = '';
+  otp = '';
   errorMessage = '';
-  showPassword = false;
   isLoading = false;
+  otpSent = false;
+  devOtp = '';
 
   constructor(private authService: AuthService, private router: Router) {}
 
-  togglePasswordVisibility(): void {
-    this.showPassword = !this.showPassword;
-  }
-
-  onSubmit(): void {
+  sendOtp(): void {
     this.errorMessage = '';
     this.isLoading = true;
 
-    if (!this.email || !this.password) {
-      this.errorMessage = 'الرجاء إدخال البريد الإلكتروني وكلمة المرور';
+    if (!this.email) {
+      this.errorMessage = 'Please enter your admin email.';
       this.isLoading = false;
       return;
     }
 
-    const loginData: LoginRequest = {
-      email: this.email,
-      password: this.password,
-    };
-
-    this.authService.login(loginData).subscribe({
+    this.authService.requestOtp(this.email).subscribe({
       next: (response) => {
         this.isLoading = false;
-        if (response.requiresPasswordChange) {
-          // Navigate to password change page
-          this.router.navigate(['/admin/change-password']);
-        } else {
-          // Navigate to admin dashboard
-          this.router.navigate(['/admin']);
-        }
+        this.otpSent = true;
+        this.devOtp = response.code;
       },
       error: (err) => {
-        console.error('Login error:', err);
+        console.error('OTP error:', err);
         this.isLoading = false;
-        this.errorMessage = 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
-        this.password = '';
+        this.errorMessage = 'Could not create OTP. Try again.';
       },
     });
+  }
+
+  onSubmit(): void {
+    this.errorMessage = '';
+
+    if (!this.otpSent) {
+      this.sendOtp();
+      return;
+    }
+
+    if (!this.authService.verifyOtp(this.email, this.otp)) {
+      this.errorMessage = 'Invalid or expired OTP.';
+      this.otp = '';
+      return;
+    }
+
+    this.router.navigate(['/admin']);
   }
 }

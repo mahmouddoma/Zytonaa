@@ -1,47 +1,41 @@
 <div class="login-container">
   <div class="login-card">
     <div class="login-header">
-      <h1>لوحة تحكم المدير</h1>
-      <p>تسجيل الدخول</p>
+      <h1>Admin Dashboard</h1>
+      <p>Login with email OTP</p>
     </div>
 
     <form (ngSubmit)="onSubmit()" class="login-form">
       <div class="form-group">
-        <label for="email">البريد الإلكتروني</label>
+        <label for="email">Email</label>
         <input
           type="email"
           id="email"
           [(ngModel)]="email"
           name="email"
-          placeholder="أدخل البريد الإلكتروني"
+          placeholder="admin@example.com"
           class="form-input"
+          [disabled]="isLoading || otpSent"
+        />
+      </div>
+
+      <div class="form-group" *ngIf="otpSent">
+        <label for="otp">OTP</label>
+        <input
+          type="text"
+          id="otp"
+          [(ngModel)]="otp"
+          name="otp"
+          placeholder="6 digit code"
+          class="form-input"
+          maxlength="6"
+          inputmode="numeric"
           [disabled]="isLoading"
         />
       </div>
 
-      <div class="form-group">
-        <label for="password">كلمة المرور</label>
-        <div class="password-input-wrapper">
-          <input
-            [type]="showPassword ? 'text' : 'password'"
-            id="password"
-            [(ngModel)]="password"
-            name="password"
-            placeholder="أدخل كلمة المرور"
-            class="form-input"
-            [disabled]="isLoading"
-          />
-          <button
-            type="button"
-            class="toggle-password"
-            (click)="togglePasswordVisibility()"
-            [disabled]="isLoading"
-            tabindex="-1"
-          >
-            <span *ngIf="!showPassword">👁️</span>
-            <span *ngIf="showPassword">👁️‍🗨️</span>
-          </button>
-        </div>
+      <div class="dev-otp" *ngIf="otpSent && devOtp">
+        Development OTP: <strong>{{ devOtp }}</strong>
       </div>
 
       <div class="error-message" *ngIf="errorMessage">
@@ -49,13 +43,23 @@
       </div>
 
       <button type="submit" class="login-btn" [disabled]="isLoading">
-        <span *ngIf="!isLoading">دخول</span>
-        <span *ngIf="isLoading">جاري تسجيل الدخول...</span>
+        <span *ngIf="!isLoading && !otpSent">Send OTP</span>
+        <span *ngIf="!isLoading && otpSent">Verify & Enter</span>
+        <span *ngIf="isLoading">Please wait...</span>
+      </button>
+
+      <button
+        type="button"
+        class="secondary-btn"
+        *ngIf="otpSent"
+        (click)="otpSent = false; otp = ''; devOtp = ''"
+      >
+        Change email
       </button>
     </form>
 
     <div class="login-footer">
-      <p>زيتونة للأسمدة © 2024</p>
+      <p>Zytonaa Admin</p>
     </div>
   </div>
 </div>

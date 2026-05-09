@@ -81,6 +81,7 @@
   box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
   display: inline-flex;
   align-items: center;
+  margin: 0 !important;
 }
 
 .btn-whatsapp:hover {
@@ -93,12 +94,87 @@
   font-size: 1.1rem;
 }
 
+.custom-navbar .container {
+  gap: 1rem;
+}
+
+.navbar-collapse {
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+.tool-btn {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.45rem 0.85rem;
+  transition: all 0.25s ease;
+}
+
+.tool-btn:hover {
+  background: rgba(248, 161, 22, 0.16);
+  border-color: rgba(248, 161, 22, 0.55);
+  color: #ffb84d;
+}
+
+.tool-btn.icon-only {
+  width: 34px;
+  padding-inline: 0;
+}
+
+.btn-admin-login {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff !important;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.5rem 1.1rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  margin: 0 !important;
+}
+
+.btn-admin-login:hover,
+.btn-admin-login.active-admin {
+  background: #f8a116;
+  border-color: #f8a116;
+  color: #111816 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(248, 161, 22, 0.28);
+}
+
+.btn-admin-login i {
+  font-size: 1.05rem;
+}
+
 /* ===== Mobile Toggler ===== */
 .navbar-toggler {
   border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 0.5rem;
   transition: all 0.3s ease;
-  margin-left: 15px;
+  margin-inline-start: auto;
 }
 
 .navbar-toggler:focus {
@@ -112,6 +188,28 @@
 /* ===== Desktop / Default Alignment ===== */
 .navbar-nav {
   align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.main-nav {
+  flex-wrap: nowrap;
+}
+
+.nav-rtl .navbar-brand,
+.nav-rtl .nav-link,
+.nav-rtl .tool-btn,
+.nav-rtl .btn-whatsapp,
+.nav-rtl .btn-admin-login {
+  direction: rtl;
+}
+
+.nav-ltr .navbar-brand,
+.nav-ltr .nav-link,
+.nav-ltr .tool-btn,
+.nav-ltr .btn-whatsapp,
+.nav-ltr .btn-admin-login {
+  direction: ltr;
 }
 
 /* ================== MEDIA QUERIES ================== */
@@ -124,6 +222,8 @@
     margin-top: 1rem;
     border-radius: 12px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    align-items: stretch;
+    gap: 0;
   }
 
   .navbar-nav {
@@ -147,7 +247,36 @@
 
   .btn-whatsapp {
     width: 100%;
+    justify-content: center;
+    font-size: 0.95rem;
+  }
+
+  .header-tools {
+    width: 100%;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 46px;
+  }
+
+  .navbar-actions {
+    width: 100%;
+    margin-inline-start: 0;
     margin-top: 1rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .tool-btn {
+    width: 100%;
+  }
+
+  .tool-btn.icon-only {
+    width: 100%;
+  }
+
+  .btn-admin-login {
+    width: 100%;
     justify-content: center;
     font-size: 0.95rem;
   }
@@ -184,6 +313,11 @@
   }
 
   .btn-whatsapp {
+    padding: 0.45rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-admin-login {
     padding: 0.45rem 1rem;
     font-size: 0.9rem;
   }

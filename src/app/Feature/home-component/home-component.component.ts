@@ -3,10 +3,11 @@ import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CategoryService } from '../../shared/services/category/category.service';
 import { Category } from '../../shared/models/admin/admin.models';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-home-component',
-  imports: [RouterLink, CommonModule],
+  imports: [RouterLink, CommonModule, TranslatePipe],
   templateUrl: './home-component.component.html',
   styleUrl: './home-component.component.css',
 })
