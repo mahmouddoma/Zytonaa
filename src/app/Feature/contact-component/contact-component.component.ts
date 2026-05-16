@@ -25,16 +25,16 @@ export class ContactComponentComponent {
   info: ContactInfo = { address: '', email: '', phones: [] };
   mapUrl = '';
 
-  labels = { name: 'الاسم', email: 'البريد الإلكتروني', message: 'الرسالة' };
+  labels = { name: 'Name', email: 'Email', message: 'Message' };
 
   placeholders = {
-    name: 'الاسم الكامل',
+    name: 'Full name',
     email: 'name@example.com',
-    message: 'اكتب رسالتك هنا...',
+    message: 'Write your message here...',
   };
 
-  buttons = { send: 'إرسال', cancel: 'إلغاء' };
-  successMessage = 'تم إرسال رسالتك، سنعاود التواصل قريبًا.';
+  buttons = { send: 'Send', cancel: 'Cancel' };
+  successMessage = 'Your message has been sent.';
   isSending = false;
 
   constructor(
@@ -67,22 +67,35 @@ export class ContactComponentComponent {
   submitEmail() {
     if (!this.model.name || !this.model.email || !this.model.message) return;
 
-    const subject = encodeURIComponent('رسالة جديدة من نموذج التواصل - زيتونة');
-    const body = encodeURIComponent(
-      `الاسم: ${this.model.name}\nالبريد: ${this.model.email}\n\n${this.model.message}`
-    );
-
-    window.location.href = `mailto:zaytona@zaytona.info?subject=${subject}&body=${body}`;
+    this.isSending = true;
+    this.mailService
+      .sendMessage({
+        name: this.model.name,
+        email: this.model.email,
+        subject: 'Website contact form',
+        message: this.model.message,
+      })
+      .subscribe({
+        next: () => {
+          this.isSending = false;
+          alert(this.successMessage);
+          this.model = { name: '', email: '', message: '' };
+        },
+        error: (err) => {
+          console.error('Contact message error:', err);
+          this.isSending = false;
+          alert('Could not send your message. Please try again.');
+        },
+      });
   }
 
   submitWhatsApp() {
     if (!this.model.name || !this.model.message) return;
 
     const text = encodeURIComponent(
-      `مرحباً شركة زيتونة،\nالاسم: ${this.model.name}\n\n${this.model.message}`
+      `Hello Zytonaa,\nName: ${this.model.name}\n\n${this.model.message}`
     );
 
-    // Using the phone number from content.json: +201066670226
     const phone = '201066670226';
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   }

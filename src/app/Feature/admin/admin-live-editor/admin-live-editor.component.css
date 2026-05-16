@@ -44,6 +44,11 @@ textarea {
   color: var(--zy-input-text);
 }
 
+input[readonly] {
+  direction: ltr;
+  text-align: left;
+}
+
 textarea {
   resize: vertical;
 }

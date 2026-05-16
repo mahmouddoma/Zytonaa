@@ -604,6 +604,81 @@ body.theme-light .brand-text {
   color: var(--zy-heading) !important;
 }
 
+body.theme-dark .admin-container {
+  --bs-body-bg: var(--zy-bg);
+  --bs-body-color: var(--zy-text);
+  --bs-border-color: var(--zy-border);
+  --bs-tertiary-bg: var(--zy-surface-2);
+  --bs-secondary-bg: var(--zy-surface);
+  --bs-secondary-color: var(--zy-muted);
+}
+
+body.theme-dark .admin-container .card,
+body.theme-dark .admin-container .card-header,
+body.theme-dark .admin-container .card-body,
+body.theme-dark .admin-container .modal-content,
+body.theme-dark .admin-container .section-wrapper,
+body.theme-dark .admin-container .address-card,
+body.theme-dark .admin-container .phone-card {
+  background: var(--zy-surface) !important;
+  border-color: var(--zy-border) !important;
+  color: var(--zy-text) !important;
+}
+
+body.theme-dark .admin-container .bg-white,
+body.theme-dark .admin-container .bg-light,
+body.theme-dark .admin-container .bg-light-subtle {
+  background-color: var(--zy-surface-2) !important;
+  color: var(--zy-text) !important;
+}
+
+body.theme-dark .admin-container .text-dark,
+body.theme-dark .admin-container .text-body,
+body.theme-dark .admin-container .text-primary,
+body.theme-dark .admin-container .form-check-label,
+body.theme-dark .admin-container h4,
+body.theme-dark .admin-container h5,
+body.theme-dark .admin-container h6 {
+  color: var(--zy-heading) !important;
+}
+
+body.theme-dark .admin-container .text-muted,
+body.theme-dark .admin-container .small,
+body.theme-dark .admin-container small {
+  color: var(--zy-muted) !important;
+}
+
+body.theme-dark .admin-container .border,
+body.theme-dark .admin-container .border-top,
+body.theme-dark .admin-container .border-bottom,
+body.theme-dark .admin-container .border-start,
+body.theme-dark .admin-container .border-end {
+  border-color: var(--zy-border) !important;
+}
+
+body.theme-dark .admin-container .btn-link {
+  color: var(--zy-muted);
+}
+
+body.theme-dark .admin-container .btn-link:hover {
+  color: var(--zy-heading);
+}
+
+body.theme-dark .admin-container .form-control,
+body.theme-dark .admin-container .form-select {
+  background-color: var(--zy-input-bg) !important;
+  color: var(--zy-input-text) !important;
+  border-color: var(--zy-border) !important;
+}
+
+body.theme-dark .admin-container .form-floating > label {
+  color: var(--zy-muted) !important;
+}
+
+body.theme-dark .admin-container .form-floating > label::after {
+  background-color: transparent !important;
+}
+
 @media (max-width: 767.98px) {
   .app-main {
     padding-top: 64px;

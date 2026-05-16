@@ -98,22 +98,8 @@ export const routes: Routes = [
           ),
         title: 'إدارة ملفات PDF — لوحة التحكم',
       },
-      {
-        path: 'info',
-        loadComponent: () =>
-          import('./Feature/admin/admin-info/admin-info.component').then(
-            (m) => m.AdminInfoComponent
-          ),
-        title: 'إدارة المعلومات — لوحة التحكم',
-      },
-      {
-        path: 'pages',
-        loadComponent: () =>
-          import(
-            './Feature/admin/admin-page-content/admin-page-content.component'
-          ).then((m) => m.AdminPageContentComponent),
-        title: 'Page Content - Admin',
-      },
+      { path: 'info', redirectTo: 'live-editor', pathMatch: 'full' },
+      { path: 'pages', redirectTo: 'live-editor', pathMatch: 'full' },
       {
         path: 'live-editor',
         loadComponent: () =>
@@ -121,6 +107,14 @@ export const routes: Routes = [
             './Feature/admin/admin-live-editor/admin-live-editor.component'
           ).then((m) => m.AdminLiveEditorComponent),
         title: 'Live Editor - Admin',
+      },
+      {
+        path: 'users',
+        loadComponent: () =>
+          import('./Feature/admin/admin-users/admin-users.component').then(
+            (m) => m.AdminUsersComponent
+          ),
+        title: 'Admin Users - Admin',
       },
     ],
   },

@@ -34,8 +34,8 @@
         />
       </div>
 
-      <div class="dev-otp" *ngIf="otpSent && devOtp">
-        Development OTP: <strong>{{ devOtp }}</strong>
+      <div class="delivery-message" *ngIf="deliveryMessage">
+        {{ deliveryMessage }}
       </div>
 
       <div class="error-message" *ngIf="errorMessage">
@@ -52,7 +52,7 @@
         type="button"
         class="secondary-btn"
         *ngIf="otpSent"
-        (click)="otpSent = false; otp = ''; devOtp = ''"
+        (click)="otpSent = false; otp = ''; deliveryMessage = ''"
       >
         Change email
       </button>

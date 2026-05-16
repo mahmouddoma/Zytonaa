@@ -15,14 +15,15 @@ export class AdminLoginComponent {
   email = '';
   otp = '';
   errorMessage = '';
+  deliveryMessage = '';
   isLoading = false;
   otpSent = false;
-  devOtp = '';
 
   constructor(private authService: AuthService, private router: Router) {}
 
   sendOtp(): void {
     this.errorMessage = '';
+    this.deliveryMessage = '';
     this.isLoading = true;
 
     if (!this.email) {
@@ -34,13 +35,20 @@ export class AdminLoginComponent {
     this.authService.requestOtp(this.email).subscribe({
       next: (response) => {
         this.isLoading = false;
-        this.otpSent = true;
-        this.devOtp = response.code;
+        if (response.sent) {
+          this.otpSent = true;
+          this.deliveryMessage = 'OTP sent to your email.';
+        } else {
+          this.errorMessage = 'Email delivery failed. Check SMTP settings.';
+        }
       },
       error: (err) => {
         console.error('OTP error:', err);
         this.isLoading = false;
-        this.errorMessage = 'Could not create OTP. Try again.';
+        this.errorMessage =
+          err?.status === 429
+            ? 'Too many OTP requests. Wait a few minutes, then try again.'
+            : err?.error?.message || 'Could not create OTP. Try again.';
       },
     });
   }
@@ -53,12 +61,18 @@ export class AdminLoginComponent {
       return;
     }
 
-    if (!this.authService.verifyOtp(this.email, this.otp)) {
-      this.errorMessage = 'Invalid or expired OTP.';
-      this.otp = '';
-      return;
-    }
-
-    this.router.navigate(['/admin']);
+    this.isLoading = true;
+    this.authService.verifyOtp(this.email, this.otp).subscribe({
+      next: () => {
+        this.isLoading = false;
+        this.router.navigate(['/admin']);
+      },
+      error: (err) => {
+        console.error('OTP verify error:', err);
+        this.isLoading = false;
+        this.errorMessage = 'Invalid or expired OTP.';
+        this.otp = '';
+      },
+    });
   }
 }

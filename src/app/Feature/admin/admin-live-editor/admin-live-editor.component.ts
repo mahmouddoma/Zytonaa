@@ -83,17 +83,30 @@ export class AdminLiveEditorComponent implements OnInit {
   saveSelected(): void {
     if (!this.selected) return;
 
-    this.liveEditorService.save({
-      route: this.selectedRoute,
-      selector: this.selected.selector,
-      type: this.selected.type,
-      value: this.selected.value,
-      label: this.selected.label,
-    });
+    const existing = this.routeEdits.find(
+      (edit) => edit.selector === this.selected?.selector
+    );
 
-    this.applySelectedToFrame();
-    this.loadRouteEdits();
-    this.statusMessage = 'Saved';
+    this.liveEditorService
+      .save({
+        id: existing?.id,
+        route: this.selectedRoute,
+        selector: this.selected.selector,
+        type: this.selected.type,
+        value: this.selected.value,
+        label: this.selected.label,
+      })
+      .subscribe({
+        next: () => {
+          this.applySelectedToFrame();
+          this.loadRouteEdits();
+          this.statusMessage = 'Saved';
+        },
+        error: (err) => {
+          console.error('Live edit save error:', err);
+          this.statusMessage = 'Save failed';
+        },
+      });
   }
 
   editRecord(record: LiveEditRecord): void {
@@ -106,16 +119,25 @@ export class AdminLiveEditorComponent implements OnInit {
   }
 
   deleteRecord(record: LiveEditRecord): void {
-    this.liveEditorService.delete(record.id);
-    this.loadRouteEdits();
-    this.reloadFrame();
+    this.liveEditorService.delete(record.id).subscribe({
+      next: () => {
+        this.loadRouteEdits();
+        this.reloadFrame();
+      },
+      error: (err) => console.error('Live edit delete error:', err),
+    });
   }
 
   clearRoute(): void {
-    if (!confirm('Delete all edits for this page?')) return;
-    this.liveEditorService.clearRoute(this.selectedRoute);
-    this.loadRouteEdits();
-    this.reloadFrame();
+    if (!confirm('Clear all edits for this page?')) return;
+
+    this.liveEditorService.clearRoute(this.selectedRoute).subscribe({
+      next: () => {
+        this.loadRouteEdits();
+        this.reloadFrame();
+      },
+      error: (err) => console.error('Live edit clear route error:', err),
+    });
   }
 
   onImageSelect(event: Event): void {
@@ -123,20 +145,27 @@ export class AdminLiveEditorComponent implements OnInit {
     const file = input.files?.[0];
     if (!file || !this.selected) return;
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      this.zone.run(() => {
-        if (this.selected) {
-          this.selected.value = String(reader.result);
-          this.cdr.detectChanges();
-        }
-      });
-    };
-    reader.readAsDataURL(file);
+    this.liveEditorService.uploadImage(file).subscribe({
+      next: (url) => {
+        this.zone.run(() => {
+          if (this.selected) {
+            this.selected.value = url;
+            this.cdr.detectChanges();
+          }
+        });
+      },
+      error: (err) => console.error('Live editor image upload error:', err),
+    });
   }
 
   private loadRouteEdits(): void {
-    this.routeEdits = this.liveEditorService.getByRoute(this.selectedRoute);
+    this.liveEditorService.getByRoute(this.selectedRoute).subscribe({
+      next: (edits) => {
+        this.routeEdits = edits;
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Live edits load error:', err),
+    });
   }
 
   private selectElement(element: HTMLElement): void {

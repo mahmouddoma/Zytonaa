@@ -1,4 +1,8 @@
 import { Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
+import { environment } from '../../../../environments/environment';
+import { toBackendAssetUrl } from '../../utils/api-url';
 
 export type LiveEditType = 'text' | 'image';
 
@@ -9,84 +13,96 @@ export interface LiveEditRecord {
   type: LiveEditType;
   value: string;
   label: string;
+  language?: string;
+  isActive?: boolean;
   updatedAt: string;
 }
 
 @Injectable({ providedIn: 'root' })
 export class LiveEditorService {
-  private readonly STORAGE_KEY = 'zytonaa_live_editor_edits';
+  constructor(private http: HttpClient) {}
 
-  getAll(): LiveEditRecord[] {
-    if (typeof window === 'undefined' || !window.localStorage) return [];
-
-    const stored = localStorage.getItem(this.STORAGE_KEY);
-    if (!stored) return [];
-
-    try {
-      return JSON.parse(stored) as LiveEditRecord[];
-    } catch {
-      localStorage.removeItem(this.STORAGE_KEY);
-      return [];
-    }
+  getAll(): Observable<LiveEditRecord[]> {
+    return this.http
+      .get<any[]>(`${environment.apiUrl}/admin/live-edits`)
+      .pipe(map((items) => items.map((item) => this.normalize(item))));
   }
 
-  getByRoute(route: string): LiveEditRecord[] {
+  getByRoute(route: string): Observable<LiveEditRecord[]> {
     const normalizedRoute = this.normalizeRoute(route);
-    return this.getAll().filter((edit) => edit.route === normalizedRoute);
+    const params = new HttpParams().set('route', normalizedRoute);
+    return this.http
+      .get<any[]>(`${environment.apiUrl}/admin/live-edits`, { params })
+      .pipe(map((items) => items.map((item) => this.normalize(item))));
   }
 
-  save(record: Omit<LiveEditRecord, 'id' | 'updatedAt'> & { id?: string }): LiveEditRecord {
-    const edits = this.getAll();
-    const existingIndex = record.id
-      ? edits.findIndex((edit) => edit.id === record.id)
-      : edits.findIndex(
-          (edit) =>
-            edit.route === this.normalizeRoute(record.route) &&
-            edit.selector === record.selector
-        );
+  getPublicByRoute(route: string): Observable<LiveEditRecord[]> {
+    const normalizedRoute = this.normalizeRoute(route);
+    const params = new HttpParams().set('route', normalizedRoute).set('lang', 'ar');
+    return this.http
+      .get<any[]>(`${environment.apiUrl}/live-edits`, { params })
+      .pipe(map((items) => items.map((item) => this.normalize(item))));
+  }
 
-    const nextRecord: LiveEditRecord = {
-      id: record.id || edits[existingIndex]?.id || this.createId(),
+  save(
+    record: Omit<LiveEditRecord, 'id' | 'updatedAt'> & { id?: string }
+  ): Observable<LiveEditRecord> {
+    const payload = {
       route: this.normalizeRoute(record.route),
       selector: record.selector,
       type: record.type,
       value: record.value,
       label: record.label || record.selector,
-      updatedAt: new Date().toISOString(),
+      language: record.language || 'ar',
+      isActive: record.isActive ?? true,
     };
 
-    if (existingIndex >= 0) {
-      edits[existingIndex] = nextRecord;
-    } else {
-      edits.push(nextRecord);
-    }
+    const request = record.id
+      ? this.http.put<any>(`${environment.apiUrl}/admin/live-edits/${record.id}`, payload)
+      : this.http.post<any>(`${environment.apiUrl}/admin/live-edits`, payload);
 
-    this.persist(edits);
-    return nextRecord;
+    return request.pipe(map((item) => this.normalize(item)));
   }
 
-  delete(id: string): void {
-    this.persist(this.getAll().filter((edit) => edit.id !== id));
+  delete(id: string): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}/admin/live-edits/${id}`);
   }
 
-  clearRoute(route: string): void {
-    const normalizedRoute = this.normalizeRoute(route);
-    this.persist(this.getAll().filter((edit) => edit.route !== normalizedRoute));
+  clearRoute(route: string): Observable<void> {
+    const params = new HttpParams().set('route', this.normalizeRoute(route));
+    return this.http.delete<void>(`${environment.apiUrl}/admin/live-edits/by-route`, {
+      params,
+    });
+  }
+
+  uploadImage(file: File): Observable<string> {
+    const formData = new FormData();
+    formData.append('File', file);
+    formData.append('Kind', 'LiveEditorImage');
+
+    return this.http
+      .post<{ url: string }>(`${environment.apiUrl}/admin/media`, formData)
+      .pipe(map((response) => toBackendAssetUrl(response.url)));
   }
 
   applyToDocument(doc: Document = document, route = window.location.pathname): void {
     if (!doc || this.normalizeRoute(route).startsWith('/admin')) return;
 
-    for (const edit of this.getByRoute(route)) {
-      const element = doc.querySelector(edit.selector) as HTMLElement | null;
-      if (!element) continue;
+    this.getPublicByRoute(route).subscribe({
+      next: (edits) => {
+        for (const edit of edits) {
+          const element = doc.querySelector(edit.selector) as HTMLElement | null;
+          if (!element) continue;
 
-      if (edit.type === 'image' && element instanceof HTMLImageElement) {
-        element.src = edit.value;
-      } else {
-        element.textContent = edit.value;
-      }
-    }
+          if (edit.type === 'image' && element instanceof HTMLImageElement) {
+            element.src = edit.value;
+          } else {
+            element.textContent = edit.value;
+          }
+        }
+      },
+      error: (err) => console.error('Could not apply live edits', err),
+    });
   }
 
   normalizeRoute(route: string): string {
@@ -94,13 +110,19 @@ export class LiveEditorService {
     return cleanRoute === '' ? '/' : cleanRoute;
   }
 
-  private persist(edits: LiveEditRecord[]): void {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(edits));
-    }
-  }
-
-  private createId(): string {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2);
+  private normalize(item: any): LiveEditRecord {
+    const type = (item.type ?? 'text') as LiveEditType;
+    const rawValue = item.value ?? '';
+    return {
+      id: item.id,
+      route: this.normalizeRoute(item.route),
+      selector: item.selector,
+      type,
+      value: type === 'image' ? toBackendAssetUrl(rawValue) : rawValue,
+      label: item.label || item.selector,
+      language: item.language,
+      isActive: item.isActive,
+      updatedAt: item.updatedAt ?? item.updatedAtUtc ?? item.createdAtUtc ?? new Date().toISOString(),
+    };
   }
 }

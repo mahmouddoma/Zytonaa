@@ -35,7 +35,10 @@ export class AdminPageContentComponent implements OnInit {
   }
 
   loadRecords(): void {
-    this.records = this.liveEditorService.getByRoute(this.selectedRoute);
+    this.liveEditorService.getByRoute(this.selectedRoute).subscribe({
+      next: (records) => (this.records = records),
+      error: (err) => console.error('Could not load page content records', err),
+    });
     this.form.route = this.selectedRoute;
   }
 
@@ -71,15 +74,20 @@ export class AdminPageContentComponent implements OnInit {
       type: this.form.type,
       label: this.form.label,
       value: this.form.value,
+    }).subscribe({
+      next: () => {
+        this.selectedRoute = this.form.route;
+        this.loadRecords();
+        this.startCreate();
+      },
+      error: (err) => console.error('Could not save page content record', err),
     });
-
-    this.selectedRoute = this.form.route;
-    this.loadRecords();
-    this.startCreate();
   }
 
   delete(record: LiveEditRecord): void {
-    this.liveEditorService.delete(record.id);
-    this.loadRecords();
+    this.liveEditorService.delete(record.id).subscribe({
+      next: () => this.loadRecords(),
+      error: (err) => console.error('Could not delete page content record', err),
+    });
   }
 }

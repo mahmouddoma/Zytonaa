@@ -1,12 +1,12 @@
-<div class="live-editor-shell" dir="ltr">
+<div class="live-editor-shell" dir="rtl">
   <div class="live-toolbar">
     <div>
       <h2>Live Editor</h2>
-      <p>Open a page, click text or an image, edit it, then save.</p>
+      <p>اختار الصفحة، اضغط على أي نص أو صورة داخل المعاينة، عدل المحتوى واحفظ.</p>
     </div>
 
     <div class="route-picker">
-      <label for="route">Page</label>
+      <label for="route">الصفحة</label>
       <select id="route" [(ngModel)]="selectedRoute" (change)="changeRoute()">
         <option *ngFor="let route of routes" [value]="route.path">
           {{ route.label }}
@@ -28,60 +28,60 @@
 
     <aside class="side-panel">
       <div class="panel-section">
-        <h3>Selected Element</h3>
+        <h3>العنصر المحدد</h3>
 
         <div class="empty-state" *ngIf="!selected">
-          Click any editable text or image inside the preview.
+          اضغط على أي نص أو صورة داخل المعاينة لبدء التعديل.
         </div>
 
         <form *ngIf="selected" class="edit-form" (ngSubmit)="saveSelected()">
           <label>
-            Label
+            الاسم
             <input type="text" [(ngModel)]="selected.label" name="label" />
           </label>
 
           <label>
-            Selector
+            المحدد
             <input type="text" [(ngModel)]="selected.selector" name="selector" readonly />
           </label>
 
           <label>
-            Type
+            النوع
             <select [(ngModel)]="selected.type" name="type">
-              <option value="text">Text</option>
-              <option value="image">Image</option>
+              <option value="text">نص</option>
+              <option value="image">صورة</option>
             </select>
           </label>
 
           <label *ngIf="selected.type === 'text'">
-            Content
+            المحتوى
             <textarea rows="6" [(ngModel)]="selected.value" name="value"></textarea>
           </label>
 
           <label *ngIf="selected.type === 'image'">
-            Image URL
+            رابط الصورة
             <input type="text" [(ngModel)]="selected.value" name="imageValue" />
           </label>
 
           <label *ngIf="selected.type === 'image'">
-            Upload Image
+            رفع صورة
             <input type="file" accept="image/*" (change)="onImageSelect($event)" />
           </label>
 
-          <button type="submit" class="primary-btn">Save Change</button>
+          <button type="submit" class="primary-btn">حفظ التعديل</button>
           <span class="status" *ngIf="statusMessage">{{ statusMessage }}</span>
         </form>
       </div>
 
       <div class="panel-section">
         <div class="section-heading">
-          <h3>Saved Changes</h3>
+          <h3>التعديلات المحفوظة</h3>
           <button type="button" class="danger-link" (click)="clearRoute()" *ngIf="routeEdits.length">
-            Clear Page
+            مسح الصفحة
           </button>
         </div>
 
-        <div class="empty-state" *ngIf="!routeEdits.length">No edits saved for this page.</div>
+        <div class="empty-state" *ngIf="!routeEdits.length">لا توجد تعديلات محفوظة لهذه الصفحة.</div>
 
         <div class="edit-list">
           <article class="edit-item" *ngFor="let edit of routeEdits">
@@ -90,8 +90,8 @@
               <span>{{ edit.type }} · {{ edit.updatedAt | date : "short" }}</span>
             </div>
             <div class="item-actions">
-              <button type="button" (click)="editRecord(edit)">Edit</button>
-              <button type="button" class="danger" (click)="deleteRecord(edit)">Delete</button>
+              <button type="button" (click)="editRecord(edit)">تعديل</button>
+              <button type="button" class="danger" (click)="deleteRecord(edit)">حذف</button>
             </div>
           </article>
         </div>
