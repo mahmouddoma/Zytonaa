@@ -1,9 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ContentService } from '../../shared/services/content/content.service';
 import { ContactMailService } from '../../shared/services/contact-mail/contact-mail.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { MainInfoService } from '../../shared/services/main-info/main-info.service';
+import { LanguageService } from '../../shared/services/language/language.service';
 
 interface ContactInfo {
   address: string;
@@ -17,15 +20,16 @@ interface ContactInfo {
   templateUrl: './contact-component.component.html',
   styleUrls: ['./contact-component.component.css'],
 })
-export class ContactComponentComponent {
+export class ContactComponentComponent implements OnInit {
   model = { name: '', email: '', message: '' };
 
   title = '';
   intro = '';
   info: ContactInfo = { address: '', email: '', phones: [] };
-  mapUrl = '';
+  mapUrl: SafeResourceUrl | null = null;
+  whatsappPhone = '201066670226';
 
-  labels = { name: 'Name', email: 'Email', message: 'Message' };
+  labels = { name: '', email: '', message: '' };
 
   placeholders = {
     name: 'Full name',
@@ -33,14 +37,25 @@ export class ContactComponentComponent {
     message: 'Write your message here...',
   };
 
-  buttons = { send: 'Send', cancel: 'Cancel' };
-  successMessage = 'Your message has been sent.';
+  buttons = { send: '', cancel: '' };
+  successMessage = '';
   isSending = false;
 
   constructor(
     private content: ContentService,
-    private mailService: ContactMailService
-  ) {
+    private mailService: ContactMailService,
+    private mainInfoService: MainInfoService,
+    private languageService: LanguageService,
+    private sanitizer: DomSanitizer
+  ) {}
+
+  t(key: string): string {
+    return this.languageService.t(key);
+  }
+
+  ngOnInit(): void {
+    this.successMessage = this.t('contactSuccessMessage');
+
     this.content.getSection<any>('contact').subscribe((c) => {
       if (!c) return;
 
@@ -56,11 +71,35 @@ export class ContactComponentComponent {
           : [ci.phone].filter((x: string) => !!x),
       };
 
-      this.mapUrl = c.mapUrl || this.mapUrl;
+      this.setMapUrl(c.mapUrl || '');
       this.labels = c.form?.labels || this.labels;
       this.placeholders = c.form?.placeholders || this.placeholders;
       this.buttons = c.form?.buttons || this.buttons;
-      this.successMessage = c.form?.successMessage || this.successMessage;
+    });
+
+    this.mainInfoService.getPublicInfo(this.languageService.language).subscribe({
+      next: (info) => {
+        if (!info) return;
+
+        const primaryAddress = [...info.addresses].sort(
+          (a, b) =>
+            Number(b.isPrimary ?? false) - Number(a.isPrimary ?? false) ||
+            (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
+        )[0];
+        const phones = info.phones
+          .map((phone) => phone.number)
+          .filter((phone): phone is string => !!phone);
+
+        this.info = {
+          address: this.formatAddress(primaryAddress) || this.info.address,
+          email: info.email || this.info.email,
+          phones: phones.length ? phones : this.info.phones,
+        };
+        this.whatsappPhone =
+          this.cleanPhone(info.whatsAppPhone || phones[0]) || this.whatsappPhone;
+        this.setMapUrl(info.mapUrl || '');
+      },
+      error: (err) => console.warn('Could not load public main info.', err),
     });
   }
 
@@ -72,7 +111,7 @@ export class ContactComponentComponent {
       .sendMessage({
         name: this.model.name,
         email: this.model.email,
-        subject: 'Website contact form',
+        subject: this.t('contactFormSubject'),
         message: this.model.message,
       })
       .subscribe({
@@ -84,7 +123,7 @@ export class ContactComponentComponent {
         error: (err) => {
           console.error('Contact message error:', err);
           this.isSending = false;
-          alert('Could not send your message. Please try again.');
+          alert(this.t('contactSendError'));
         },
       });
   }
@@ -93,10 +132,30 @@ export class ContactComponentComponent {
     if (!this.model.name || !this.model.message) return;
 
     const text = encodeURIComponent(
-      `Hello Zytonaa,\nName: ${this.model.name}\n\n${this.model.message}`
+      `${this.t('whatsappHello')}\n${this.t('name')}: ${this.model.name}\n\n${this.model.message}`
     );
 
-    const phone = '201066670226';
-    window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+    window.open(`https://wa.me/${this.whatsappPhone}?text=${text}`, '_blank');
+  }
+
+  private setMapUrl(url: string): void {
+    if (!url) return;
+    this.mapUrl = this.sanitizer.bypassSecurityTrustResourceUrl(url);
+  }
+
+  private formatAddress(address?: {
+    line1?: string | null;
+    line2?: string | null;
+    city?: string | null;
+    state?: string | null;
+  }): string {
+    if (!address) return '';
+    return [address.line1, address.line2, address.city, address.state]
+      .filter(Boolean)
+      .join(' - ');
+  }
+
+  private cleanPhone(phone?: string | null): string {
+    return (phone || '').replace(/[^\d]/g, '');
   }
 }

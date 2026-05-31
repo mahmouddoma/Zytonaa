@@ -3,13 +3,13 @@
         <div class="row g-4 g-md-5 align-items-start">
             <div class="col-12 col-md-4 col-lg-4">
                 <h5 class="mb-3 fw-bold">
-                    <span class="gradient-text">زيتونة</span>
+                    <span class="gradient-text">{{ info?.companyName || 'Zytonaa' }}</span>
                 </h5>
                 <p class="lead-muted mb-3 footer-desc">
-                    {{ 'homeHeroSubtitle' | tr }}
+                    {{ info?.purpose || ('homeHeroSubtitle' | tr) }}
                 </p>
                 <small class="text-white d-block">
-                    © {{ year }} {{ 'footerRights' | tr }}
+                    &copy; {{ year }} {{ 'footerRights' | tr }}
                 </small>
             </div>
 
@@ -38,39 +38,33 @@
                 <ul class="list-unstyled footer-contact">
                     <li class="mb-2 d-flex align-items-start gap-2">
                         <i class="bi bi-geo-alt-fill mt-1 icon-accent"></i>
-                        <span>{{ 'address' | tr }}</span>
+                        <span>{{ address || ('address' | tr) }}</span>
                     </li>
                     <li class="mb-2 d-flex align-items-center gap-2">
                         <i class="bi bi-telephone-fill icon-accent"></i>
-                        <span dir="ltr">+201066670226</span>
+                        <span dir="ltr">{{ phone }}</span>
                     </li>
                     <li class="mb-2 d-flex align-items-center gap-2">
                         <i class="bi bi-envelope-fill icon-accent"></i>
-                        <a href="mailto:zaytona@zaytona.info">zaytona&#64;zaytona.info</a>
+                        <a [href]="'mailto:' + (info?.email || 'zaytona@zaytona.info')">
+                            {{ info?.email || 'zaytona@zaytona.info' }}
+                        </a>
                     </li>
                 </ul>
             </div>
 
             <div class="col-12 col-md-4 col-lg-3">
-                <h6 class="mb-3 fw-semibold footer-title">{{ 'newsletter' | tr }}</h6>
-                <p class="small text-white mb-3">{{ 'newsletterSub' | tr }}</p>
-
-                <form class="d-flex flex-column flex-sm-row gap-2">
-                    <input class="form-control form-control-sm" type="email"
-                        [placeholder]="'emailPlaceholder' | tr" />
-                    <button class="btn btn-brand btn-sm" type="button">
-                        {{ 'subscribe' | tr }}
-                    </button>
-                </form>
-
-                <div class="mt-4">
-                    <h6 class="mb-3 fw-semibold small">{{ 'followUs' | tr }}</h6>
+                <div>
+                    <h6 class="mb-3 fw-semibold footer-title">{{ 'followUs' | tr }}</h6>
                     <div class="d-flex gap-3 social-icons">
                         <a href="https://www.instagram.com/zaytona.fert/" class="social-icon">
                             <i class="bi bi-instagram"></i>
                         </a>
-                        <a href="https://www.facebook.com/zaytonafert" class="social-icon">
+                        <a [href]="info?.facebookUrl || 'https://www.facebook.com/zaytonafert'" class="social-icon">
                             <i class="bi bi-facebook"></i>
+                        </a>
+                        <a *ngIf="info?.linkedInUrl" [href]="info?.linkedInUrl" class="social-icon">
+                            <i class="bi bi-linkedin"></i>
                         </a>
                     </div>
                 </div>

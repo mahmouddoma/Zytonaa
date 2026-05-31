@@ -4,11 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { NewsService } from '../../../shared/services/news/news.service';
 import { StorageService } from '../../../shared/services/storage/storage.service';
 import { NewsArticle } from '../../../shared/models/admin/admin.models';
+import { LanguageService } from '../../../shared/services/language/language.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-admin-news',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-news.component.html',
   styleUrl: './admin-news.component.css',
 })
@@ -23,24 +25,29 @@ export class AdminNewsComponent implements OnInit {
     content: '',
     image: '',
     publishDate: new Date(),
-    author: 'المدير',
+    author: '',
   };
 
   selectedFile: File | null = null;
 
   constructor(
     private newsService: NewsService,
-    private storageService: StorageService
+    private storageService: StorageService,
+    private languageService: LanguageService
   ) {}
+
+  t(key: string): string {
+    return this.languageService.t(key);
+  }
 
   ngOnInit(): void {
     this.loadNews();
   }
 
   loadNews(): void {
-    this.newsService.getNews().subscribe({
-      next: (news) => {
-        this.newsArticles = news.sort(
+    this.newsService.getAdminNews().subscribe({
+      next: (result) => {
+        this.newsArticles = result.items.sort(
           (a, b) =>
             new Date(b.publishDate).getTime() -
             new Date(a.publishDate).getTime()
@@ -59,8 +66,9 @@ export class AdminNewsComponent implements OnInit {
       content: '',
       image: '',
       publishDate: new Date(),
-      author: 'المدير',
+      author: this.t('adminAuthor'),
     };
+    this.selectedFile = null;
     this.showModal = true;
   }
 
@@ -68,6 +76,7 @@ export class AdminNewsComponent implements OnInit {
     this.editMode = true;
     this.selectedArticle = article;
     this.formData = { ...article };
+    this.selectedFile = null;
     this.showModal = true;
   }
 
@@ -75,6 +84,7 @@ export class AdminNewsComponent implements OnInit {
     this.showModal = false;
     this.editMode = false;
     this.selectedArticle = null;
+    this.selectedFile = null;
   }
 
   async onImageSelect(event: any): Promise<void> {
@@ -85,7 +95,7 @@ export class AdminNewsComponent implements OnInit {
         this.formData.image = await this.storageService.imageToBase64(file);
       } catch (error) {
         console.error('Error converting image:', error);
-        alert('حدث خطأ في رفع الصورة');
+        alert(this.t('adminImageUploadError'));
       }
     }
   }
@@ -96,7 +106,7 @@ export class AdminNewsComponent implements OnInit {
       !this.formData.content ||
       (!this.selectedFile && !this.editMode)
     ) {
-      alert('الرجاء ملء جميع الحقول واختيار صورة');
+      alert(this.t('adminRequiredImage'));
       return;
     }
 
@@ -118,7 +128,7 @@ export class AdminNewsComponent implements OnInit {
         },
         error: (err) => {
           console.error('Error updating news', err);
-          alert('حدث خطأ أثناء تحديث الخبر');
+          alert(this.t('adminNewsUpdateError'));
         },
       });
     } else {
@@ -129,14 +139,14 @@ export class AdminNewsComponent implements OnInit {
         },
         error: (err) => {
           console.error('Error creating news', err);
-          alert('حدث خطأ أثناء إضافة الخبر');
+          alert(this.t('adminNewsCreateError'));
         },
       });
     }
   }
 
   deleteArticle(article: NewsArticle): void {
-    if (confirm(`هل أنت متأكد من حذف المقال "${article.title}"؟`)) {
+    if (confirm(this.t('adminDeleteArticleConfirm').replace('{name}', article.title))) {
       if (article.id) {
         this.newsService.deleteNews(article.id).subscribe({
           next: () => {
@@ -144,7 +154,7 @@ export class AdminNewsComponent implements OnInit {
           },
           error: (err) => {
             console.error('Error deleting news', err);
-            alert('حدث خطأ أثناء حذف الخبر');
+            alert(this.t('adminNewsDeleteError'));
           },
         });
       }

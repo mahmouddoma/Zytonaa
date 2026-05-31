@@ -1,0 +1,116 @@
+<div class="messages-container">
+  <div class="header-row">
+    <div>
+      <h2 class="page-title">{{ 'adminContactMessagesTitle' | tr }}</h2>
+      <p class="page-subtitle">{{ 'adminContactMessagesSubtitle' | tr }}</p>
+    </div>
+
+    <div class="toolbar">
+      <select [(ngModel)]="selectedStatus" (change)="applyFilter()">
+        <option value="">{{ 'adminAllStatuses' | tr }}</option>
+        <option *ngFor="let status of statuses" [value]="status">{{ statusLabel(status) }}</option>
+      </select>
+      <button type="button" class="secondary-btn" (click)="loadMessages()">{{ 'refresh' | tr }}</button>
+    </div>
+  </div>
+
+  <div class="alert error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="messages-panel">
+    <div class="loading" *ngIf="isLoading">{{ 'loading' | tr }}</div>
+
+    <table class="messages-table" *ngIf="!isLoading && messages.length">
+      <thead>
+        <tr>
+          <th>{{ 'name' | tr }}</th>
+          <th>{{ 'email' | tr }}</th>
+          <th>{{ 'phone' | tr }}</th>
+          <th>{{ 'subject' | tr }}</th>
+          <th>{{ 'date' | tr }}</th>
+          <th>{{ 'status' | tr }}</th>
+          <th>{{ 'actions' | tr }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let message of messages">
+          <td>{{ message.name }}</td>
+          <td>{{ message.email || "-" }}</td>
+          <td>{{ message.phone || "-" }}</td>
+          <td>{{ message.subject || "-" }}</td>
+          <td>{{ message.createdAtUtc | date : "medium" }}</td>
+          <td>
+            <select
+              class="status-select"
+              [ngModel]="message.status"
+              (ngModelChange)="setStatus(message, $event)"
+            >
+              <option *ngFor="let status of statuses" [value]="status">{{ statusLabel(status) }}</option>
+            </select>
+          </td>
+          <td>
+            <div class="actions">
+              <button type="button" class="view-btn" (click)="openMessage(message)">{{ 'view' | tr }}</button>
+              <button type="button" class="delete-btn" (click)="deleteMessage(message)">{{ 'delete' | tr }}</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="empty-state" *ngIf="!isLoading && !messages.length">
+      {{ 'adminNoMessages' | tr }}
+    </div>
+  </div>
+
+  <div class="pagination" *ngIf="totalCount > pageSize">
+    <button type="button" (click)="goToPage(page - 1)" [disabled]="page === 1">{{ 'previous' | tr }}</button>
+    <span>{{ 'page' | tr }} {{ page }} {{ 'of' | tr }} {{ totalPages }}</span>
+    <button type="button" (click)="goToPage(page + 1)" [disabled]="page === totalPages">{{ 'next' | tr }}</button>
+  </div>
+
+  <div class="modal-overlay" *ngIf="selectedMessage" (click)="closeMessage()">
+    <article class="message-modal" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <div>
+          <h3>{{ selectedMessage.name }}</h3>
+          <span>{{ selectedMessage.createdAtUtc | date : "medium" }}</span>
+        </div>
+        <button type="button" class="icon-btn" (click)="closeMessage()" [attr.aria-label]="'closeAria' | tr">x</button>
+      </header>
+
+      <dl class="message-meta">
+        <div>
+          <dt>{{ 'email' | tr }}</dt>
+          <dd>{{ selectedMessage.email || "-" }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'phone' | tr }}</dt>
+          <dd>{{ selectedMessage.phone || "-" }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'subject' | tr }}</dt>
+          <dd>{{ selectedMessage.subject || "-" }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'status' | tr }}</dt>
+          <dd>{{ statusLabel(selectedMessage.status) }}</dd>
+        </div>
+      </dl>
+
+      <div class="message-body">
+        {{ selectedMessage.message }}
+      </div>
+
+      <footer class="modal-actions">
+        <button
+          *ngFor="let status of statuses"
+          type="button"
+          class="secondary-btn"
+          (click)="setStatus(selectedMessage, status)"
+        >
+          {{ statusLabel(status) }}
+        </button>
+      </footer>
+    </article>
+  </div>
+</div>

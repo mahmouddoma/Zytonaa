@@ -2,33 +2,42 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  AdminDashboardUser,
-  AdminUsersService,
-  AdminUserPayload,
-} from '../../../shared/services/admin-users/admin-users.service';
+  AdminUserManagementDto,
+  AdminUserUpsertRequest,
+} from '../../../shared/models/admin/admin.models';
+import { AdminUsersService } from '../../../shared/services/admin-users/admin-users.service';
+import { LanguageService } from '../../../shared/services/language/language.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-admin-users',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-users.component.html',
   styleUrl: './admin-users.component.css',
 })
 export class AdminUsersComponent implements OnInit {
-  users: AdminDashboardUser[] = [];
+  users: AdminUserManagementDto[] = [];
   showModal = false;
   editMode = false;
-  selectedUser: AdminDashboardUser | null = null;
+  selectedUser: AdminUserManagementDto | null = null;
   isLoading = false;
   errorMessage = '';
 
-  form: AdminUserPayload = {
+  form: AdminUserUpsertRequest = {
     displayName: '',
     email: '',
     isActive: true,
   };
 
-  constructor(private adminUsersService: AdminUsersService) {}
+  constructor(
+    private adminUsersService: AdminUsersService,
+    private languageService: LanguageService
+  ) {}
+
+  t(key: string): string {
+    return this.languageService.t(key);
+  }
 
   ngOnInit(): void {
     this.loadUsers();
@@ -45,7 +54,7 @@ export class AdminUsersComponent implements OnInit {
       },
       error: (err) => {
         console.error('Could not load admin users', err);
-        this.errorMessage = 'Could not load admin users.';
+        this.errorMessage = this.t('adminCouldNotLoadUsers');
         this.isLoading = false;
       },
     });
@@ -58,7 +67,7 @@ export class AdminUsersComponent implements OnInit {
     this.showModal = true;
   }
 
-  openEditModal(user: AdminDashboardUser): void {
+  openEditModal(user: AdminUserManagementDto): void {
     this.editMode = true;
     this.selectedUser = user;
     this.form = {
@@ -77,7 +86,7 @@ export class AdminUsersComponent implements OnInit {
 
   saveUser(): void {
     if (!this.form.displayName.trim() || !this.form.email.trim()) {
-      this.errorMessage = 'Name and email are required.';
+      this.errorMessage = this.t('adminNameEmailRequired');
       return;
     }
 
@@ -99,12 +108,13 @@ export class AdminUsersComponent implements OnInit {
       },
       error: (err) => {
         console.error('Could not save admin user', err);
-        this.errorMessage = err?.error?.message || err?.error || 'Could not save admin user.';
+        this.errorMessage =
+          err?.error?.message || err?.error || this.t('adminCouldNotSaveUser');
       },
     });
   }
 
-  toggleActive(user: AdminDashboardUser): void {
+  toggleActive(user: AdminUserManagementDto): void {
     this.adminUsersService
       .updateUser(user.id, {
         displayName: user.displayName,
@@ -115,19 +125,21 @@ export class AdminUsersComponent implements OnInit {
         next: () => this.loadUsers(),
         error: (err) => {
           console.error('Could not update admin user status', err);
-          this.errorMessage = err?.error?.message || err?.error || 'Could not update status.';
+          this.errorMessage =
+            err?.error?.message || err?.error || this.t('adminCouldNotUpdateStatus');
         },
       });
   }
 
-  deleteUser(user: AdminDashboardUser): void {
-    if (!confirm(`Delete admin user "${user.email}"?`)) return;
+  deleteUser(user: AdminUserManagementDto): void {
+    if (!confirm(this.t('adminDeleteUserConfirm').replace('{name}', user.email))) return;
 
     this.adminUsersService.deleteUser(user.id).subscribe({
       next: () => this.loadUsers(),
       error: (err) => {
         console.error('Could not delete admin user', err);
-        this.errorMessage = err?.error?.message || err?.error || 'Could not delete admin user.';
+        this.errorMessage =
+          err?.error?.message || err?.error || this.t('adminCouldNotDeleteUser');
       },
     });
   }

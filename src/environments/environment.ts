@@ -1,6 +1,6 @@
 export const environment = {
-  production: false,
-  apiUrl: 'http://localhost:5123/api',
+  production: true,
+  apiUrl: 'https://zytonaa.com/api',
   emailJs: {
     serviceId: '',
     templateId: '',

@@ -2,19 +2,52 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { NewsArticle } from '../../models/admin/admin.models';
+import { NewsAdminDto, NewsArticle, PagedResult } from '../../models/admin/admin.models';
 import { toBackendAssetUrl } from '../../utils/api-url';
+import { LanguageService } from '../language/language.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class NewsService {
   private http = inject(HttpClient);
+  private languageService = inject(LanguageService);
 
   getNews(): Observable<NewsArticle[]> {
     return this.http
-      .get<any[]>(`${environment.apiUrl}/news`, { params: { lang: 'ar' } })
+      .get<any[]>(`${environment.apiUrl}/news`, {
+        params: { lang: this.languageService.language },
+      })
       .pipe(map((items) => items.map((item) => this.normalizeArticle(item))));
+  }
+
+  getNewsPage(page = 1, pageSize = 6): Observable<PagedResult<NewsArticle>> {
+    return this.http
+      .get<PagedResult<any>>(`${environment.apiUrl}/news`, {
+        params: { lang: this.languageService.language, paged: true, page, pageSize },
+      })
+      .pipe(
+        map((result) => ({
+          ...result,
+          items: result.items.map((item) => this.normalizeArticle(item)),
+        }))
+      );
+  }
+
+  getAdminNews(page = 1, pageSize = 200, search = ''): Observable<PagedResult<NewsArticle>> {
+    const params: Record<string, string | number> = { page, pageSize };
+    if (search.trim()) params['search'] = search.trim();
+
+    return this.http
+      .get<PagedResult<NewsAdminDto>>(`${environment.apiUrl}/admin/news`, {
+        params,
+      })
+      .pipe(
+        map((result) => ({
+          ...result,
+          items: result.items.map((item) => this.normalizeArticle(item)),
+        }))
+      );
   }
 
   createNews(formData: FormData): Observable<NewsArticle> {
@@ -52,6 +85,15 @@ export class NewsService {
       image: toBackendAssetUrl(item.image ?? item.imageUrl ?? item.ImageUrl ?? ''),
       publishDate: item.publishDate ?? item.publishDateUtc ?? item.createdAt ?? new Date(),
       author: item.author ?? item.Author ?? 'Admin',
+      titleAr: item.titleAr ?? item.TitleAr,
+      titleEn: item.titleEn ?? item.TitleEn,
+      contentAr: item.contentAr ?? item.ContentAr,
+      contentEn: item.contentEn ?? item.ContentEn,
+      imageUrl: toBackendAssetUrl(item.imageUrl ?? item.ImageUrl ?? item.image ?? ''),
+      publishDateUtc: item.publishDateUtc ?? item.PublishDateUtc,
+      isPublished: item.isPublished ?? item.IsPublished ?? true,
+      createdAtUtc: item.createdAtUtc ?? item.CreatedAtUtc,
+      updatedAtUtc: item.updatedAtUtc ?? item.UpdatedAtUtc,
     };
   }
 }

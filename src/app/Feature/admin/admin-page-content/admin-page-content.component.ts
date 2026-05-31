@@ -6,11 +6,12 @@ import {
   LiveEditType,
   LiveEditorService,
 } from '../../../shared/services/live-editor/live-editor.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-admin-page-content',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-page-content.component.html',
   styleUrl: './admin-page-content.component.css',
 })

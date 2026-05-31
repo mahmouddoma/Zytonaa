@@ -1,6 +1,6 @@
 <div class="categories-container">
   <div class="header-row">
-    <h2 class="page-title">إدارة الفئات</h2>
+    <h2 class="page-title">{{ 'adminCategories' | tr }}</h2>
     <button class="add-btn" (click)="openAddModal()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
         <path
@@ -10,7 +10,7 @@
           stroke-linecap="round"
         />
       </svg>
-      إضافة فئة جديدة
+      {{ 'adminAddCategory' | tr }}
     </button>
   </div>
 
@@ -19,7 +19,7 @@
       <div class="category-image">
         <img [src]="category.imageUrl || category.img" [alt]="category.name" />
         <span class="size-badge" [class]="category.size">{{
-          category.size === "large" ? "كبير" : "صغير"
+          category.size === "large" ? ('adminLarge' | tr) : ('adminSmall' | tr)
         }}</span>
       </div>
       <div class="category-info">
@@ -39,7 +39,7 @@
               stroke-width="2"
             />
           </svg>
-          تعديل
+          {{ 'edit' | tr }}
         </button>
         <button class="delete-btn" (click)="deleteCategory(category)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -49,7 +49,7 @@
               stroke-width="2"
             />
           </svg>
-          حذف
+          {{ 'delete' | tr }}
         </button>
       </div>
     </div>
@@ -59,7 +59,7 @@
   <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
     <div class="modal-content" (click)="$event.stopPropagation()">
       <div class="modal-header">
-        <h3>{{ editMode ? "تعديل فئة" : "إضافة فئة جديدة" }}</h3>
+        <h3>{{ editMode ? ('adminEditCategory' | tr) : ('adminAddCategory' | tr) }}</h3>
         <button class="close-modal-btn" (click)="closeModal()">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path
@@ -73,42 +73,42 @@
 
       <form class="modal-form" (ngSubmit)="saveCategory()">
         <div class="form-group">
-          <label>اسم الفئة</label>
+          <label>{{ 'adminCategoryName' | tr }}</label>
           <input
             type="text"
             [(ngModel)]="formData.name"
             name="name"
-            placeholder="أدخل اسم الفئة"
+            [placeholder]="'adminCategoryNamePlaceholder' | tr"
             required
           />
         </div>
 
         <div class="form-group">
-          <label>الحجم</label>
+          <label>{{ 'adminSize' | tr }}</label>
           <select [(ngModel)]="formData.size" name="size">
-            <option value="small">صغير</option>
-            <option value="large">كبير</option>
+            <option value="small">{{ 'adminSmall' | tr }}</option>
+            <option value="large">{{ 'adminLarge' | tr }}</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label>الصورة</label>
+          <label>{{ 'adminImage' | tr }}</label>
           <input
             type="file"
             accept="image/*"
             (change)="onImageSelect($event)"
           />
           <div class="image-preview" *ngIf="formData.img">
-            <img [src]="formData.img" alt="Preview" />
+            <img [src]="formData.img" [alt]="'adminImage' | tr" />
           </div>
         </div>
 
         <div class="modal-actions">
           <button type="button" class="cancel-btn" (click)="closeModal()">
-            إلغاء
+            {{ 'cancel' | tr }}
           </button>
           <button type="submit" class="save-btn">
-            {{ editMode ? "تحديث" : "حفظ" }}
+            {{ editMode ? ('update' | tr) : ('save' | tr) }}
           </button>
         </div>
       </form>

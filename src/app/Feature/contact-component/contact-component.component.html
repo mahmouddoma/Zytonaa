@@ -60,7 +60,7 @@
                     </ul>
 
                     <div class="ratio ratio-16x9 rounded overflow-hidden mt-auto">
-                        <iframe [src]="mapUrl" style="border: 0" loading="lazy"
+                        <iframe *ngIf="mapUrl" [src]="mapUrl" style="border: 0" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 </div>

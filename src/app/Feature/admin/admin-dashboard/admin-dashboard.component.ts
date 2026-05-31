@@ -1,35 +1,42 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, Router } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { AuthService } from '../../../shared/services/auth/auth.service';
-import { CategoryService } from '../../../shared/services/category/category.service';
-import { ProductService } from '../../../shared/services/product/product.service';
-import { NewsService } from '../../../shared/services/news/news.service';
-import { PdfService } from '../../../shared/services/pdf/pdf.service';
+import { AdminDashboardService } from '../../../shared/services/dashboard/admin-dashboard.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, TranslatePipe],
   templateUrl: './admin-dashboard.component.html',
   styleUrl: './admin-dashboard.component.css',
 })
 export class AdminDashboardComponent implements OnInit {
+  readonly permissions = {
+    dashboard: 'dashboard:read',
+    content: 'content:write',
+    messages: 'messages:manage',
+    translations: 'translations:manage',
+    users: 'users:manage',
+    audit: 'audit:read',
+  };
+
   sidebarOpen = true;
   stats = {
     categories: 0,
     products: 0,
     news: 0,
     pdfs: 0,
+    contactMessages: 0,
+    newContactMessages: 0,
+    liveEdits: 0,
+    translations: 0,
   };
 
   constructor(
     private authService: AuthService,
-    private categoryService: CategoryService,
-    private productService: ProductService,
-    private newsService: NewsService,
-    private pdfService: PdfService,
-    private router: Router
+    private dashboardService: AdminDashboardService
   ) {}
 
   ngOnInit(): void {
@@ -37,17 +44,19 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   loadStats(): void {
-    this.categoryService.getCategories().subscribe((cats) => {
-      this.stats.categories = cats.length;
-    });
-    this.productService.getProducts().subscribe((prods) => {
-      this.stats.products = prods.length;
-    });
-    this.newsService.getNews().subscribe((news) => {
-      this.stats.news = news.length;
-    });
-    this.pdfService.getPdfs().subscribe((pdfs) => {
-      this.stats.pdfs = pdfs.length;
+    if (!this.hasPermission(this.permissions.dashboard)) return;
+
+    this.dashboardService.getOverview().subscribe((overview) => {
+      this.stats = {
+        categories: overview.categoriesCount,
+        products: overview.productsCount,
+        news: overview.newsCount,
+        pdfs: overview.pdfsCount,
+        contactMessages: overview.contactMessagesCount,
+        newContactMessages: overview.newContactMessagesCount,
+        liveEdits: overview.liveEditsCount,
+        translations: overview.translationsCount,
+      };
     });
   }
 
@@ -55,8 +64,11 @@ export class AdminDashboardComponent implements OnInit {
     this.sidebarOpen = !this.sidebarOpen;
   }
 
+  hasPermission(permission: string): boolean {
+    return this.authService.hasPermission(permission);
+  }
+
   logout(): void {
     this.authService.logout();
-    this.router.navigate(['/admin/login']);
   }
 }

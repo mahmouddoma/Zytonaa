@@ -4,11 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { ProductService } from '../../../shared/services/product/product.service';
 import { StorageService } from '../../../shared/services/storage/storage.service';
 import { Product } from '../../../shared/models/admin/admin.models';
+import { LanguageService } from '../../../shared/services/language/language.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-admin-products',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-products.component.html',
   styleUrl: './admin-products.component.css',
 })
@@ -26,20 +28,26 @@ export class AdminProductsComponent implements OnInit {
   };
 
   selectedFile: File | null = null;
+  readonly fallbackProductImage = 'assets/images/product1.jpg';
 
   constructor(
     private productService: ProductService,
-    private storageService: StorageService
+    private storageService: StorageService,
+    private languageService: LanguageService
   ) {}
+
+  t(key: string): string {
+    return this.languageService.t(key);
+  }
 
   ngOnInit(): void {
     this.loadProducts();
   }
 
   loadProducts(): void {
-    this.productService.getProducts().subscribe({
-      next: (prods) => {
-        this.products = prods;
+    this.productService.getAdminProducts().subscribe({
+      next: (result) => {
+        this.products = result.items;
       },
       error: (err) => {
         console.error('Error fetching products:', err);
@@ -55,6 +63,7 @@ export class AdminProductsComponent implements OnInit {
       desc: '',
       img: '',
     };
+    this.selectedFile = null;
     this.showModal = true;
   }
 
@@ -62,6 +71,7 @@ export class AdminProductsComponent implements OnInit {
     this.editMode = true;
     this.selectedProduct = product;
     this.formData = { ...product };
+    this.selectedFile = null;
     this.showModal = true;
   }
 
@@ -69,6 +79,7 @@ export class AdminProductsComponent implements OnInit {
     this.showModal = false;
     this.editMode = false;
     this.selectedProduct = null;
+    this.selectedFile = null;
   }
 
   async onImageSelect(event: any): Promise<void> {
@@ -79,7 +90,7 @@ export class AdminProductsComponent implements OnInit {
         this.formData.img = await this.storageService.imageToBase64(file);
       } catch (error) {
         console.error('Error converting image:', error);
-        alert('حدث خطأ في رفع الصورة');
+        alert(this.t('adminImageUploadError'));
       }
     }
   }
@@ -90,7 +101,7 @@ export class AdminProductsComponent implements OnInit {
       !this.formData.desc ||
       (!this.selectedFile && !this.editMode)
     ) {
-      alert('الرجاء ملء جميع الحقول واختيار صورة');
+      alert(this.t('adminRequiredImage'));
       return;
     }
 
@@ -111,7 +122,7 @@ export class AdminProductsComponent implements OnInit {
           },
           error: (err) => {
             console.error('Error updating product', err);
-            alert('حدث خطأ أثناء تحديث المنتج');
+            alert(this.t('adminProductUpdateError'));
           },
         });
     } else {
@@ -122,23 +133,29 @@ export class AdminProductsComponent implements OnInit {
         },
         error: (err) => {
           console.error('Error creating product', err);
-          alert('حدث خطأ أثناء إضافة المنتج');
+          alert(this.t('adminProductCreateError'));
         },
       });
     }
   }
 
   deleteProduct(product: Product): void {
-    if (confirm(`هل أنت متأكد من حذف المنتج "${product.name}"؟`)) {
+    if (confirm(this.t('adminDeleteProductConfirm').replace('{name}', product.name))) {
       this.productService.deleteProduct(product.id).subscribe({
         next: () => {
           this.loadProducts();
         },
         error: (err) => {
           console.error('Error deleting product', err);
-          alert('حدث خطأ أثناء حذف المنتج');
+          alert(this.t('adminProductDeleteError'));
         },
       });
     }
+  }
+
+  useFallbackImage(event: Event): void {
+    const image = event.target as HTMLImageElement | null;
+    if (!image || image.src.includes(this.fallbackProductImage)) return;
+    image.src = this.fallbackProductImage;
   }
 }

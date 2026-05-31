@@ -1,16 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { AdminService } from '../../../shared/services/admin/admin.service';
 import { StorageService } from '../../../shared/services/storage/storage.service';
 import { Category } from '../../../shared/models/admin/admin.models';
 
 import { CategoryService } from '../../../shared/services/category/category.service';
+import { LanguageService } from '../../../shared/services/language/language.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-admin-categories',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-categories.component.html',
   styleUrl: './admin-categories.component.css',
 })
@@ -27,19 +28,23 @@ export class AdminCategoriesComponent implements OnInit {
   };
 
   constructor(
-    private adminService: AdminService,
     private categoryService: CategoryService,
-    private storageService: StorageService
+    private storageService: StorageService,
+    private languageService: LanguageService
   ) {}
+
+  t(key: string): string {
+    return this.languageService.t(key);
+  }
 
   ngOnInit(): void {
     this.loadCategories();
   }
 
   loadCategories(): void {
-    this.categoryService.getCategories().subscribe({
-      next: (cats) => {
-        this.categories = cats;
+    this.categoryService.getAdminCategories().subscribe({
+      next: (result) => {
+        this.categories = result.items;
       },
       error: (err) => {
         console.error('Error fetching categories:', err);
@@ -54,6 +59,7 @@ export class AdminCategoriesComponent implements OnInit {
       img: '',
       size: 'small',
     };
+    this.selectedFile = null;
     this.showModal = true;
   }
 
@@ -61,6 +67,7 @@ export class AdminCategoriesComponent implements OnInit {
     this.editMode = true;
     this.selectedCategory = category;
     this.formData = { ...category };
+    this.selectedFile = null;
     this.showModal = true;
   }
 
@@ -68,6 +75,7 @@ export class AdminCategoriesComponent implements OnInit {
     this.showModal = false;
     this.editMode = false;
     this.selectedCategory = null;
+    this.selectedFile = null;
   }
 
   selectedFile: File | null = null;
@@ -80,14 +88,14 @@ export class AdminCategoriesComponent implements OnInit {
         this.formData.img = await this.storageService.imageToBase64(file);
       } catch (error) {
         console.error('Error converting image:', error);
-        alert('حدث خطأ في رفع الصورة');
+        alert(this.t('adminImageUploadError'));
       }
     }
   }
 
   saveCategory(): void {
     if (!this.formData.name || (!this.selectedFile && !this.editMode)) {
-      alert('الرجاء ملء جميع الحقول واختيار صورة');
+      alert(this.t('adminRequiredImage'));
       return;
     }
 
@@ -108,7 +116,7 @@ export class AdminCategoriesComponent implements OnInit {
           },
           error: (err) => {
             console.error('Error updating category', err);
-            alert('حدث خطأ أثناء تحديث الفئة');
+            alert(this.t('adminCategoryUpdateError'));
           },
         });
     } else {
@@ -119,14 +127,14 @@ export class AdminCategoriesComponent implements OnInit {
         },
         error: (err) => {
           console.error('Error creating category', err);
-          alert('حدث خطأ أثناء إضافة الفئة');
+          alert(this.t('adminCategoryCreateError'));
         },
       });
     }
   }
 
   deleteCategory(category: Category): void {
-    if (confirm(`هل أنت متأكد من حذف الفئة "${category.name}"؟`)) {
+    if (confirm(this.t('adminDeleteCategoryConfirm').replace('{name}', category.name))) {
       if (category.id) {
         this.categoryService.deleteCategory(category.id).subscribe({
           next: () => {
@@ -134,7 +142,7 @@ export class AdminCategoriesComponent implements OnInit {
           },
           error: (err) => {
             console.error('Error deleting category', err);
-            alert('حدث خطأ أثناء حذف الفئة');
+            alert(this.t('adminCategoryDeleteError'));
           },
         });
       }

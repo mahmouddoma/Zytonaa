@@ -1,14 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CategoryService } from '../../../shared/services/category/category.service';
-import { ProductService } from '../../../shared/services/product/product.service';
-import { NewsService } from '../../../shared/services/news/news.service';
-import { PdfService } from '../../../shared/services/pdf/pdf.service';
+import { AdminDashboardService } from '../../../shared/services/dashboard/admin-dashboard.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-admin-overview',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './admin-overview.component.html',
   styleUrl: './admin-overview.component.css',
 })
@@ -18,31 +16,30 @@ export class AdminOverviewComponent implements OnInit {
     products: 0,
     news: 0,
     pdfs: 0,
+    contactMessages: 0,
+    newContactMessages: 0,
+    liveEdits: 0,
+    translations: 0,
   };
 
-  constructor(
-    private categoryService: CategoryService,
-    private productService: ProductService,
-    private newsService: NewsService,
-    private pdfService: PdfService
-  ) {}
+  constructor(private dashboardService: AdminDashboardService) {}
 
   ngOnInit(): void {
     this.loadStats();
   }
 
   loadStats(): void {
-    this.categoryService.getCategories().subscribe((cats) => {
-      this.stats.categories = cats.length;
-    });
-    this.productService.getProducts().subscribe((prods) => {
-      this.stats.products = prods.length;
-    });
-    this.newsService.getNews().subscribe((news) => {
-      this.stats.news = news.length;
-    });
-    this.pdfService.getPdfs().subscribe((pdfs) => {
-      this.stats.pdfs = pdfs.length;
+    this.dashboardService.getOverview().subscribe((overview) => {
+      this.stats = {
+        categories: overview.categoriesCount,
+        products: overview.productsCount,
+        news: overview.newsCount,
+        pdfs: overview.pdfsCount,
+        contactMessages: overview.contactMessagesCount,
+        newContactMessages: overview.newContactMessagesCount,
+        liveEdits: overview.liveEditsCount,
+        translations: overview.translationsCount,
+      };
     });
   }
 }

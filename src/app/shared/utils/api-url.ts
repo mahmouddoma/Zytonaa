@@ -7,18 +7,21 @@ export function backendOrigin(): string {
 export function toBackendAssetUrl(value?: string | null): string {
   if (!value) return '';
 
+  const path = value.trim();
+  if (!path) return '';
+
   if (
-    value.startsWith('http://') ||
-    value.startsWith('https://') ||
-    value.startsWith('data:') ||
-    value.startsWith('assets/')
+    path.startsWith('http://') ||
+    path.startsWith('https://') ||
+    path.startsWith('data:') ||
+    path.startsWith('assets/')
   ) {
-    return value;
+    return path;
   }
 
-  if (value.startsWith('/uploads')) {
-    return `${backendOrigin()}${value}`;
+  if (path.startsWith('/uploads') || path.startsWith('uploads/')) {
+    return `${backendOrigin()}/${path.replace(/^\/+/, '')}`;
   }
 
-  return value;
+  return path;
 }

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AdminCategoriesComponent } from './admin-categories.component';
+import { appTestProviders } from '../../../testing/test-providers';
 
 describe('AdminCategoriesComponent', () => {
   let component: AdminCategoriesComponent;
@@ -9,6 +10,7 @@ describe('AdminCategoriesComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AdminCategoriesComponent],
+      providers: appTestProviders,
     }).compileComponents();
 
     fixture = TestBed.createComponent(AdminCategoriesComponent);

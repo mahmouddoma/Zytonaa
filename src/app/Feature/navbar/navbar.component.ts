@@ -3,6 +3,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ContentService } from '../../shared/services/content/content.service';
 import { ThemeService } from '../../shared/services/theme/theme.service';
 import { LanguageService } from '../../shared/services/language/language.service';
+import { MainInfoPublicDto } from '../../shared/models/admin/admin.models';
+import { MainInfoService } from '../../shared/services/main-info/main-info.service';
 
 @Component({
   selector: 'app-navbar',
@@ -12,12 +14,17 @@ import { LanguageService } from '../../shared/services/language/language.service
   styleUrl: './navbar.component.css',
 })
 export class NavbarComponent implements OnInit {
+  private readonly fallbackLogoUrl = 'assets/images/profilePic.png';
+
   brand: { name: string; logo: string } | null = null;
   links: Array<{ label: string; route: string; exact?: boolean }> = [];
   cta: { text: string; url: string } | null = null;
+  info: MainInfoPublicDto | null = null;
+  logoLoadFailed = false;
 
   constructor(
     private content: ContentService,
+    private mainInfoService: MainInfoService,
     public themeService: ThemeService,
     public languageService: LanguageService
   ) {
@@ -37,6 +44,31 @@ export class NavbarComponent implements OnInit {
       this.links = nv.links ?? [];
       this.cta = nv.cta ?? null;
     });
+
+    this.mainInfoService.getPublicInfo(this.languageService.language).subscribe({
+      next: (info) => {
+        this.info = info;
+        this.logoLoadFailed = false;
+      },
+      error: (err) => console.warn('Could not load navbar main info.', err),
+    });
+  }
+
+  get logoUrl(): string {
+    if (this.logoLoadFailed) return this.fallbackLogoUrl;
+    return this.info?.logoUrl || this.brand?.logo || this.fallbackLogoUrl;
+  }
+
+  get companyName(): string {
+    return this.info?.companyName || this.brand?.name || 'Zytonaa';
+  }
+
+  get whatsappUrl(): string {
+    const raw = this.info?.whatsAppPhone || this.cta?.url || '';
+    if (raw.startsWith('http')) return raw;
+
+    const phone = raw.replace(/[^\d]/g, '') || '201066670226';
+    return `https://wa.me/${phone}`;
   }
 
   t(key: string): string {
@@ -49,5 +81,9 @@ export class NavbarComponent implements OnInit {
 
   toggleTheme(): void {
     this.themeService.toggle();
+  }
+
+  useFallbackLogo(): void {
+    this.logoLoadFailed = true;
   }
 }

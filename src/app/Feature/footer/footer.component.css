@@ -2,6 +2,7 @@
 .footer {
   background: #0c110f;
   color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Description */
@@ -100,28 +101,61 @@
   font-size: 1.1rem;
 }
 
-/* Newsletter input */
-.footer form .form-control {
-  background: #1a2421;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #e8f2ec;
-  font-size: 0.9rem;
+:host-context(body.theme-light) .footer {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 249, 245, 0.98)),
+    #f7fbf7;
+  border-top: 1px solid rgba(35, 136, 79, 0.16);
+  box-shadow: 0 -12px 32px rgba(22, 54, 38, 0.08);
+  color: var(--zy-text);
 }
 
-.footer form .form-control::placeholder {
-  color: #7b8a83;
+:host-context(body.theme-light) .gradient-text {
+  background: linear-gradient(135deg, #17683a, #b96d00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.footer form .form-control:focus {
-  border-color: #2ea35f;
-  box-shadow: 0 0 0 0.25rem rgba(46, 163, 95, 0.18);
-  background: #1f2926;
-  color: #e8f2ec;
+:host-context(body.theme-light) .footer-title,
+:host-context(body.theme-light) .footer h6,
+:host-context(body.theme-light) .footer small {
+  color: var(--zy-heading) !important;
 }
 
-.footer form .btn-brand {
-  white-space: nowrap;
-  padding: 0.5rem 1.25rem;
+:host-context(body.theme-light) .footer-desc,
+:host-context(body.theme-light) .footer .small,
+:host-context(body.theme-light) .footer-links li a,
+:host-context(body.theme-light) .footer-contact li,
+:host-context(body.theme-light) .footer-contact li span {
+  color: var(--zy-muted) !important;
+}
+
+:host-context(body.theme-light) .footer-links li a:hover,
+:host-context(body.theme-light) .footer-contact li a:hover {
+  color: var(--zy-accent-2) !important;
+}
+
+:host-context(body.theme-light) .footer-contact li a,
+:host-context(body.theme-light) .icon-accent {
+  color: var(--zy-primary) !important;
+}
+
+:host-context(body.theme-light) .social-icon {
+  background: rgba(35, 136, 79, 0.08);
+  border-color: rgba(35, 136, 79, 0.18);
+  color: var(--zy-primary);
+}
+
+:host-context(body.theme-light) .social-icon i {
+  color: currentColor !important;
+}
+
+:host-context(body.theme-light) .social-icon:hover {
+  background: linear-gradient(135deg, var(--zy-primary), var(--zy-primary-2));
+  border-color: var(--zy-primary);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(35, 136, 79, 0.22);
 }
 
 /* Tablet and down */
@@ -164,13 +198,6 @@
     font-size: 1rem;
   }
 
-  .footer form {
-    flex-direction: column !important;
-  }
-
-  .footer form .btn-brand {
-    width: 100%;
-  }
 }
 
 /* XS */

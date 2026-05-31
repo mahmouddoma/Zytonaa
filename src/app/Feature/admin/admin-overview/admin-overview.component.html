@@ -1,5 +1,5 @@
 <div class="overview-container">
-  <h2 class="page-title">نظرة عامة</h2>
+  <h2 class="page-title">{{ 'adminOverview' | tr }}</h2>
 
   <div class="stats-grid">
     <div class="stat-card">
@@ -14,7 +14,7 @@
       </div>
       <div class="stat-info">
         <h3>{{ stats.categories }}</h3>
-        <p>الفئات</p>
+        <p>{{ 'adminCategories' | tr }}</p>
       </div>
     </div>
 
@@ -30,7 +30,7 @@
       </div>
       <div class="stat-info">
         <h3>{{ stats.products }}</h3>
-        <p>المنتجات</p>
+        <p>{{ 'adminProducts' | tr }}</p>
       </div>
     </div>
 
@@ -46,7 +46,7 @@
       </div>
       <div class="stat-info">
         <h3>{{ stats.news }}</h3>
-        <p>الأخبار</p>
+        <p>{{ 'adminNews' | tr }}</p>
       </div>
     </div>
 
@@ -63,13 +63,13 @@
       </div>
       <div class="stat-info">
         <h3>{{ stats.pdfs }}</h3>
-        <p>ملفات PDF</p>
+        <p>{{ 'adminPdfs' | tr }}</p>
       </div>
     </div>
   </div>
 
   <div class="welcome-message">
-    <h3>مرحباً في لوحة التحكم</h3>
-    <p>من هنا يمكنك إدارة كل محتوى الموقع بسهولة</p>
+    <h3>{{ 'adminWelcomeTitle' | tr }}</h3>
+    <p>{{ 'adminWelcomeText' | tr }}</p>
   </div>
 </div>

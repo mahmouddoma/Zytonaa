@@ -24,7 +24,8 @@
             </div>
 
             <div class="col-12 col-lg-6">
-                <div class="row g-3">
+                <div class="loading-state" *ngIf="loading">{{ 'loading' | tr }}</div>
+                <div class="row g-3" *ngIf="!loading">
                     <div class="col-12" *ngFor="let article of newsArticles">
                         <article class="card-zy news-mini-card p-3">
                             <div class="d-flex justify-content-between align-items-start gap-2">
@@ -43,13 +44,10 @@
             </div>
         </div>
 
-        <div class="news-cta card-zy mt-4 mt-md-5 p-3 p-md-4 d-flex flex-column flex-md-row
-                align-items-center justify-content-between gap-3">
-            <div>
-                <h5 class="mb-1 fw-bold">{{ 'subscribeNewsTitle' | tr }}</h5>
-                <p class="mb-0 news-cta-text">{{ 'subscribeNewsText' | tr }}</p>
-            </div>
-            <button class="btn btn-brand btn-sm px-4">{{ 'subscribe' | tr }}</button>
+        <div class="public-pagination" *ngIf="!loading && totalCount > pageSize">
+            <button type="button" (click)="goToPage(page - 1)" [disabled]="page === 1">{{ 'previous' | tr }}</button>
+            <span>{{ page }} / {{ totalPages }}</span>
+            <button type="button" (click)="goToPage(page + 1)" [disabled]="page === totalPages">{{ 'next' | tr }}</button>
         </div>
     </div>
 </section>

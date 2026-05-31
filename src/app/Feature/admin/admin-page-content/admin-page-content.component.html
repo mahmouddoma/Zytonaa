@@ -1,12 +1,12 @@
 <div class="page-content-admin" dir="ltr">
   <header class="page-header">
     <div>
-      <h2>Page Content CRUD</h2>
-      <p>Manage saved Live Editor changes by page.</p>
+      <h2>{{ 'adminPageContentTitle' | tr }}</h2>
+      <p>{{ 'adminPageContentSubtitle' | tr }}</p>
     </div>
 
     <label>
-      Page
+      {{ 'adminPageLabel' | tr }}
       <select [(ngModel)]="selectedRoute" (change)="loadRecords()">
         <option *ngFor="let route of routes" [value]="route">{{ route }}</option>
       </select>
@@ -15,41 +15,41 @@
 
   <section class="content-grid">
     <form class="editor-form" (ngSubmit)="save()">
-      <h3>{{ editingId ? "Edit item" : "Create item" }}</h3>
+      <h3>{{ editingId ? ('adminEditItem' | tr) : ('adminCreateItem' | tr) }}</h3>
 
       <label>
-        Route
+        {{ 'adminRoute' | tr }}
         <select [(ngModel)]="form.route" name="route">
           <option *ngFor="let route of routes" [value]="route">{{ route }}</option>
         </select>
       </label>
 
       <label>
-        CSS Selector
+        {{ 'adminCssSelector' | tr }}
         <input type="text" [(ngModel)]="form.selector" name="selector" />
       </label>
 
       <label>
-        Label
+        {{ 'adminLabel' | tr }}
         <input type="text" [(ngModel)]="form.label" name="label" />
       </label>
 
       <label>
-        Type
+        {{ 'adminType' | tr }}
         <select [(ngModel)]="form.type" name="type">
-          <option value="text">Text</option>
-          <option value="image">Image</option>
+          <option value="text">{{ 'adminText' | tr }}</option>
+          <option value="image">{{ 'adminImage' | tr }}</option>
         </select>
       </label>
 
       <label>
-        Value
+        {{ 'adminValue' | tr }}
         <textarea rows="8" [(ngModel)]="form.value" name="value"></textarea>
       </label>
 
       <div class="form-actions">
-        <button type="submit">Save</button>
-        <button type="button" class="secondary" (click)="startCreate()">New</button>
+        <button type="submit">{{ 'save' | tr }}</button>
+        <button type="button" class="secondary" (click)="startCreate()">{{ 'new' | tr }}</button>
       </div>
     </form>
 
@@ -57,17 +57,17 @@
       <article class="record" *ngFor="let record of records">
         <div>
           <strong>{{ record.label || record.selector }}</strong>
-          <span>{{ record.type }} · {{ record.selector }}</span>
+          <span>{{ record.type === 'image' ? ('adminImage' | tr) : ('adminText' | tr) }} · {{ record.selector }}</span>
         </div>
         <p>{{ record.value }}</p>
         <div class="record-actions">
-          <button type="button" (click)="startEdit(record)">Edit</button>
-          <button type="button" class="danger" (click)="delete(record)">Delete</button>
+          <button type="button" (click)="startEdit(record)">{{ 'edit' | tr }}</button>
+          <button type="button" class="danger" (click)="delete(record)">{{ 'delete' | tr }}</button>
         </div>
       </article>
 
       <div class="empty-state" *ngIf="!records.length">
-        No saved changes for this page yet. Use Live Editor to click elements and create them faster.
+        {{ 'adminNoPageChanges' | tr }}
       </div>
     </div>
   </section>

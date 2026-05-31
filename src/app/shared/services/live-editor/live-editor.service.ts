@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { toBackendAssetUrl } from '../../utils/api-url';
+import { LanguageService } from '../language/language.service';
 
 export type LiveEditType = 'text' | 'image';
 
@@ -20,7 +21,7 @@ export interface LiveEditRecord {
 
 @Injectable({ providedIn: 'root' })
 export class LiveEditorService {
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private languageService: LanguageService) {}
 
   getAll(): Observable<LiveEditRecord[]> {
     return this.http
@@ -38,7 +39,9 @@ export class LiveEditorService {
 
   getPublicByRoute(route: string): Observable<LiveEditRecord[]> {
     const normalizedRoute = this.normalizeRoute(route);
-    const params = new HttpParams().set('route', normalizedRoute).set('lang', 'ar');
+    const params = new HttpParams()
+      .set('route', normalizedRoute)
+      .set('lang', this.languageService.language);
     return this.http
       .get<any[]>(`${environment.apiUrl}/live-edits`, { params })
       .pipe(map((items) => items.map((item) => this.normalize(item))));

@@ -1,15 +1,12 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, map } from 'rxjs';
+import { BehaviorSubject, Observable, map, throwError } from 'rxjs';
 import { StorageService } from '../storage/storage.service';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
 import { environment } from '../../../../environments/environment';
 import {
-  ChangeInitialPasswordRequest,
-  ChangeInitialPasswordResponse,
-  LoginRequest,
-  LoginResponse,
+  AuthUser,
   OtpAuthResponse,
   RequestOtpResponse,
 } from '../../models/auth/auth.models';
@@ -43,10 +40,6 @@ export class AuthService {
     return false;
   }
 
-  login(data: LoginRequest): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${environment.apiUrl}/Auth/Login`, data);
-  }
-
   requestOtp(email: string): Observable<RequestOtpResponse> {
     return this.http
       .post<RequestOtpResponse>(`${environment.apiUrl}/auth/request-otp`, {
@@ -71,6 +64,10 @@ export class AuthService {
 
   refreshToken(): Observable<OtpAuthResponse> {
     const refreshToken = this.storageService.getItem(this.REFRESH_TOKEN_KEY);
+    if (!refreshToken) {
+      return throwError(() => new Error('Refresh token is missing.'));
+    }
+
     return this.http
       .post<OtpAuthResponse>(`${environment.apiUrl}/auth/refresh-token`, {
         refreshToken,
@@ -78,28 +75,13 @@ export class AuthService {
       .pipe(map((response) => this.storeAuthResponse(response)));
   }
 
-  getCurrentUser(): Observable<any> {
-    return this.http.get<any>(`${environment.apiUrl}/auth/me`);
-  }
-
-  changePassword(data: any): Observable<any> {
-    return this.http.post<any>(`${environment.apiUrl}/Auth/change-password`, data);
-  }
-
-  changeInitialPassword(
-    data: ChangeInitialPasswordRequest
-  ): Observable<ChangeInitialPasswordResponse> {
-    return this.http
-      .post<ChangeInitialPasswordResponse>(
-        `${environment.apiUrl}/Auth/change-initial-password`,
-        data
-      )
-      .pipe(
-        map((response) => {
-          this.storageService.removeItem(this.REQUIRES_PASSWORD_CHANGE_KEY);
-          return response;
-        })
-      );
+  getCurrentUser(): Observable<AuthUser> {
+    return this.http.get<AuthUser>(`${environment.apiUrl}/auth/me`).pipe(
+      map((user) => {
+        this.storeUser(user);
+        return user;
+      })
+    );
   }
 
   logout(): void {
@@ -119,18 +101,19 @@ export class AuthService {
   private storeAuthResponse(response: OtpAuthResponse): OtpAuthResponse {
     this.storageService.setItem(this.AUTH_KEY, response.accessToken);
     this.storageService.setItem(this.REFRESH_TOKEN_KEY, response.refreshToken);
-    this.storageService.setItem(this.USER_KEY, JSON.stringify(response.user));
-    this.storageService.setItem(this.ROLE_KEY, response.user.roleName);
-    this.storageService.setItem(
-      this.PERMISSIONS_KEY,
-      JSON.stringify(response.user.permissions)
-    );
+    this.storeUser(response.user);
     this.storageService.removeItem(this.REQUIRES_PASSWORD_CHANGE_KEY);
     this.isAuthenticatedSubject.next(true);
     return response;
   }
 
-  private performLogoutCleanup(): void {
+  private storeUser(user: AuthUser): void {
+    this.storageService.setItem(this.USER_KEY, user);
+    this.storageService.setItem(this.ROLE_KEY, user.roleName);
+    this.storageService.setItem(this.PERMISSIONS_KEY, user.permissions);
+  }
+
+  clearAuthState(navigate = false): void {
     this.storageService.removeItem(this.AUTH_KEY);
     this.storageService.removeItem(this.REFRESH_TOKEN_KEY);
     this.storageService.removeItem(this.USER_KEY);
@@ -138,7 +121,13 @@ export class AuthService {
     this.storageService.removeItem(this.PERMISSIONS_KEY);
     this.storageService.removeItem(this.REQUIRES_PASSWORD_CHANGE_KEY);
     this.isAuthenticatedSubject.next(false);
-    this.router.navigate(['/admin/login']);
+    if (navigate) {
+      this.router.navigate(['/admin/login']);
+    }
+  }
+
+  private performLogoutCleanup(): void {
+    this.clearAuthState(true);
   }
 
   isLoggedIn(): boolean {
@@ -154,15 +143,24 @@ export class AuthService {
   }
 
   getPermissions(): string[] {
-    const permissions = this.storageService.getItem<string>(
+    const permissions = this.storageService.getItem<string[] | string>(
       this.PERMISSIONS_KEY
     );
     if (!permissions) return [];
+    if (Array.isArray(permissions)) return permissions;
     try {
       return JSON.parse(permissions);
     } catch {
       return [];
     }
+  }
+
+  getStoredUser(): AuthUser | null {
+    return this.storageService.getItem<AuthUser>(this.USER_KEY);
+  }
+
+  hasPermission(permission: string): boolean {
+    return this.getPermissions().includes(permission);
   }
 
   requiresPasswordChange(): boolean {

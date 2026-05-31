@@ -4,8 +4,8 @@
     [class.nav-ltr]="languageService.language === 'en'">
     <div class="container container-narrow">
         <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
-            <img src="assets/images/profilePic.png" width="34" height="34" alt="Zytonaa">
-            <strong>زيتونة</strong>
+            <img [src]="logoUrl" width="34" height="34" [alt]="companyName" (error)="useFallbackLogo()">
+            <strong>{{ companyName }}</strong>
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navZy">
@@ -43,7 +43,7 @@
                     </button>
                 </div>
 
-                <a href="https://wa.me/966XXXXXXXXX" target="_blank"
+                <a [href]="whatsappUrl" target="_blank"
                     class="btn btn-sm btn-whatsapp d-flex align-items-center gap-2">
                     {{ t('orderNow') }}
                     <i class="bi bi-whatsapp"></i>

@@ -14,6 +14,8 @@ import {
   LiveEditType,
   LiveEditorService,
 } from '../../../shared/services/live-editor/live-editor.service';
+import { LanguageService } from '../../../shared/services/language/language.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 interface SelectedEditable {
   selector: string;
@@ -25,7 +27,7 @@ interface SelectedEditable {
 @Component({
   selector: 'app-admin-live-editor',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-live-editor.component.html',
   styleUrl: './admin-live-editor.component.css',
 })
@@ -33,11 +35,11 @@ export class AdminLiveEditorComponent implements OnInit {
   @ViewChild('previewFrame') previewFrame?: ElementRef<HTMLIFrameElement>;
 
   routes = [
-    { label: 'Home', path: '/' },
-    { label: 'About', path: '/about' },
-    { label: 'Products', path: '/products' },
-    { label: 'News', path: '/news' },
-    { label: 'Contact', path: '/contact' },
+    { labelKey: 'home', path: '/' },
+    { labelKey: 'about', path: '/about' },
+    { labelKey: 'products', path: '/products' },
+    { labelKey: 'newsTitle', path: '/news' },
+    { labelKey: 'contact', path: '/contact' },
   ];
 
   selectedRoute = '/';
@@ -51,9 +53,18 @@ export class AdminLiveEditorComponent implements OnInit {
     private liveEditorService: LiveEditorService,
     private sanitizer: DomSanitizer,
     private zone: NgZone,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    public languageService: LanguageService
   ) {
     this.safePreviewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.previewUrl);
+  }
+
+  t(key: string): string {
+    return this.languageService.t(key);
+  }
+
+  typeLabel(type: LiveEditType): string {
+    return type === 'image' ? this.t('adminImage') : this.t('adminText');
   }
 
   ngOnInit(): void {
@@ -100,11 +111,11 @@ export class AdminLiveEditorComponent implements OnInit {
         next: () => {
           this.applySelectedToFrame();
           this.loadRouteEdits();
-          this.statusMessage = 'Saved';
+          this.statusMessage = this.t('adminSaved');
         },
         error: (err) => {
           console.error('Live edit save error:', err);
-          this.statusMessage = 'Save failed';
+          this.statusMessage = this.t('adminSaveFailed');
         },
       });
   }
@@ -129,7 +140,7 @@ export class AdminLiveEditorComponent implements OnInit {
   }
 
   clearRoute(): void {
-    if (!confirm('Clear all edits for this page?')) return;
+    if (!confirm(this.t('adminClearPage'))) return;
 
     this.liveEditorService.clearRoute(this.selectedRoute).subscribe({
       next: () => {
@@ -288,7 +299,7 @@ export class AdminLiveEditorComponent implements OnInit {
 
   private createLabel(element: HTMLElement): string {
     if (this.isImageElement(element)) {
-      return element.getAttribute('alt') || 'Image';
+      return element.getAttribute('alt') || this.t('adminImage');
     }
 
     const text = element.textContent?.trim().replace(/\s+/g, ' ') || element.tagName;

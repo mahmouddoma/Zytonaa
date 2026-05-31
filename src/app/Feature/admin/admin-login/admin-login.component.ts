@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../shared/services/auth/auth.service';
+import { LanguageService } from '../../../shared/services/language/language.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-admin-login',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-login.component.html',
   styleUrl: './admin-login.component.css',
 })
@@ -19,7 +21,15 @@ export class AdminLoginComponent {
   isLoading = false;
   otpSent = false;
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private languageService: LanguageService
+  ) {}
+
+  t(key: string): string {
+    return this.languageService.t(key);
+  }
 
   sendOtp(): void {
     this.errorMessage = '';
@@ -27,7 +37,7 @@ export class AdminLoginComponent {
     this.isLoading = true;
 
     if (!this.email) {
-      this.errorMessage = 'Please enter your admin email.';
+      this.errorMessage = this.t('adminEnterEmail');
       this.isLoading = false;
       return;
     }
@@ -37,9 +47,9 @@ export class AdminLoginComponent {
         this.isLoading = false;
         if (response.sent) {
           this.otpSent = true;
-          this.deliveryMessage = 'OTP sent to your email.';
+          this.deliveryMessage = this.t('adminOtpSent');
         } else {
-          this.errorMessage = 'Email delivery failed. Check SMTP settings.';
+          this.errorMessage = this.t('adminOtpDeliveryFailed');
         }
       },
       error: (err) => {
@@ -47,8 +57,8 @@ export class AdminLoginComponent {
         this.isLoading = false;
         this.errorMessage =
           err?.status === 429
-            ? 'Too many OTP requests. Wait a few minutes, then try again.'
-            : err?.error?.message || 'Could not create OTP. Try again.';
+            ? this.t('adminTooManyOtp')
+            : err?.error?.message || this.t('adminCouldNotCreateOtp');
       },
     });
   }
@@ -70,7 +80,7 @@ export class AdminLoginComponent {
       error: (err) => {
         console.error('OTP verify error:', err);
         this.isLoading = false;
-        this.errorMessage = 'Invalid or expired OTP.';
+        this.errorMessage = this.t('adminInvalidOtp');
         this.otp = '';
       },
     });

@@ -2,19 +2,52 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { Category } from '../../models/admin/admin.models';
+import { Category, CategoryAdminDto, PagedResult } from '../../models/admin/admin.models';
 import { toBackendAssetUrl } from '../../utils/api-url';
+import { LanguageService } from '../language/language.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CategoryService {
   private http = inject(HttpClient);
+  private languageService = inject(LanguageService);
 
   getCategories(): Observable<Category[]> {
     return this.http
-      .get<any[]>(`${environment.apiUrl}/categories`, { params: { lang: 'ar' } })
+      .get<any[]>(`${environment.apiUrl}/categories`, {
+        params: { lang: this.languageService.language },
+      })
       .pipe(map((items) => items.map((item) => this.normalizeCategory(item))));
+  }
+
+  getCategoriesPage(page = 1, pageSize = 12): Observable<PagedResult<Category>> {
+    return this.http
+      .get<PagedResult<any>>(`${environment.apiUrl}/categories`, {
+        params: { lang: this.languageService.language, paged: true, page, pageSize },
+      })
+      .pipe(
+        map((result) => ({
+          ...result,
+          items: result.items.map((item) => this.normalizeCategory(item)),
+        }))
+      );
+  }
+
+  getAdminCategories(page = 1, pageSize = 200, search = ''): Observable<PagedResult<Category>> {
+    const params: Record<string, string | number> = { page, pageSize };
+    if (search.trim()) params['search'] = search.trim();
+
+    return this.http
+      .get<PagedResult<CategoryAdminDto>>(`${environment.apiUrl}/admin/categories`, {
+        params,
+      })
+      .pipe(
+        map((result) => ({
+          ...result,
+          items: result.items.map((item) => this.normalizeCategory(item)),
+        }))
+      );
   }
 
   createCategory(formData: FormData): Observable<Category> {
@@ -52,6 +85,10 @@ export class CategoryService {
       size: item.size ?? item.Size ?? 'small',
       displayOrder: item.displayOrder ?? item.DisplayOrder,
       isActive: item.isActive ?? item.IsActive ?? true,
+      nameAr: item.nameAr ?? item.NameAr,
+      nameEn: item.nameEn ?? item.NameEn,
+      createdAtUtc: item.createdAtUtc ?? item.CreatedAtUtc,
+      updatedAtUtc: item.updatedAtUtc ?? item.UpdatedAtUtc,
     };
   }
 }
