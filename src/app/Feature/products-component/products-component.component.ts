@@ -1,8 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
 import { ProductService } from '../../shared/services/product/product.service';
 import { Product } from '../../shared/models/admin/admin.models';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { LanguageService } from '../../shared/services/language/language.service';
 
 @Component({
   selector: 'app-products-component',
@@ -11,7 +13,7 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
   templateUrl: './products-component.component.html',
   styleUrl: './products-component.component.css',
 })
-export class ProductsComponentComponent implements OnInit {
+export class ProductsComponentComponent implements OnInit, OnDestroy {
   readonly fallbackProductImage = 'assets/images/product1.jpg';
 
   selectedProduct: Product | null = null;
@@ -20,11 +22,22 @@ export class ProductsComponentComponent implements OnInit {
   pageSize = 12;
   totalCount = 0;
   loading = false;
+  private readonly destroy$ = new Subject<void>();
 
-  constructor(private productService: ProductService) {}
+  constructor(
+    private productService: ProductService,
+    private languageService: LanguageService
+  ) {}
 
   ngOnInit(): void {
-    this.loadProducts();
+    this.languageService.languageChanges$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => this.loadProducts());
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   get totalPages(): number {
@@ -33,17 +46,23 @@ export class ProductsComponentComponent implements OnInit {
 
   loadProducts(): void {
     this.loading = true;
-    this.productService.getProductsPage(this.page, this.pageSize).subscribe({
-      next: (result) => {
-        this.products = result.items;
-        this.totalCount = result.totalCount;
-        this.loading = false;
-      },
-      error: (err) => {
-        console.error('Error fetching products:', err);
-        this.loading = false;
-      },
-    });
+    this.productService
+      .getProductsPage(this.page, this.pageSize)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (result) => {
+          this.products = result.items;
+          this.selectedProduct = this.selectedProduct
+            ? this.products.find((product) => product.id === this.selectedProduct?.id) ?? null
+            : null;
+          this.totalCount = result.totalCount;
+          this.loading = false;
+        },
+        error: (err) => {
+          console.error('Error fetching products:', err);
+          this.loading = false;
+        },
+      });
   }
 
   openDetails(product: Product) {

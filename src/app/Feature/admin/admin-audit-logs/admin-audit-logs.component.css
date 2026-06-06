@@ -1,5 +1,5 @@
 .audit-container {
-  direction: ltr;
+  direction: inherit;
   color: var(--zy-text, #25332b);
 }
 
@@ -52,14 +52,14 @@
 
 .audit-table {
   width: 100%;
-  min-width: 960px;
+  min-width: 880px;
   border-collapse: collapse;
 }
 
 .audit-table th,
 .audit-table td {
   padding: 14px 16px;
-  text-align: left;
+  text-align: start;
   border-bottom: 1px solid var(--zy-border, #dde5df);
   vertical-align: top;
 }
@@ -75,6 +75,66 @@
   color: var(--zy-text, #25332b);
   font-size: 14px;
   overflow-wrap: anywhere;
+}
+
+.date-cell {
+  width: 180px;
+  color: var(--zy-muted, #66756d) !important;
+  font-weight: 700;
+}
+
+.event-cell {
+  min-width: 300px;
+}
+
+.event-cell strong,
+.event-cell span {
+  display: block;
+}
+
+.event-cell strong {
+  color: var(--zy-heading, #193324);
+  font-size: 15px;
+}
+
+.event-cell span {
+  margin-top: 4px;
+  color: var(--zy-muted, #66756d);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.module-pill,
+.result-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.module-pill {
+  color: var(--zy-heading, #193324);
+  background: var(--zy-surface-soft, rgba(0, 0, 0, 0.05));
+  border: 1px solid var(--zy-border, #dde5df);
+}
+
+.result-badge.success {
+  color: #fff;
+  background: var(--zy-primary, #2ea35f);
+}
+
+.result-badge.failed {
+  color: #fff;
+  background: var(--zy-danger, #c0392b);
+}
+
+.result-badge.neutral {
+  color: var(--zy-heading, #193324);
+  background: var(--zy-surface-2, #eef5f0);
 }
 
 .secondary-btn,
@@ -166,9 +226,15 @@
   overflow-wrap: anywhere;
 }
 
-.modal-header span {
+.modal-header span,
+.modal-header p {
   color: var(--zy-muted, #66756d);
   font-size: 13px;
+}
+
+.modal-header p {
+  margin: 8px 0 0;
+  line-height: 1.5;
 }
 
 .icon-btn {
@@ -200,16 +266,17 @@
   overflow-wrap: anywhere;
 }
 
-.details-json {
-  margin: 0;
-  padding: 20px;
-  background: var(--zy-surface-2, #f7faf8);
-  color: var(--zy-text, #25332b);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
 @media (max-width: 640px) {
+  .header-row {
+    display: grid;
+  }
+
+  .toolbar,
+  .toolbar input,
+  .toolbar button {
+    width: 100%;
+  }
+
   .audit-meta {
     grid-template-columns: 1fr;
   }

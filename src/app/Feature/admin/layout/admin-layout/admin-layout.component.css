@@ -1,0 +1,93 @@
+.admin-shell {
+  --admin-sidebar-width: 280px;
+  --admin-sidebar-collapsed-width: 76px;
+  --zy-bg: #08130f;
+  --zy-bg-radial: radial-gradient(
+    ellipse 1200px 720px at 55% -180px,
+    #1b3429 0%,
+    #0b1712 52%,
+    #07100c 100%
+  );
+  --zy-surface: #12211a;
+  --zy-surface-2: #172a21;
+  --zy-surface-soft: rgba(255, 255, 255, 0.1);
+  --zy-border: rgba(218, 239, 226, 0.2);
+  --zy-text: #f1fbf5;
+  --zy-heading: #ffffff;
+  --zy-muted: #d2e3da;
+  --zy-input-bg: #13241c;
+  --zy-input-text: #ffffff;
+  --admin-muted-strong: #e0eee7;
+  --admin-muted-soft: #b7cabf;
+  min-height: 100vh;
+  background: var(--zy-bg-radial);
+  color: var(--zy-text);
+  isolation: isolate;
+}
+
+.admin-workspace {
+  min-height: 100vh;
+  margin-inline-start: var(--admin-sidebar-width);
+  display: flex;
+  flex-direction: column;
+  transition: margin 180ms ease;
+}
+
+.admin-shell.is-sidebar-collapsed .admin-workspace {
+  margin-inline-start: var(--admin-sidebar-collapsed-width);
+}
+
+.admin-content {
+  width: 100%;
+  flex: 1;
+  padding: clamp(16px, 2.2vw, 28px);
+  overflow-x: hidden;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  border: 0;
+  background: rgba(0, 0, 0, 0.48);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.sidebar-backdrop.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 767.98px) {
+  .admin-workspace,
+  .admin-shell.is-sidebar-collapsed .admin-workspace {
+    margin-inline-start: 0;
+  }
+
+  .admin-content {
+    padding: 14px;
+  }
+}
+
+:host-context(body.theme-light) .admin-shell {
+  --zy-bg: #f4f7f1;
+  --zy-bg-radial: radial-gradient(
+    ellipse 1200px 680px at 60% -120px,
+    #dff1e5 0%,
+    #f8fbf6 58%,
+    #eef5ef 100%
+  );
+  --zy-surface: #ffffff;
+  --zy-surface-2: #f3f8f5;
+  --zy-surface-soft: rgba(15, 61, 38, 0.08);
+  --zy-border: rgba(15, 61, 38, 0.18);
+  --zy-text: #102018;
+  --zy-heading: #07150f;
+  --zy-muted: #3f594d;
+  --zy-input-bg: #ffffff;
+  --zy-input-text: #102018;
+  --admin-muted-strong: #253b30;
+  --admin-muted-soft: #526b5f;
+}

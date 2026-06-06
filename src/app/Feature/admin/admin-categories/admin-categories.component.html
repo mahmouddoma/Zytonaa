@@ -73,13 +73,24 @@
 
       <form class="modal-form" (ngSubmit)="saveCategory()">
         <div class="form-group">
-          <label>{{ 'adminCategoryName' | tr }}</label>
+          <label>{{ 'adminCategoryNameAr' | tr }}</label>
           <input
             type="text"
-            [(ngModel)]="formData.name"
-            name="name"
-            [placeholder]="'adminCategoryNamePlaceholder' | tr"
+            [(ngModel)]="formData.nameAr"
+            name="nameAr"
+            [placeholder]="'adminCategoryNameArPlaceholder' | tr"
             required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>{{ 'adminCategoryNameEn' | tr }}</label>
+          <input
+            type="text"
+            class="ltr-field"
+            [(ngModel)]="formData.nameEn"
+            name="nameEn"
+            [placeholder]="'adminCategoryNameEnPlaceholder' | tr"
           />
         </div>
 

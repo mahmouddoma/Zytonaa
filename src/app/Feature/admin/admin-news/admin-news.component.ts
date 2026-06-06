@@ -22,7 +22,11 @@ export class AdminNewsComponent implements OnInit {
 
   formData: NewsArticle = {
     title: '',
+    titleAr: '',
+    titleEn: '',
     content: '',
+    contentAr: '',
+    contentEn: '',
     image: '',
     publishDate: new Date(),
     author: '',
@@ -63,7 +67,11 @@ export class AdminNewsComponent implements OnInit {
     this.editMode = false;
     this.formData = {
       title: '',
+      titleAr: '',
+      titleEn: '',
       content: '',
+      contentAr: '',
+      contentEn: '',
       image: '',
       publishDate: new Date(),
       author: this.t('adminAuthor'),
@@ -75,7 +83,14 @@ export class AdminNewsComponent implements OnInit {
   openEditModal(article: NewsArticle): void {
     this.editMode = true;
     this.selectedArticle = article;
-    this.formData = { ...article };
+    this.formData = {
+      ...article,
+      titleAr: article.titleAr || article.title || '',
+      titleEn: article.titleEn || '',
+      contentAr: article.contentAr || article.content || '',
+      contentEn: article.contentEn || '',
+      image: article.image || article.imageUrl || '',
+    };
     this.selectedFile = null;
     this.showModal = true;
   }
@@ -101,9 +116,18 @@ export class AdminNewsComponent implements OnInit {
   }
 
   saveArticle(): void {
+    const titleAr = (this.formData.titleAr || this.formData.title || '').trim();
+    const titleEn = (this.formData.titleEn || '').trim();
+    const contentAr = (
+      this.formData.contentAr ||
+      this.formData.content ||
+      ''
+    ).trim();
+    const contentEn = (this.formData.contentEn || '').trim();
+
     if (
-      !this.formData.title ||
-      !this.formData.content ||
+      !titleAr ||
+      !contentAr ||
       (!this.selectedFile && !this.editMode)
     ) {
       alert(this.t('adminRequiredImage'));
@@ -111,8 +135,12 @@ export class AdminNewsComponent implements OnInit {
     }
 
     const formData = new FormData();
-    formData.append('Title', this.formData.title);
-    formData.append('Content', this.formData.content);
+    formData.append('Title', titleAr);
+    formData.append('TitleAr', titleAr);
+    formData.append('Content', contentAr);
+    formData.append('ContentAr', contentAr);
+    formData.append('TitleEn', titleEn);
+    formData.append('ContentEn', contentEn);
     if (this.formData.author) {
       formData.append('Author', this.formData.author);
     }

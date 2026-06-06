@@ -73,27 +73,36 @@ export class NewsService {
   }
 
   private normalizeArticle(item: any): NewsArticle {
+    const titleAr = item.titleAr ?? item.TitleAr ?? item.title ?? item.Title ?? '';
+    const titleEn = item.titleEn ?? item.TitleEn ?? null;
+    const contentAr =
+      item.contentAr ??
+      item.ContentAr ??
+      item.content ??
+      item.Content ??
+      '';
+    const contentEn = item.contentEn ?? item.ContentEn ?? null;
+
     return {
       id: item.id ?? item.newsId,
-      title: item.title ?? item.Title ?? item.titleAr ?? item.TitleAr ?? '',
-      content:
-        item.content ??
-        item.Content ??
-        item.contentAr ??
-        item.ContentAr ??
-        '',
+      title: item.title ?? item.Title ?? this.pickLocalized(titleAr, titleEn),
+      content: item.content ?? item.Content ?? this.pickLocalized(contentAr, contentEn),
       image: toBackendAssetUrl(item.image ?? item.imageUrl ?? item.ImageUrl ?? ''),
       publishDate: item.publishDate ?? item.publishDateUtc ?? item.createdAt ?? new Date(),
       author: item.author ?? item.Author ?? 'Admin',
-      titleAr: item.titleAr ?? item.TitleAr,
-      titleEn: item.titleEn ?? item.TitleEn,
-      contentAr: item.contentAr ?? item.ContentAr,
-      contentEn: item.contentEn ?? item.ContentEn,
+      titleAr,
+      titleEn,
+      contentAr,
+      contentEn,
       imageUrl: toBackendAssetUrl(item.imageUrl ?? item.ImageUrl ?? item.image ?? ''),
       publishDateUtc: item.publishDateUtc ?? item.PublishDateUtc,
       isPublished: item.isPublished ?? item.IsPublished ?? true,
       createdAtUtc: item.createdAtUtc ?? item.CreatedAtUtc,
       updatedAtUtc: item.updatedAtUtc ?? item.UpdatedAtUtc,
     };
+  }
+
+  private pickLocalized(ar?: string | null, en?: string | null): string {
+    return this.languageService.language === 'en' ? en || ar || '' : ar || en || '';
   }
 }

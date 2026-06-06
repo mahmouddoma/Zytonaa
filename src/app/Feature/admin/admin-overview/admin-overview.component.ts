@@ -19,7 +19,6 @@ export class AdminOverviewComponent implements OnInit {
     contactMessages: 0,
     newContactMessages: 0,
     liveEdits: 0,
-    translations: 0,
   };
 
   constructor(private dashboardService: AdminDashboardService) {}
@@ -38,7 +37,6 @@ export class AdminOverviewComponent implements OnInit {
         contactMessages: overview.contactMessagesCount,
         newContactMessages: overview.newContactMessagesCount,
         liveEdits: overview.liveEditsCount,
-        translations: overview.translationsCount,
       };
     });
   }

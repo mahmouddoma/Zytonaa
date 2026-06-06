@@ -74,24 +74,46 @@
 
       <form class="modal-form" (ngSubmit)="saveProduct()">
         <div class="form-group">
-          <label>{{ 'adminProductName' | tr }}</label>
+          <label>{{ 'adminProductNameAr' | tr }}</label>
           <input
             type="text"
-            [(ngModel)]="formData.name"
-            name="name"
-            [placeholder]="'adminProductNamePlaceholder' | tr"
+            [(ngModel)]="formData.nameAr"
+            name="nameAr"
+            [placeholder]="'adminProductNameArPlaceholder' | tr"
             required
           />
         </div>
 
         <div class="form-group">
-          <label>{{ 'adminDescription' | tr }}</label>
+          <label>{{ 'adminProductNameEn' | tr }}</label>
+          <input
+            type="text"
+            class="ltr-field"
+            [(ngModel)]="formData.nameEn"
+            name="nameEn"
+            [placeholder]="'adminProductNameEnPlaceholder' | tr"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>{{ 'adminDescriptionAr' | tr }}</label>
           <textarea
-            [(ngModel)]="formData.desc"
-            name="desc"
-            [placeholder]="'adminProductDescriptionPlaceholder' | tr"
+            [(ngModel)]="formData.descriptionAr"
+            name="descriptionAr"
+            [placeholder]="'adminProductDescriptionArPlaceholder' | tr"
             rows="4"
             required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>{{ 'adminDescriptionEn' | tr }}</label>
+          <textarea
+            class="ltr-field"
+            [(ngModel)]="formData.descriptionEn"
+            name="descriptionEn"
+            [placeholder]="'adminProductDescriptionEnPlaceholder' | tr"
+            rows="4"
           ></textarea>
         </div>
 

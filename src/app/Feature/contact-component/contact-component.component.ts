@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { Subject, takeUntil } from 'rxjs';
 import { ContentService } from '../../shared/services/content/content.service';
 import { ContactMailService } from '../../shared/services/contact-mail/contact-mail.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
@@ -20,7 +21,7 @@ interface ContactInfo {
   templateUrl: './contact-component.component.html',
   styleUrls: ['./contact-component.component.css'],
 })
-export class ContactComponentComponent implements OnInit {
+export class ContactComponentComponent implements OnInit, OnDestroy {
   model = { name: '', email: '', message: '' };
 
   title = '';
@@ -40,6 +41,7 @@ export class ContactComponentComponent implements OnInit {
   buttons = { send: '', cancel: '' };
   successMessage = '';
   isSending = false;
+  private readonly destroy$ = new Subject<void>();
 
   constructor(
     private content: ContentService,
@@ -54,53 +56,77 @@ export class ContactComponentComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.successMessage = this.t('contactSuccessMessage');
+    this.applyLocalTranslations();
 
-    this.content.getSection<any>('contact').subscribe((c) => {
-      if (!c) return;
+    this.content
+      .getSection<any>('contact')
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((c) => {
+        if (!c) return;
 
-      this.title = c.title || this.title;
-      this.intro = c.intro || this.intro;
+        this.title = c.title || this.title;
+        this.intro = c.intro || this.intro;
 
-      const ci = c.info || {};
-      this.info = {
-        address: ci.address || this.info.address,
-        email: ci.email || this.info.email,
-        phones: Array.isArray(ci.phones)
-          ? ci.phones
-          : [ci.phone].filter((x: string) => !!x),
-      };
-
-      this.setMapUrl(c.mapUrl || '');
-      this.labels = c.form?.labels || this.labels;
-      this.placeholders = c.form?.placeholders || this.placeholders;
-      this.buttons = c.form?.buttons || this.buttons;
-    });
-
-    this.mainInfoService.getPublicInfo(this.languageService.language).subscribe({
-      next: (info) => {
-        if (!info) return;
-
-        const primaryAddress = [...info.addresses].sort(
-          (a, b) =>
-            Number(b.isPrimary ?? false) - Number(a.isPrimary ?? false) ||
-            (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
-        )[0];
-        const phones = info.phones
-          .map((phone) => phone.number)
-          .filter((phone): phone is string => !!phone);
-
+        const ci = c.info || {};
         this.info = {
-          address: this.formatAddress(primaryAddress) || this.info.address,
-          email: info.email || this.info.email,
-          phones: phones.length ? phones : this.info.phones,
+          address: ci.address || this.info.address,
+          email: ci.email || this.info.email,
+          phones: Array.isArray(ci.phones)
+            ? ci.phones
+            : [ci.phone].filter((x: string) => !!x),
         };
-        this.whatsappPhone =
-          this.cleanPhone(info.whatsAppPhone || phones[0]) || this.whatsappPhone;
-        this.setMapUrl(info.mapUrl || '');
-      },
-      error: (err) => console.warn('Could not load public main info.', err),
-    });
+
+        this.setMapUrl(c.mapUrl || '');
+        this.labels = c.form?.labels || this.labels;
+        this.placeholders = c.form?.placeholders || this.placeholders;
+        this.buttons = c.form?.buttons || this.buttons;
+      });
+
+    this.languageService.languageChanges$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.applyLocalTranslations();
+        this.loadMainInfo();
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  private loadMainInfo(): void {
+    this.mainInfoService
+      .getPublicInfo(this.languageService.language)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (info) => {
+          if (!info) return;
+
+          const primaryAddress = [...info.addresses].sort(
+            (a, b) =>
+              Number(b.isPrimary ?? false) - Number(a.isPrimary ?? false) ||
+              (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
+          )[0];
+          const phones = info.phones
+            .map((phone) => phone.number)
+            .filter((phone): phone is string => !!phone);
+
+          this.info = {
+            address: this.formatAddress(primaryAddress) || this.info.address,
+            email: info.email || this.info.email,
+            phones: phones.length ? phones : this.info.phones,
+          };
+          this.whatsappPhone =
+            this.cleanPhone(info.whatsAppPhone || phones[0]) || this.whatsappPhone;
+          this.setMapUrl(info.mapUrl || '');
+        },
+        error: (err) => console.warn('Could not load public main info.', err),
+      });
+  }
+
+  private applyLocalTranslations(): void {
+    this.successMessage = this.t('contactSuccessMessage');
   }
 
   submitEmail() {

@@ -23,7 +23,11 @@ export class AdminProductsComponent implements OnInit {
   formData: Product = {
     id: 0,
     name: '',
+    nameAr: '',
+    nameEn: '',
     desc: '',
+    descriptionAr: '',
+    descriptionEn: '',
     img: '',
   };
 
@@ -60,7 +64,11 @@ export class AdminProductsComponent implements OnInit {
     this.formData = {
       id: 0,
       name: '',
+      nameAr: '',
+      nameEn: '',
       desc: '',
+      descriptionAr: '',
+      descriptionEn: '',
       img: '',
     };
     this.selectedFile = null;
@@ -70,7 +78,14 @@ export class AdminProductsComponent implements OnInit {
   openEditModal(product: Product): void {
     this.editMode = true;
     this.selectedProduct = product;
-    this.formData = { ...product };
+    this.formData = {
+      ...product,
+      nameAr: product.nameAr || product.name || '',
+      nameEn: product.nameEn || '',
+      descriptionAr: product.descriptionAr || product.desc || '',
+      descriptionEn: product.descriptionEn || '',
+      img: product.img || product.imageUrl || '',
+    };
     this.selectedFile = null;
     this.showModal = true;
   }
@@ -96,9 +111,18 @@ export class AdminProductsComponent implements OnInit {
   }
 
   saveProduct(): void {
+    const nameAr = (this.formData.nameAr || this.formData.name || '').trim();
+    const nameEn = (this.formData.nameEn || '').trim();
+    const descriptionAr = (
+      this.formData.descriptionAr ||
+      this.formData.desc ||
+      ''
+    ).trim();
+    const descriptionEn = (this.formData.descriptionEn || '').trim();
+
     if (
-      !this.formData.name ||
-      !this.formData.desc ||
+      !nameAr ||
+      !descriptionAr ||
       (!this.selectedFile && !this.editMode)
     ) {
       alert(this.t('adminRequiredImage'));
@@ -106,8 +130,12 @@ export class AdminProductsComponent implements OnInit {
     }
 
     const formData = new FormData();
-    formData.append('Name', this.formData.name);
-    formData.append('Description', this.formData.desc);
+    formData.append('Name', nameAr);
+    formData.append('NameAr', nameAr);
+    formData.append('Description', descriptionAr);
+    formData.append('DescriptionAr', descriptionAr);
+    formData.append('NameEn', nameEn);
+    formData.append('DescriptionEn', descriptionEn);
     if (this.selectedFile) {
       formData.append('Image', this.selectedFile);
     }

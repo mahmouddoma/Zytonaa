@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { Subject, takeUntil } from 'rxjs';
 import { PdfFile } from '../../shared/models/admin/admin.models';
 import { PdfService } from '../../shared/services/pdf/pdf.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { LanguageService } from '../../shared/services/language/language.service';
 
 @Component({
   selector: 'app-about-component',
@@ -12,7 +14,7 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
   templateUrl: './about-component.component.html',
   styleUrl: './about-component.component.css',
 })
-export class AboutComponentComponent implements OnInit {
+export class AboutComponentComponent implements OnInit, OnDestroy {
   currentPdfUrl: SafeResourceUrl | null = null;
   currentPdfPath: string = '';
   pdfFiles: PdfFile[] = [];
@@ -31,22 +33,38 @@ export class AboutComponentComponent implements OnInit {
   ];
 
   products: any[] = [];
+  private readonly destroy$ = new Subject<void>();
 
   constructor(
     private sanitizer: DomSanitizer,
-    private pdfService: PdfService
+    private pdfService: PdfService,
+    private languageService: LanguageService
   ) {}
 
   ngOnInit(): void {
-    this.pdfService.getPdfs().subscribe((pdfs) => {
-      this.pdfFiles = pdfs;
-      this.products = pdfs.map((pdf, i) => ({
-        id: i + 1,
-        name: pdf.name,
-        pdfPath: pdf.path,
-        image: this.productImages[i % this.productImages.length],
-      }));
-    });
+    this.languageService.languageChanges$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => this.loadPdfs());
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  private loadPdfs(): void {
+    this.pdfService
+      .getPdfs()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((pdfs) => {
+        this.pdfFiles = pdfs;
+        this.products = pdfs.map((pdf, i) => ({
+          id: i + 1,
+          name: pdf.name,
+          pdfPath: pdf.path,
+          image: this.productImages[i % this.productImages.length],
+        }));
+      });
   }
 
   openPdf(path: string) {

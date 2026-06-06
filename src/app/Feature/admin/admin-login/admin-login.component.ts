@@ -85,4 +85,8 @@ export class AdminLoginComponent {
       },
     });
   }
+
+  goToPortfolio(): void {
+    this.router.navigate(['/']);
+  }
 }

@@ -73,29 +73,38 @@ export class ProductService {
   }
 
   private normalizeProduct(item: any): Product {
+    const nameAr = item.nameAr ?? item.NameAr ?? item.name ?? item.Name ?? '';
+    const nameEn = item.nameEn ?? item.NameEn ?? null;
+    const descriptionAr =
+      item.descriptionAr ??
+      item.DescriptionAr ??
+      item.desc ??
+      item.description ??
+      item.Description ??
+      '';
+    const descriptionEn = item.descriptionEn ?? item.DescriptionEn ?? null;
+
     return {
       id: item.id ?? item.productId,
-      name: item.name ?? item.Name ?? item.nameAr ?? item.NameAr ?? '',
-      desc:
-        item.desc ??
-        item.description ??
-        item.Description ??
-        item.descriptionAr ??
-        item.DescriptionAr ??
-        '',
+      name: item.name ?? item.Name ?? this.pickLocalized(nameAr, nameEn),
+      desc: item.desc ?? item.description ?? item.Description ?? this.pickLocalized(descriptionAr, descriptionEn),
       img: toBackendAssetUrl(
         item.img ?? item.image ?? item.imageUrl ?? item.ImageUrl ?? item.path ?? ''
       ),
       categoryId: item.categoryId ?? item.CategoryId,
-      nameAr: item.nameAr ?? item.NameAr,
-      nameEn: item.nameEn ?? item.NameEn,
-      descriptionAr: item.descriptionAr ?? item.DescriptionAr,
-      descriptionEn: item.descriptionEn ?? item.DescriptionEn,
+      nameAr,
+      nameEn,
+      descriptionAr,
+      descriptionEn,
       imageUrl: toBackendAssetUrl(item.imageUrl ?? item.ImageUrl ?? item.img ?? ''),
       displayOrder: item.displayOrder ?? item.DisplayOrder,
       isActive: item.isActive ?? item.IsActive ?? true,
       createdAtUtc: item.createdAtUtc ?? item.CreatedAtUtc,
       updatedAtUtc: item.updatedAtUtc ?? item.UpdatedAtUtc,
     };
+  }
+
+  private pickLocalized(ar?: string | null, en?: string | null): string {
+    return this.languageService.language === 'en' ? en || ar || '' : ar || en || '';
   }
 }

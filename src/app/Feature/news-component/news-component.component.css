@@ -1,5 +1,6 @@
 .news-page {
   direction: rtl;
+  min-width: 0;
 }
 
 /* Badge */
@@ -65,6 +66,7 @@
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   transition: all 0.25s ease;
+  min-width: 0;
 }
 
 .news-mini-card:hover {
@@ -82,6 +84,7 @@
 .news-mini-text {
   font-size: 0.8rem;
   color: #9fb1a8;
+  overflow-wrap: anywhere;
 }
 
 .news-dot {
@@ -107,8 +110,10 @@
 }
 
 .public-pagination {
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 28px;
+  text-align: center;
 }
 
 .public-pagination button {
@@ -127,12 +132,48 @@
 
 /* Responsive tweaks */
 @media (max-width: 767.98px) {
+  .news-page {
+    margin-top: 0 !important;
+    padding-top: 2rem;
+  }
+
   .news-title {
     font-size: 1.05rem;
+    line-height: 1.45;
   }
 
   .news-mini-title {
     font-size: 0.9rem;
+    line-height: 1.45;
   }
 
+  .news-text,
+  .news-mini-text {
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .news-badge {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .news-mini-card .d-flex {
+    align-items: flex-start !important;
+    gap: 0.75rem !important;
+  }
+
+  .news-tag {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .public-pagination {
+    gap: 8px;
+  }
+
+  .public-pagination button {
+    padding: 8px 10px;
+  }
 }

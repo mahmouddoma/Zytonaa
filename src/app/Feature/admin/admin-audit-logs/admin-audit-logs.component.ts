@@ -5,6 +5,10 @@ import { AuditLogDto } from '../../../shared/models/admin/admin.models';
 import { AdminAuditLogsService } from '../../../shared/services/audit-logs/admin-audit-logs.service';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import {
+  AuditLogView,
+  buildAuditLogView,
+} from './admin-audit-log.presenter';
 
 @Component({
   selector: 'app-admin-audit-logs',
@@ -14,8 +18,8 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
   styleUrl: './admin-audit-logs.component.css',
 })
 export class AdminAuditLogsComponent implements OnInit {
-  logs: AuditLogDto[] = [];
-  selectedLog: AuditLogDto | null = null;
+  logs: AuditLogView[] = [];
+  selectedLog: AuditLogView | null = null;
   actionFilter = '';
   entityFilter = '';
   page = 1;
@@ -52,7 +56,9 @@ export class AdminAuditLogsComponent implements OnInit {
       })
       .subscribe({
         next: (result) => {
-          this.logs = result.items;
+          this.logs = result.items.map((log) =>
+            buildAuditLogView(log, this.languageService.language)
+          );
           this.totalCount = result.totalCount;
           this.isLoading = false;
         },
@@ -76,22 +82,12 @@ export class AdminAuditLogsComponent implements OnInit {
     this.applyFilter();
   }
 
-  openLog(log: AuditLogDto): void {
+  openLog(log: AuditLogView): void {
     this.selectedLog = log;
   }
 
   closeLog(): void {
     this.selectedLog = null;
-  }
-
-  formatDetails(log: AuditLogDto): string {
-    if (!log.detailsJson) return '-';
-
-    try {
-      return JSON.stringify(JSON.parse(log.detailsJson), null, 2);
-    } catch {
-      return log.detailsJson;
-    }
   }
 
   goToPage(page: number): void {

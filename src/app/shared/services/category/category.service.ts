@@ -76,19 +76,25 @@ export class CategoryService {
     const image = toBackendAssetUrl(
       item.img ?? item.imageUrl ?? item.ImageUrl ?? item.image ?? ''
     );
+    const nameAr = item.nameAr ?? item.NameAr ?? item.name ?? item.Name ?? '';
+    const nameEn = item.nameEn ?? item.NameEn ?? null;
 
     return {
       id: item.id ?? item.categoryId,
-      name: item.name ?? item.Name ?? item.nameAr ?? item.NameAr ?? '',
+      name: item.name ?? item.Name ?? this.pickLocalized(nameAr, nameEn),
       img: image,
       imageUrl: image,
       size: item.size ?? item.Size ?? 'small',
       displayOrder: item.displayOrder ?? item.DisplayOrder,
       isActive: item.isActive ?? item.IsActive ?? true,
-      nameAr: item.nameAr ?? item.NameAr,
-      nameEn: item.nameEn ?? item.NameEn,
+      nameAr,
+      nameEn,
       createdAtUtc: item.createdAtUtc ?? item.CreatedAtUtc,
       updatedAtUtc: item.updatedAtUtc ?? item.UpdatedAtUtc,
     };
+  }
+
+  private pickLocalized(ar?: string | null, en?: string | null): string {
+    return this.languageService.language === 'en' ? en || ar || '' : ar || en || '';
   }
 }

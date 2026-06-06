@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { TranslationPublicDto } from '../../models/admin/admin.models';
 
@@ -9,6 +10,8 @@ export type AppLanguage = 'ar' | 'en';
 export class LanguageService {
   private readonly STORAGE_KEY = 'zytonaa_language';
   language: AppLanguage = 'ar';
+  private readonly languageSubject = new BehaviorSubject<AppLanguage>(this.language);
+  readonly languageChanges$ = this.languageSubject.asObservable();
   private readonly apiDictionary: Record<AppLanguage, Record<string, string>> =
     {
       ar: {},
@@ -325,12 +328,26 @@ export class LanguageService {
       adminUsers: 'مديرو النظام',
       adminAuditLogs: 'سجل العمليات',
       adminLogout: 'تسجيل الخروج',
+      adminNavDashboard: 'لوحة التحكم',
+      adminNavContent: 'إدارة المحتوى',
+      adminNavWebsite: 'معلومات الموقع',
+      adminNavCommunication: 'التواصل',
+      adminNavSystem: 'النظام',
+      adminOpenMenu: 'فتح القائمة',
+      adminCloseSidebar: 'إغلاق القائمة',
+      adminCollapseSidebar: 'تصغير القائمة',
+      adminExpandSidebar: 'توسيع القائمة',
+      adminViewSite: 'عرض الموقع',
       adminWelcomeTitle: 'مرحبا في لوحة التحكم',
       adminWelcomeText: 'من هنا يمكنك إدارة محتوى الموقع بسهولة.',
       adminAddCategory: 'إضافة فئة جديدة',
       adminEditCategory: 'تعديل فئة',
       adminCategoryName: 'اسم الفئة',
       adminCategoryNamePlaceholder: 'أدخل اسم الفئة',
+      adminCategoryNameAr: 'اسم الفئة بالعربية',
+      adminCategoryNameArPlaceholder: 'أدخل اسم الفئة بالعربية',
+      adminCategoryNameEn: 'اسم الفئة بالإنجليزية',
+      adminCategoryNameEnPlaceholder: 'Enter category name in English',
       adminSize: 'الحجم',
       adminSmall: 'صغير',
       adminLarge: 'كبير',
@@ -339,14 +356,30 @@ export class LanguageService {
       adminEditProduct: 'تعديل منتج',
       adminProductName: 'اسم المنتج',
       adminProductNamePlaceholder: 'أدخل اسم المنتج',
+      adminProductNameAr: 'اسم المنتج بالعربية',
+      adminProductNameArPlaceholder: 'أدخل اسم المنتج بالعربية',
+      adminProductNameEn: 'اسم المنتج بالإنجليزية',
+      adminProductNameEnPlaceholder: 'Enter product name in English',
       adminDescription: 'الوصف',
       adminProductDescriptionPlaceholder: 'أدخل وصف المنتج',
+      adminDescriptionAr: 'الوصف بالعربية',
+      adminDescriptionEn: 'الوصف بالإنجليزية',
+      adminProductDescriptionArPlaceholder: 'أدخل وصف المنتج بالعربية',
+      adminProductDescriptionEnPlaceholder: 'Enter product description in English',
       adminAddArticle: 'إضافة مقال جديد',
       adminEditArticle: 'تعديل مقال',
       adminArticleTitle: 'عنوان المقال',
       adminArticleTitlePlaceholder: 'أدخل عنوان المقال',
+      adminArticleTitleAr: 'عنوان المقال بالعربية',
+      adminArticleTitleArPlaceholder: 'أدخل عنوان المقال بالعربية',
+      adminArticleTitleEn: 'عنوان المقال بالإنجليزية',
+      adminArticleTitleEnPlaceholder: 'Enter article title in English',
       adminContent: 'المحتوى',
       adminArticleContentPlaceholder: 'أدخل محتوى المقال',
+      adminContentAr: 'المحتوى بالعربية',
+      adminContentEn: 'المحتوى بالإنجليزية',
+      adminArticleContentArPlaceholder: 'أدخل محتوى المقال بالعربية',
+      adminArticleContentEnPlaceholder: 'Enter article content in English',
       adminPublish: 'نشر',
       adminAuthor: 'المدير',
       adminAddPdf: 'إضافة ملف PDF',
@@ -429,12 +462,17 @@ export class LanguageService {
       adminEnable: 'تفعيل',
       adminDisable: 'تعطيل',
       adminActiveAdmin: 'مدير نشط',
-      adminAuditSubtitle: 'مراجعة تغييرات الإدارة المسجلة بواسطة API.',
+      adminAuditSubtitle: 'مراجعة تغييرات الإدارة المسجلة داخل لوحة التحكم.',
       adminAction: 'الإجراء',
       adminEntity: 'الكيان',
       adminEntityId: 'معرف الكيان',
       adminAdminId: 'معرف المدير',
       adminIp: 'IP',
+      adminAuditEvent: 'ما الذي حدث',
+      adminAuditModule: 'القسم',
+      adminAuditResult: 'النتيجة',
+      adminAuditSearchAction: 'ابحث بنوع العملية',
+      adminAuditSearchModule: 'ابحث بالقسم',
       adminNoAuditLogs: 'لا توجد عمليات تطابق التصفية الحالية.',
       adminPageContentTitle: 'إدارة محتوى الصفحات',
       adminPageContentSubtitle:
@@ -471,6 +509,7 @@ export class LanguageService {
       adminVerifyEnter: 'تحقق ودخول',
       adminPleaseWait: 'برجاء الانتظار...',
       adminChangeEmail: 'تغيير البريد الإلكتروني',
+      adminBackToPortfolio: 'العودة إلى البورتفوليو',
       adminFooter: 'إدارة زيتونة',
       adminEnterEmail: 'من فضلك أدخل بريد المدير.',
       adminOtpSent: 'تم إرسال OTP إلى بريدك الإلكتروني.',
@@ -568,12 +607,26 @@ export class LanguageService {
       adminUsers: 'Admin Users',
       adminAuditLogs: 'Audit Logs',
       adminLogout: 'Logout',
+      adminNavDashboard: 'Dashboard',
+      adminNavContent: 'Content',
+      adminNavWebsite: 'Website',
+      adminNavCommunication: 'Communication',
+      adminNavSystem: 'System',
+      adminOpenMenu: 'Open menu',
+      adminCloseSidebar: 'Close menu',
+      adminCollapseSidebar: 'Collapse menu',
+      adminExpandSidebar: 'Expand menu',
+      adminViewSite: 'View site',
       adminWelcomeTitle: 'Welcome to the dashboard',
       adminWelcomeText: 'Manage all website content from one place.',
       adminAddCategory: 'Add Category',
       adminEditCategory: 'Edit Category',
       adminCategoryName: 'Category name',
       adminCategoryNamePlaceholder: 'Enter category name',
+      adminCategoryNameAr: 'Category name AR',
+      adminCategoryNameArPlaceholder: 'Enter category name in Arabic',
+      adminCategoryNameEn: 'Category name EN',
+      adminCategoryNameEnPlaceholder: 'Enter category name in English',
       adminSize: 'Size',
       adminSmall: 'Small',
       adminLarge: 'Large',
@@ -582,14 +635,30 @@ export class LanguageService {
       adminEditProduct: 'Edit Product',
       adminProductName: 'Product name',
       adminProductNamePlaceholder: 'Enter product name',
+      adminProductNameAr: 'Product name AR',
+      adminProductNameArPlaceholder: 'Enter product name in Arabic',
+      adminProductNameEn: 'Product name EN',
+      adminProductNameEnPlaceholder: 'Enter product name in English',
       adminDescription: 'Description',
       adminProductDescriptionPlaceholder: 'Enter product description',
+      adminDescriptionAr: 'Description AR',
+      adminDescriptionEn: 'Description EN',
+      adminProductDescriptionArPlaceholder: 'Enter product description in Arabic',
+      adminProductDescriptionEnPlaceholder: 'Enter product description in English',
       adminAddArticle: 'Add Article',
       adminEditArticle: 'Edit Article',
       adminArticleTitle: 'Article title',
       adminArticleTitlePlaceholder: 'Enter article title',
+      adminArticleTitleAr: 'Article title AR',
+      adminArticleTitleArPlaceholder: 'Enter article title in Arabic',
+      adminArticleTitleEn: 'Article title EN',
+      adminArticleTitleEnPlaceholder: 'Enter article title in English',
       adminContent: 'Content',
       adminArticleContentPlaceholder: 'Enter article content',
+      adminContentAr: 'Content AR',
+      adminContentEn: 'Content EN',
+      adminArticleContentArPlaceholder: 'Enter article content in Arabic',
+      adminArticleContentEnPlaceholder: 'Enter article content in English',
       adminPublish: 'Publish',
       adminAuthor: 'Admin',
       adminAddPdf: 'Add PDF',
@@ -672,12 +741,17 @@ export class LanguageService {
       adminEnable: 'Enable',
       adminDisable: 'Disable',
       adminActiveAdmin: 'Active admin',
-      adminAuditSubtitle: 'Review admin changes recorded by the API.',
+      adminAuditSubtitle: 'Review admin changes recorded inside the dashboard.',
       adminAction: 'Action',
       adminEntity: 'Entity',
       adminEntityId: 'Entity ID',
       adminAdminId: 'Admin ID',
       adminIp: 'IP',
+      adminAuditEvent: 'What happened',
+      adminAuditModule: 'Module',
+      adminAuditResult: 'Result',
+      adminAuditSearchAction: 'Search by operation',
+      adminAuditSearchModule: 'Search by module',
       adminNoAuditLogs: 'No audit logs match the current filter.',
       adminPageContentTitle: 'Page Content CRUD',
       adminPageContentSubtitle: 'Manage saved Live Editor changes by page.',
@@ -713,6 +787,7 @@ export class LanguageService {
       adminVerifyEnter: 'Verify & Enter',
       adminPleaseWait: 'Please wait...',
       adminChangeEmail: 'Change email',
+      adminBackToPortfolio: 'Back to portfolio',
       adminFooter: 'Zytonaa Admin',
       adminEnterEmail: 'Please enter your admin email.',
       adminOtpSent: 'OTP sent to your email.',
@@ -782,6 +857,7 @@ export class LanguageService {
   }
 
   setLanguage(language: AppLanguage): void {
+    const changed = this.language !== language;
     this.language = language;
 
     if (typeof document !== 'undefined') {
@@ -796,6 +872,9 @@ export class LanguageService {
     }
 
     this.loadRemoteTranslations(language);
+    if (changed) {
+      this.languageSubject.next(language);
+    }
   }
 
   t(key: string): string {

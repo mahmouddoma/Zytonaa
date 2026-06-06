@@ -6,33 +6,9 @@ import { NewsComponentComponent } from './Feature/news-component/news-component.
 import { ContactComponentComponent } from './Feature/contact-component/contact-component.component';
 import { adminGuard } from './shared/guards/admin.guard';
 import { permissionGuard } from './shared/guards/permission.guard';
+import { PublicLayoutComponent } from './layouts/public-layout/public-layout.component';
 
 export const routes: Routes = [
-  {
-    path: '',
-    component: HomeComponentComponent,
-    title: 'Zytonaa | Home',
-  },
-  {
-    path: 'about',
-    component: AboutComponentComponent,
-    title: 'Zytonaa | About',
-  },
-  {
-    path: 'products',
-    component: ProductsComponentComponent,
-    title: 'Zytonaa | Products',
-  },
-  {
-    path: 'news',
-    component: NewsComponentComponent,
-    title: 'Zytonaa | News',
-  },
-  {
-    path: 'contact',
-    component: ContactComponentComponent,
-    title: 'Zytonaa | Contact',
-  },
   {
     path: 'admin/login',
     loadComponent: () =>
@@ -44,17 +20,22 @@ export const routes: Routes = [
   {
     path: 'admin',
     loadComponent: () =>
-      import('./Feature/admin/admin-dashboard/admin-dashboard.component').then(
-        (m) => m.AdminDashboardComponent
+      import('./Feature/admin/layout/admin-layout/admin-layout.component').then(
+        (m) => m.AdminLayoutComponent
       ),
     canActivate: [adminGuard],
     title: 'Zytonaa Admin',
+    data: { adminTitleKey: 'adminSiteManagement' },
     children: [
       { path: '', redirectTo: 'overview', pathMatch: 'full' },
       {
         path: 'overview',
         canActivate: [permissionGuard],
-        data: { permission: 'dashboard:read' },
+        data: {
+          permission: 'dashboard:read',
+          adminTitleKey: 'adminOverview',
+          adminGroupKey: 'adminNavDashboard',
+        },
         loadComponent: () =>
           import(
             './Feature/admin/admin-overview/admin-overview.component'
@@ -64,7 +45,11 @@ export const routes: Routes = [
       {
         path: 'categories',
         canActivate: [permissionGuard],
-        data: { permission: 'content:write' },
+        data: {
+          permission: 'content:write',
+          adminTitleKey: 'adminCategories',
+          adminGroupKey: 'adminNavContent',
+        },
         loadComponent: () =>
           import(
             './Feature/admin/admin-categories/admin-categories.component'
@@ -74,7 +59,11 @@ export const routes: Routes = [
       {
         path: 'products',
         canActivate: [permissionGuard],
-        data: { permission: 'content:write' },
+        data: {
+          permission: 'content:write',
+          adminTitleKey: 'adminProducts',
+          adminGroupKey: 'adminNavContent',
+        },
         loadComponent: () =>
           import(
             './Feature/admin/admin-products/admin-products.component'
@@ -84,7 +73,11 @@ export const routes: Routes = [
       {
         path: 'news',
         canActivate: [permissionGuard],
-        data: { permission: 'content:write' },
+        data: {
+          permission: 'content:write',
+          adminTitleKey: 'adminNews',
+          adminGroupKey: 'adminNavContent',
+        },
         loadComponent: () =>
           import('./Feature/admin/admin-news/admin-news.component').then(
             (m) => m.AdminNewsComponent
@@ -94,7 +87,11 @@ export const routes: Routes = [
       {
         path: 'pdfs',
         canActivate: [permissionGuard],
-        data: { permission: 'content:write' },
+        data: {
+          permission: 'content:write',
+          adminTitleKey: 'adminPdfs',
+          adminGroupKey: 'adminNavContent',
+        },
         loadComponent: () =>
           import('./Feature/admin/admin-pdfs/admin-pdfs.component').then(
             (m) => m.AdminPdfsComponent
@@ -104,7 +101,11 @@ export const routes: Routes = [
       {
         path: 'info',
         canActivate: [permissionGuard],
-        data: { permission: 'content:write' },
+        data: {
+          permission: 'content:write',
+          adminTitleKey: 'adminCompanyInfo',
+          adminGroupKey: 'adminNavWebsite',
+        },
         loadComponent: () =>
           import('./Feature/admin/admin-info/admin-info.component').then(
             (m) => m.AdminInfoComponent
@@ -115,7 +116,11 @@ export const routes: Routes = [
       {
         path: 'live-editor',
         canActivate: [permissionGuard],
-        data: { permission: 'content:write' },
+        data: {
+          permission: 'content:write',
+          adminTitleKey: 'adminLiveEditor',
+          adminGroupKey: 'adminNavWebsite',
+        },
         loadComponent: () =>
           import(
             './Feature/admin/admin-live-editor/admin-live-editor.component'
@@ -125,27 +130,26 @@ export const routes: Routes = [
       {
         path: 'contact-messages',
         canActivate: [permissionGuard],
-        data: { permission: 'messages:manage' },
+        data: {
+          permission: 'messages:manage',
+          adminTitleKey: 'adminMessages',
+          adminGroupKey: 'adminNavCommunication',
+        },
         loadComponent: () =>
           import(
             './Feature/admin/admin-contact-messages/admin-contact-messages.component'
           ).then((m) => m.AdminContactMessagesComponent),
         title: 'Admin | Contact Messages',
       },
-      {
-        path: 'translations',
-        canActivate: [permissionGuard],
-        data: { permission: 'translations:manage' },
-        loadComponent: () =>
-          import(
-            './Feature/admin/admin-translations/admin-translations.component'
-          ).then((m) => m.AdminTranslationsComponent),
-        title: 'Admin | Translations',
-      },
+      { path: 'translations', redirectTo: 'overview', pathMatch: 'full' },
       {
         path: 'users',
         canActivate: [permissionGuard],
-        data: { permission: 'users:manage' },
+        data: {
+          permission: 'users:manage',
+          adminTitleKey: 'adminUsers',
+          adminGroupKey: 'adminNavSystem',
+        },
         loadComponent: () =>
           import('./Feature/admin/admin-users/admin-users.component').then(
             (m) => m.AdminUsersComponent
@@ -155,12 +159,47 @@ export const routes: Routes = [
       {
         path: 'audit-logs',
         canActivate: [permissionGuard],
-        data: { permission: 'audit:read' },
+        data: {
+          permission: 'audit:read',
+          adminTitleKey: 'adminAuditLogs',
+          adminGroupKey: 'adminNavSystem',
+        },
         loadComponent: () =>
           import(
             './Feature/admin/admin-audit-logs/admin-audit-logs.component'
           ).then((m) => m.AdminAuditLogsComponent),
         title: 'Admin | Audit Logs',
+      },
+    ],
+  },
+  {
+    path: '',
+    component: PublicLayoutComponent,
+    children: [
+      {
+        path: '',
+        component: HomeComponentComponent,
+        title: 'Zytonaa | Home',
+      },
+      {
+        path: 'about',
+        component: AboutComponentComponent,
+        title: 'Zytonaa | About',
+      },
+      {
+        path: 'products',
+        component: ProductsComponentComponent,
+        title: 'Zytonaa | Products',
+      },
+      {
+        path: 'news',
+        component: NewsComponentComponent,
+        title: 'Zytonaa | News',
+      },
+      {
+        path: 'contact',
+        component: ContactComponentComponent,
+        title: 'Zytonaa | Contact',
       },
     ],
   },

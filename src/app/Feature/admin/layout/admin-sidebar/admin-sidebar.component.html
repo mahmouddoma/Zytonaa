@@ -1,0 +1,46 @@
+<aside class="admin-sidebar" [class.is-open]="isOpen" [class.is-collapsed]="isCollapsed">
+  <div class="sidebar-header">
+    <a class="sidebar-brand" routerLink="/admin/overview" (click)="onNavItemClick()">
+      <span class="brand-mark">
+        <img src="assets/images/profilePic.png" alt="Zytonaa Logo Mark" width="32" height="32">
+      </span>
+      <span class="brand-copy">
+        <strong>Zytonaa</strong>
+        <small>{{ 'adminDashboard' | tr }}</small>
+      </span>
+    </a>
+
+    <button class="icon-btn close-sidebar" type="button" (click)="requestClose.emit()"
+      [attr.aria-label]="'adminCloseSidebar' | tr">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav" [attr.aria-label]="'adminDashboard' | tr">
+    <section class="nav-group" *ngFor="let group of visibleGroups; trackBy: trackGroup">
+      <p class="nav-group-title">{{ group.labelKey | tr }}</p>
+
+      <a class="nav-item" *ngFor="let item of group.items; trackBy: trackItem" [routerLink]="item.route"
+        routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.exact ?? false }" (click)="onNavItemClick()"
+        [attr.title]="item.labelKey | tr">
+        <i class="bi nav-icon" [ngClass]="item.icon"></i>
+        <span class="nav-label">{{ item.labelKey | tr }}</span>
+      </a>
+    </section>
+  </nav>
+
+  <div class="sidebar-tools">
+    <button class="collapse-btn" type="button" (click)="requestToggleCollapse.emit()" [attr.aria-label]="
+        (isCollapsed ? 'adminExpandSidebar' : 'adminCollapseSidebar') | tr
+      ">
+      <i class="bi" [class.bi-layout-sidebar-inset]="!isCollapsed"
+        [class.bi-layout-sidebar-inset-reverse]="isCollapsed"></i>
+      <span>{{ isCollapsed ? ('adminExpandSidebar' | tr) : ('adminCollapseSidebar' | tr) }}</span>
+    </button>
+
+    <button class="logout-btn" type="button" (click)="logout()">
+      <i class="bi bi-box-arrow-right"></i>
+      <span>{{ 'adminLogout' | tr }}</span>
+    </button>
+  </div>
+</aside>

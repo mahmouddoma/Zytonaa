@@ -23,6 +23,8 @@ export class AdminCategoriesComponent implements OnInit {
 
   formData: Category = {
     name: '',
+    nameAr: '',
+    nameEn: '',
     img: '',
     size: 'small',
   };
@@ -54,8 +56,11 @@ export class AdminCategoriesComponent implements OnInit {
 
   openAddModal(): void {
     this.editMode = false;
+    this.selectedCategory = null;
     this.formData = {
       name: '',
+      nameAr: '',
+      nameEn: '',
       img: '',
       size: 'small',
     };
@@ -66,7 +71,12 @@ export class AdminCategoriesComponent implements OnInit {
   openEditModal(category: Category): void {
     this.editMode = true;
     this.selectedCategory = category;
-    this.formData = { ...category };
+    this.formData = {
+      ...category,
+      nameAr: category.nameAr || category.name || '',
+      nameEn: category.nameEn || '',
+      img: category.img || category.imageUrl || '',
+    };
     this.selectedFile = null;
     this.showModal = true;
   }
@@ -94,14 +104,19 @@ export class AdminCategoriesComponent implements OnInit {
   }
 
   saveCategory(): void {
-    if (!this.formData.name || (!this.selectedFile && !this.editMode)) {
+    const nameAr = (this.formData.nameAr || this.formData.name || '').trim();
+    const nameEn = (this.formData.nameEn || '').trim();
+
+    if (!nameAr || (!this.selectedFile && !this.editMode)) {
       alert(this.t('adminRequiredImage'));
       return;
     }
 
     const formData = new FormData();
-    formData.append('Name', this.formData.name);
-    formData.append('Size', this.formData.size);
+    formData.append('Name', nameAr);
+    formData.append('NameAr', nameAr);
+    formData.append('NameEn', nameEn);
+    formData.append('Size', this.formData.size || 'small');
     if (this.selectedFile) {
       formData.append('Image', this.selectedFile);
     }

@@ -3,7 +3,7 @@
     [class.nav-rtl]="languageService.language === 'ar'"
     [class.nav-ltr]="languageService.language === 'en'">
     <div class="container container-narrow">
-        <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+        <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/" (click)="closeMenu()">
             <img [src]="logoUrl" width="34" height="34" [alt]="companyName" (error)="useFallbackLogo()">
             <strong>{{ companyName }}</strong>
         </a>
@@ -16,16 +16,17 @@
             <ul class="navbar-nav main-nav gap-lg-2">
                 <li class="nav-item">
                     <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"
+                        (click)="closeMenu()"
                         class="nav-link">{{ t('home') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a routerLink="/about" routerLinkActive="active" class="nav-link">{{ t('about') }}</a>
+                    <a routerLink="/about" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('about') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a routerLink="/products" routerLinkActive="active" class="nav-link">{{ t('products') }}</a>
+                    <a routerLink="/products" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('products') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a routerLink="/contact" routerLinkActive="active" class="nav-link">{{ t('contact') }}</a>
+                    <a routerLink="/contact" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('contact') }}</a>
                 </li>
             </ul>
 
@@ -50,7 +51,7 @@
                 </a>
 
                 <a routerLink="/admin/login" routerLinkActive="active-admin"
-                    class="btn btn-sm btn-admin-login d-flex align-items-center gap-2">
+                    class="btn btn-sm btn-admin-login d-flex align-items-center gap-2" (click)="closeMenu()">
                     {{ t('login') }}
                     <i class="bi bi-person-lock"></i>
                 </a>

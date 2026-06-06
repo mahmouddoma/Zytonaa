@@ -9,13 +9,13 @@
       <input
         type="text"
         [(ngModel)]="actionFilter"
-        [placeholder]="'adminAction' | tr"
+        [placeholder]="'adminAuditSearchAction' | tr"
         (keyup.enter)="applyFilter()"
       />
       <input
         type="text"
         [(ngModel)]="entityFilter"
-        [placeholder]="'adminEntity' | tr"
+        [placeholder]="'adminAuditSearchModule' | tr"
         (keyup.enter)="applyFilter()"
       />
       <button type="button" class="secondary-btn" (click)="applyFilter()">{{ 'filter' | tr }}</button>
@@ -33,20 +33,27 @@
       <thead>
         <tr>
           <th>{{ 'date' | tr }}</th>
-          <th>{{ 'adminAction' | tr }}</th>
-          <th>{{ 'adminEntity' | tr }}</th>
-          <th>{{ 'adminEntityId' | tr }}</th>
+          <th>{{ 'adminAuditEvent' | tr }}</th>
+          <th>{{ 'adminAuditModule' | tr }}</th>
+          <th>{{ 'adminAuditResult' | tr }}</th>
           <th>{{ 'adminIp' | tr }}</th>
           <th></th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let log of logs">
-          <td>{{ log.createdAtUtc | date : "medium" }}</td>
-          <td>{{ log.action }}</td>
-          <td>{{ log.entityName || "-" }}</td>
-          <td>{{ log.entityId || "-" }}</td>
-          <td>{{ log.ipAddress || "-" }}</td>
+          <td class="date-cell">{{ log.log.createdAtUtc | date : "medium" }}</td>
+          <td class="event-cell">
+            <strong>{{ log.title }}</strong>
+            <span>{{ log.description }}</span>
+          </td>
+          <td><span class="module-pill">{{ log.module }}</span></td>
+          <td>
+            <span class="result-badge" [ngClass]="log.resultClass">
+              {{ log.result }}
+            </span>
+          </td>
+          <td>{{ log.ipAddress }}</td>
           <td>
             <button type="button" class="view-btn" (click)="openLog(log)">{{ 'view' | tr }}</button>
           </td>
@@ -69,32 +76,19 @@
     <article class="audit-modal" (click)="$event.stopPropagation()">
       <header class="modal-header">
         <div>
-          <h3>{{ selectedLog.action }}</h3>
-          <span>{{ selectedLog.createdAtUtc | date : "medium" }}</span>
+          <h3>{{ selectedLog.title }}</h3>
+          <span>{{ selectedLog.log.createdAtUtc | date : "medium" }}</span>
+          <p>{{ selectedLog.description }}</p>
         </div>
         <button type="button" class="icon-btn" (click)="closeLog()" [attr.aria-label]="'closeAria' | tr">x</button>
       </header>
 
       <dl class="audit-meta">
-        <div>
-          <dt>{{ 'adminEntity' | tr }}</dt>
-          <dd>{{ selectedLog.entityName || "-" }}</dd>
-        </div>
-        <div>
-          <dt>{{ 'adminEntityId' | tr }}</dt>
-          <dd>{{ selectedLog.entityId || "-" }}</dd>
-        </div>
-        <div>
-          <dt>{{ 'adminAdminId' | tr }}</dt>
-          <dd>{{ selectedLog.adminUserId || "-" }}</dd>
-        </div>
-        <div>
-          <dt>{{ 'adminIp' | tr }}</dt>
-          <dd>{{ selectedLog.ipAddress || "-" }}</dd>
+        <div *ngFor="let item of selectedLog.details">
+          <dt>{{ item.label }}</dt>
+          <dd>{{ item.value }}</dd>
         </div>
       </dl>
-
-      <pre class="details-json">{{ formatDetails(selectedLog) }}</pre>
     </article>
   </div>
 </div>

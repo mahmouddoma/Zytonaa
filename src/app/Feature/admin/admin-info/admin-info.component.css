@@ -20,8 +20,9 @@
 
 .page-subtitle {
   margin: 0;
-  color: var(--zy-muted, #66756d);
+  color: var(--admin-muted-strong, var(--zy-muted, #66756d));
   font-size: 14px;
+  font-weight: 700;
 }
 
 .info-panel,
@@ -65,8 +66,9 @@
 }
 
 .section-heading span {
-  color: var(--zy-muted, #66756d);
+  color: var(--admin-muted-strong, var(--zy-muted, #66756d));
   font-size: 13px;
+  font-weight: 700;
 }
 
 .form-grid {
@@ -89,7 +91,7 @@
 .form-field span {
   color: var(--zy-heading, #193324);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .form-field input,
@@ -134,7 +136,7 @@
   border: 1px dashed var(--zy-border, #dde5df);
   border-radius: 8px;
   background: var(--zy-surface-2, #f7faf8);
-  color: var(--zy-muted, #66756d);
+  color: var(--admin-muted-strong, var(--zy-muted, #66756d));
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -164,7 +166,8 @@
 }
 
 .logo-upload small {
-  color: var(--zy-muted, #66756d);
+  color: var(--admin-muted-strong, var(--zy-muted, #66756d));
+  font-weight: 700;
 }
 
 .logo-fields {

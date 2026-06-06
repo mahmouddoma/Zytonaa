@@ -10,6 +10,7 @@
   font-size: 0.95rem;
   line-height: 1.7;
   color: #a8bdb3;
+  overflow-wrap: anywhere;
 }
 
 /* Brand text */
@@ -46,6 +47,8 @@
 .footer-contact li {
   font-size: 0.9rem;
   color: #a8bdb3;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .footer-contact li span {
@@ -56,6 +59,7 @@
   color: #3fb871;
   text-decoration: none;
   transition: all 0.3s ease;
+  overflow-wrap: anywhere;
 }
 
 .footer-contact li a:hover {
@@ -164,6 +168,10 @@
     text-align: right;
   }
 
+  :host-context(body.lang-en) .footer {
+    text-align: left;
+  }
+
   .footer-title {
     margin-top: 0.5rem;
   }
@@ -198,6 +206,9 @@
     font-size: 1rem;
   }
 
+  .footer-contact li {
+    align-items: flex-start !important;
+  }
 }
 
 /* XS */
@@ -205,5 +216,13 @@
   .footer {
     padding-top: 2rem !important;
     padding-bottom: 2rem !important;
+  }
+
+  .footer .container {
+    padding-inline: 1rem;
+  }
+
+  .social-icons {
+    flex-wrap: wrap;
   }
 }

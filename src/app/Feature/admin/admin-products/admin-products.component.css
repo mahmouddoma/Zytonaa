@@ -238,6 +238,11 @@
   box-shadow: 0 0 0 3px rgba(240, 147, 251, 0.1);
 }
 
+.form-group .ltr-field {
+  direction: ltr;
+  text-align: left;
+}
+
 .form-group input[type="file"] {
   width: 100%;
 }

@@ -1,0 +1,64 @@
+<header class="admin-topbar">
+  <div class="topbar-title-group">
+    <button
+      class="icon-btn menu-btn"
+      type="button"
+      (click)="menuClick.emit()"
+      [attr.aria-label]="'adminOpenMenu' | tr"
+    >
+      <i class="bi bi-list"></i>
+    </button>
+
+    <div class="title-copy">
+      <span class="breadcrumb-label">{{ groupKey | tr }}</span>
+      <h1>{{ titleKey | tr }}</h1>
+    </div>
+  </div>
+
+  <div class="topbar-actions">
+    <button
+      class="action-btn"
+      type="button"
+      (click)="viewSite()"
+      [attr.title]="'adminViewSite' | tr"
+    >
+      <i class="bi bi-box-arrow-up-left"></i>
+      <span>{{ 'adminViewSite' | tr }}</span>
+    </button>
+
+    <button
+      class="icon-btn"
+      type="button"
+      (click)="toggleTheme()"
+      [attr.title]="(themeService.mode === 'dark' ? 'light' : 'dark') | tr"
+    >
+      <i
+        class="bi"
+        [class.bi-sun]="themeService.mode === 'dark'"
+        [class.bi-moon-stars]="themeService.mode === 'light'"
+      ></i>
+    </button>
+
+    <button
+      class="icon-btn"
+      type="button"
+      (click)="toggleLanguage()"
+      [attr.title]="'language' | tr"
+    >
+      <i class="bi bi-translate"></i>
+    </button>
+
+    <button
+      class="user-btn"
+      type="button"
+      (click)="logout()"
+      [attr.title]="'adminLogout' | tr"
+    >
+      <span class="user-copy">
+        <strong>{{ currentUser?.displayName || 'Admin' }}</strong>
+        <small>{{ currentUser?.email }}</small>
+      </span>
+      <i class="bi bi-box-arrow-right"></i>
+    </button>
+  </div>
+</header>

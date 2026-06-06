@@ -7,6 +7,10 @@
   background-color: transparent; /* Let global dark gradient show */
 }
 
+.about-section .container {
+  min-width: 0;
+}
+
 .section-title {
   font-weight: 800;
   position: relative;
@@ -35,6 +39,7 @@
   font-size: 1.1rem;
   line-height: 1.8;
   color: #a8bdb3;
+  overflow-wrap: anywhere;
 }
 
 .card-custom-dark {
@@ -109,6 +114,7 @@
   border-radius: 12px;
   transition: all 0.3s ease;
   border: 1px solid transparent;
+  height: 100%;
 }
 
 .feature-item:hover {
@@ -181,6 +187,8 @@
 .card-title {
   color: #e8f2ec;
   font-size: 1rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 /* Usage Areas */
@@ -261,6 +269,12 @@
   border: none;
 }
 
+.message-list li,
+.quality-list li,
+.contact-strip small {
+  overflow-wrap: anywhere;
+}
+
 /* Overrides for text contrast */
 .text-muted {
   color: #a8bdb3 !important;
@@ -286,5 +300,87 @@
 
   .pdf-frame {
     height: 60vh;
+  }
+
+  .why-section {
+    padding: 2rem !important;
+  }
+
+  .product-img-wrapper {
+    height: 170px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .about-section {
+    padding-block: 2rem !important;
+  }
+
+  .about-section .container {
+    padding-inline: 0.85rem;
+  }
+
+  .about-section .display-4 {
+    font-size: 1.55rem;
+    line-height: 1.35;
+  }
+
+  .about-text {
+    font-size: 0.98rem;
+  }
+
+  .card-custom-dark,
+  .mission-vision-card,
+  .why-section,
+  .quality-box,
+  .contact-strip {
+    border-radius: 14px !important;
+    padding: 1.25rem !important;
+  }
+
+  .mission-vision-card {
+    text-align: center;
+  }
+
+  .message-list {
+    text-align: inherit !important;
+  }
+
+  .feature-item,
+  .usage-item {
+    padding: 1rem;
+  }
+
+  .product-img-wrapper {
+    height: 160px;
+  }
+
+  .product-item .card-body {
+    padding: 0.85rem !important;
+  }
+
+  .pdf-frame {
+    height: 58vh;
+  }
+
+  .modal-dialog {
+    margin: 0.75rem;
+  }
+
+  .about-section .row-cols-2 > .col,
+  .contact-strip .row > [class*="col-"] {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .about-section .container {
+    padding-inline: 0.75rem;
+  }
+
+  .feature-item h6,
+  .usage-item span,
+  .card-title {
+    font-size: 0.9rem;
   }
 }
