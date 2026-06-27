@@ -8,6 +8,7 @@ import {
 import { AdminUsersService } from '../../../shared/services/admin-users/admin-users.service';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-users',
@@ -53,7 +54,7 @@ export class AdminUsersComponent implements OnInit {
         this.isLoading = false;
       },
       error: (err) => {
-        console.error('Could not load admin users', err);
+        logError('Could not load admin users', err);
         this.errorMessage = this.t('adminCouldNotLoadUsers');
         this.isLoading = false;
       },
@@ -107,7 +108,7 @@ export class AdminUsersComponent implements OnInit {
         this.loadUsers();
       },
       error: (err) => {
-        console.error('Could not save admin user', err);
+        logError('Could not save admin user', err);
         this.errorMessage =
           err?.error?.message || err?.error || this.t('adminCouldNotSaveUser');
       },
@@ -124,7 +125,7 @@ export class AdminUsersComponent implements OnInit {
       .subscribe({
         next: () => this.loadUsers(),
         error: (err) => {
-          console.error('Could not update admin user status', err);
+          logError('Could not update admin user status', err);
           this.errorMessage =
             err?.error?.message || err?.error || this.t('adminCouldNotUpdateStatus');
         },
@@ -137,7 +138,7 @@ export class AdminUsersComponent implements OnInit {
     this.adminUsersService.deleteUser(user.id).subscribe({
       next: () => this.loadUsers(),
       error: (err) => {
-        console.error('Could not delete admin user', err);
+        logError('Could not delete admin user', err);
         this.errorMessage =
           err?.error?.message || err?.error || this.t('adminCouldNotDeleteUser');
       },

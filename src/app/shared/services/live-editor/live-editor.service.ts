@@ -4,6 +4,7 @@ import { Observable, map } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { toBackendAssetUrl } from '../../utils/api-url';
 import { LanguageService } from '../language/language.service';
+import { logError } from '../../utils/logger';
 
 export type LiveEditType = 'text' | 'image';
 
@@ -94,7 +95,7 @@ export class LiveEditorService {
     this.getPublicByRoute(route).subscribe({
       next: (edits) => {
         for (const edit of edits) {
-          const element = doc.querySelector(edit.selector) as HTMLElement | null;
+          const element = this.querySelectorSafely(doc, edit.selector);
           if (!element) continue;
 
           if (edit.type === 'image' && element instanceof HTMLImageElement) {
@@ -104,7 +105,7 @@ export class LiveEditorService {
           }
         }
       },
-      error: (err) => console.error('Could not apply live edits', err),
+      error: (err) => logError('Could not apply live edits', err),
     });
   }
 
@@ -127,5 +128,13 @@ export class LiveEditorService {
       isActive: item.isActive,
       updatedAt: item.updatedAt ?? item.updatedAtUtc ?? item.createdAtUtc ?? new Date().toISOString(),
     };
+  }
+
+  private querySelectorSafely(doc: Document, selector: string): HTMLElement | null {
+    try {
+      return doc.querySelector(selector) as HTMLElement | null;
+    } catch {
+      return null;
+    }
   }
 }

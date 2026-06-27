@@ -5,6 +5,7 @@ import { ProductService } from '../../shared/services/product/product.service';
 import { Product } from '../../shared/models/admin/admin.models';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { LanguageService } from '../../shared/services/language/language.service';
+import { logError } from '../../shared/utils/logger';
 
 @Component({
   selector: 'app-products-component',
@@ -59,7 +60,7 @@ export class ProductsComponentComponent implements OnInit, OnDestroy {
           this.loading = false;
         },
         error: (err) => {
-          console.error('Error fetching products:', err);
+          logError('Error fetching products:', err);
           this.loading = false;
         },
       });

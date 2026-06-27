@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { logError } from '../../utils/logger';
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +13,7 @@ export class StorageService {
         const jsonValue = JSON.stringify(value);
         localStorage.setItem(key, jsonValue);
       } catch (error) {
-        console.error('Error saving to localStorage:', error);
+        logError('Error saving to localStorage:', error);
       }
     }
   }
@@ -26,7 +27,7 @@ export class StorageService {
         }
         return null;
       } catch (error) {
-        console.error('Error reading from localStorage:', error);
+        logError('Error reading from localStorage:', error);
         return null;
       }
     }

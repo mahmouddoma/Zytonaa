@@ -8,6 +8,7 @@ import {
 import { AdminTranslationsService } from '../../../shared/services/translations/admin-translations.service';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-translations',
@@ -68,7 +69,7 @@ export class AdminTranslationsComponent implements OnInit {
           this.isLoading = false;
         },
         error: (err) => {
-          console.error('Could not load translations', err);
+          logError('Could not load translations', err);
           this.errorMessage =
             err?.error?.message || err?.error || this.t('adminCouldNotLoadTranslations');
           this.isLoading = false;
@@ -130,7 +131,7 @@ export class AdminTranslationsComponent implements OnInit {
         this.loadTranslations();
       },
       error: (err) => {
-        console.error('Could not save translation', err);
+        logError('Could not save translation', err);
         this.errorMessage =
           err?.error?.message || err?.error || this.t('adminCouldNotSaveTranslation');
       },
@@ -148,7 +149,7 @@ export class AdminTranslationsComponent implements OnInit {
         this.loadTranslations();
       },
       error: (err) => {
-        console.error('Could not delete translation', err);
+        logError('Could not delete translation', err);
         this.errorMessage =
           err?.error?.message || err?.error || this.t('adminCouldNotDeleteTranslation');
       },

@@ -9,6 +9,7 @@ import {
   AuditLogView,
   buildAuditLogView,
 } from './admin-audit-log.presenter';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-audit-logs',
@@ -63,7 +64,7 @@ export class AdminAuditLogsComponent implements OnInit {
           this.isLoading = false;
         },
         error: (err) => {
-          console.error('Could not load audit logs', err);
+          logError('Could not load audit logs', err);
           this.errorMessage =
             err?.error?.message || err?.error || this.t('adminCouldNotLoadAuditLogs');
           this.isLoading = false;

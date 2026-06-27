@@ -8,6 +8,8 @@ import { ContactMailService } from '../../shared/services/contact-mail/contact-m
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { MainInfoService } from '../../shared/services/main-info/main-info.service';
 import { LanguageService } from '../../shared/services/language/language.service';
+import { isAllowedMapEmbedUrl } from '../../shared/utils/api-url';
+import { logError, logWarning } from '../../shared/utils/logger';
 
 interface ContactInfo {
   address: string;
@@ -121,7 +123,7 @@ export class ContactComponentComponent implements OnInit, OnDestroy {
             this.cleanPhone(info.whatsAppPhone || phones[0]) || this.whatsappPhone;
           this.setMapUrl(info.mapUrl || '');
         },
-        error: (err) => console.warn('Could not load public main info.', err),
+        error: (err) => logWarning('Could not load public main info.', err),
       });
   }
 
@@ -147,7 +149,7 @@ export class ContactComponentComponent implements OnInit, OnDestroy {
           this.model = { name: '', email: '', message: '' };
         },
         error: (err) => {
-          console.error('Contact message error:', err);
+          logError('Contact message error:', err);
           this.isSending = false;
           alert(this.t('contactSendError'));
         },
@@ -161,11 +163,19 @@ export class ContactComponentComponent implements OnInit, OnDestroy {
       `${this.t('whatsappHello')}\n${this.t('name')}: ${this.model.name}\n\n${this.model.message}`
     );
 
-    window.open(`https://wa.me/${this.whatsappPhone}?text=${text}`, '_blank');
+    window.open(
+      `https://wa.me/${this.whatsappPhone}?text=${text}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
   }
 
   private setMapUrl(url: string): void {
-    if (!url) return;
+    if (!isAllowedMapEmbedUrl(url)) {
+      this.mapUrl = null;
+      return;
+    }
+
     this.mapUrl = this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }
 

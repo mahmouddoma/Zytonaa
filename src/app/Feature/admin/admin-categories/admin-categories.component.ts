@@ -7,6 +7,8 @@ import { Category } from '../../../shared/models/admin/admin.models';
 import { CategoryService } from '../../../shared/services/category/category.service';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { isAllowedImageFile } from '../../../shared/utils/file-validation';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-categories',
@@ -49,7 +51,7 @@ export class AdminCategoriesComponent implements OnInit {
         this.categories = result.items;
       },
       error: (err) => {
-        console.error('Error fetching categories:', err);
+        logError('Error fetching categories:', err);
       },
     });
   }
@@ -93,11 +95,17 @@ export class AdminCategoriesComponent implements OnInit {
   async onImageSelect(event: any): Promise<void> {
     const file = event.target.files[0];
     if (file) {
+      if (!isAllowedImageFile(file)) {
+        this.selectedFile = null;
+        alert(this.t('adminImageUploadError'));
+        return;
+      }
+
       this.selectedFile = file;
       try {
         this.formData.img = await this.storageService.imageToBase64(file);
       } catch (error) {
-        console.error('Error converting image:', error);
+        logError('Error converting image:', error);
         alert(this.t('adminImageUploadError'));
       }
     }
@@ -130,7 +138,7 @@ export class AdminCategoriesComponent implements OnInit {
             this.closeModal();
           },
           error: (err) => {
-            console.error('Error updating category', err);
+            logError('Error updating category', err);
             alert(this.t('adminCategoryUpdateError'));
           },
         });
@@ -141,7 +149,7 @@ export class AdminCategoriesComponent implements OnInit {
           this.closeModal();
         },
         error: (err) => {
-          console.error('Error creating category', err);
+          logError('Error creating category', err);
           alert(this.t('adminCategoryCreateError'));
         },
       });
@@ -156,7 +164,7 @@ export class AdminCategoriesComponent implements OnInit {
             this.loadCategories();
           },
           error: (err) => {
-            console.error('Error deleting category', err);
+            logError('Error deleting category', err);
             alert(this.t('adminCategoryDeleteError'));
           },
         });

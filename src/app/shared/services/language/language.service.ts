@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { TranslationPublicDto } from '../../models/admin/admin.models';
+import { logWarning } from '../../utils/logger';
 
 export type AppLanguage = 'ar' | 'en';
 
@@ -921,7 +922,7 @@ export class LanguageService {
           );
         },
         error: (err) => {
-          console.warn(
+          logWarning(
             'Could not load API translations; using local fallback.',
             err,
           );

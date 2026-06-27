@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../shared/services/auth/auth.service';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-login',
@@ -53,7 +54,7 @@ export class AdminLoginComponent {
         }
       },
       error: (err) => {
-        console.error('OTP error:', err);
+        logError('OTP error:', err);
         this.isLoading = false;
         this.errorMessage =
           err?.status === 429
@@ -78,7 +79,7 @@ export class AdminLoginComponent {
         this.router.navigate(['/admin']);
       },
       error: (err) => {
-        console.error('OTP verify error:', err);
+        logError('OTP verify error:', err);
         this.isLoading = false;
         this.errorMessage = this.t('adminInvalidOtp');
         this.otp = '';

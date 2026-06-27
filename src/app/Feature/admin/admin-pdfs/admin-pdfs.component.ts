@@ -5,6 +5,8 @@ import { PdfService } from '../../../shared/services/pdf/pdf.service';
 import { PdfFile } from '../../../shared/models/admin/admin.models';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { isAllowedPdfFile } from '../../../shared/utils/file-validation';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-pdfs',
@@ -45,7 +47,7 @@ export class AdminPdfsComponent implements OnInit {
         this.pdfFiles = result.items;
       },
       error: (err) => {
-        console.error('Error fetching pdfs:', err);
+        logError('Error fetching pdfs:', err);
       },
     });
   }
@@ -74,7 +76,7 @@ export class AdminPdfsComponent implements OnInit {
 
   onFileSelect(event: any): void {
     const file = event.target.files[0];
-    if (file && file.type === 'application/pdf') {
+    if (file && isAllowedPdfFile(file)) {
       this.selectedFile = file;
       const reader = new FileReader();
       reader.onload = (e: any) => {
@@ -82,6 +84,8 @@ export class AdminPdfsComponent implements OnInit {
       };
       reader.readAsDataURL(file);
     } else {
+      this.selectedFile = null;
+      this.formData.path = this.editMode ? this.formData.path : '';
       alert(this.t('adminPdfOnly'));
     }
   }
@@ -105,7 +109,7 @@ export class AdminPdfsComponent implements OnInit {
           this.closeModal();
         },
         error: (err) => {
-          console.error('Error updating pdf', err);
+          logError('Error updating pdf', err);
           alert(this.t('adminPdfUpdateError'));
         },
       });
@@ -116,7 +120,7 @@ export class AdminPdfsComponent implements OnInit {
           this.closeModal();
         },
         error: (err) => {
-          console.error('Error creating pdf', err);
+          logError('Error creating pdf', err);
           alert(this.t('adminPdfCreateError'));
         },
       });
@@ -131,7 +135,7 @@ export class AdminPdfsComponent implements OnInit {
             this.loadPdfs();
           },
           error: (err) => {
-            console.error('Error deleting pdf', err);
+            logError('Error deleting pdf', err);
             alert(this.t('adminPdfDeleteError'));
           },
         });

@@ -6,6 +6,8 @@ import { StorageService } from '../../../shared/services/storage/storage.service
 import { NewsArticle } from '../../../shared/models/admin/admin.models';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { isAllowedImageFile } from '../../../shared/utils/file-validation';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-news',
@@ -58,7 +60,7 @@ export class AdminNewsComponent implements OnInit {
         );
       },
       error: (err) => {
-        console.error('Error fetching news:', err);
+        logError('Error fetching news:', err);
       },
     });
   }
@@ -105,11 +107,17 @@ export class AdminNewsComponent implements OnInit {
   async onImageSelect(event: any): Promise<void> {
     const file = event.target.files[0];
     if (file) {
+      if (!isAllowedImageFile(file)) {
+        this.selectedFile = null;
+        alert(this.t('adminImageUploadError'));
+        return;
+      }
+
       this.selectedFile = file;
       try {
         this.formData.image = await this.storageService.imageToBase64(file);
       } catch (error) {
-        console.error('Error converting image:', error);
+        logError('Error converting image:', error);
         alert(this.t('adminImageUploadError'));
       }
     }
@@ -155,7 +163,7 @@ export class AdminNewsComponent implements OnInit {
           this.closeModal();
         },
         error: (err) => {
-          console.error('Error updating news', err);
+          logError('Error updating news', err);
           alert(this.t('adminNewsUpdateError'));
         },
       });
@@ -166,7 +174,7 @@ export class AdminNewsComponent implements OnInit {
           this.closeModal();
         },
         error: (err) => {
-          console.error('Error creating news', err);
+          logError('Error creating news', err);
           alert(this.t('adminNewsCreateError'));
         },
       });
@@ -181,7 +189,7 @@ export class AdminNewsComponent implements OnInit {
             this.loadNews();
           },
           error: (err) => {
-            console.error('Error deleting news', err);
+            logError('Error deleting news', err);
             alert(this.t('adminNewsDeleteError'));
           },
         });

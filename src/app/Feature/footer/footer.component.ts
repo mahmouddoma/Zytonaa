@@ -7,6 +7,7 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { MainInfoPublicDto } from '../../shared/models/admin/admin.models';
 import { MainInfoService } from '../../shared/services/main-info/main-info.service';
 import { LanguageService } from '../../shared/services/language/language.service';
+import { logWarning } from '../../shared/utils/logger';
 
 @Component({
   selector: 'app-footer',
@@ -49,7 +50,7 @@ export class FooterComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (info) => (this.info = info),
-        error: (err) => console.warn('Could not load footer main info.', err),
+        error: (err) => logWarning('Could not load footer main info.', err),
       });
   }
 

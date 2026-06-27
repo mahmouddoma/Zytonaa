@@ -16,6 +16,8 @@ import {
 } from '../../../shared/services/live-editor/live-editor.service';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { isAllowedImageFile } from '../../../shared/utils/file-validation';
+import { logError } from '../../../shared/utils/logger';
 
 interface SelectedEditable {
   selector: string;
@@ -114,7 +116,7 @@ export class AdminLiveEditorComponent implements OnInit {
           this.statusMessage = this.t('adminSaved');
         },
         error: (err) => {
-          console.error('Live edit save error:', err);
+          logError('Live edit save error:', err);
           this.statusMessage = this.t('adminSaveFailed');
         },
       });
@@ -135,7 +137,7 @@ export class AdminLiveEditorComponent implements OnInit {
         this.loadRouteEdits();
         this.reloadFrame();
       },
-      error: (err) => console.error('Live edit delete error:', err),
+      error: (err) => logError('Live edit delete error:', err),
     });
   }
 
@@ -147,7 +149,7 @@ export class AdminLiveEditorComponent implements OnInit {
         this.loadRouteEdits();
         this.reloadFrame();
       },
-      error: (err) => console.error('Live edit clear route error:', err),
+      error: (err) => logError('Live edit clear route error:', err),
     });
   }
 
@@ -155,6 +157,11 @@ export class AdminLiveEditorComponent implements OnInit {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     if (!file || !this.selected) return;
+
+    if (!isAllowedImageFile(file)) {
+      this.statusMessage = this.t('adminImageUploadError');
+      return;
+    }
 
     this.liveEditorService.uploadImage(file).subscribe({
       next: (url) => {
@@ -165,7 +172,7 @@ export class AdminLiveEditorComponent implements OnInit {
           }
         });
       },
-      error: (err) => console.error('Live editor image upload error:', err),
+      error: (err) => logError('Live editor image upload error:', err),
     });
   }
 
@@ -175,7 +182,7 @@ export class AdminLiveEditorComponent implements OnInit {
         this.routeEdits = edits;
         this.cdr.detectChanges();
       },
-      error: (err) => console.error('Live edits load error:', err),
+      error: (err) => logError('Live edits load error:', err),
     });
   }
 
@@ -225,7 +232,7 @@ export class AdminLiveEditorComponent implements OnInit {
     const doc = this.previewFrame?.nativeElement.contentDocument;
     if (!doc || !this.selected) return;
 
-    const element = doc.querySelector(this.selected.selector) as HTMLElement | null;
+    const element = this.querySelectorSafely(doc, this.selected.selector);
     if (!element) return;
 
     if (this.selected.type === 'image' && this.isImageElement(element)) {
@@ -312,5 +319,13 @@ export class AdminLiveEditorComponent implements OnInit {
 
   private isImageElement(element: Element): boolean {
     return element.tagName.toLowerCase() === 'img';
+  }
+
+  private querySelectorSafely(doc: Document, selector: string): HTMLElement | null {
+    try {
+      return doc.querySelector(selector) as HTMLElement | null;
+    } catch {
+      return null;
+    }
   }
 }

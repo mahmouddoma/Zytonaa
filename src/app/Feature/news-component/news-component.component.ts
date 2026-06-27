@@ -5,6 +5,7 @@ import { NewsService } from '../../shared/services/news/news.service';
 import { NewsArticle } from '../../shared/models/admin/admin.models';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { LanguageService } from '../../shared/services/language/language.service';
+import { logError } from '../../shared/utils/logger';
 
 @Component({
   selector: 'app-news-component',
@@ -53,7 +54,7 @@ export class NewsComponentComponent implements OnInit, OnDestroy {
           this.loading = false;
         },
         error: (err) => {
-          console.error('Error fetching news:', err);
+          logError('Error fetching news:', err);
           this.loading = false;
         },
       });

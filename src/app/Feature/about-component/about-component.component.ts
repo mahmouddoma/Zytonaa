@@ -6,6 +6,7 @@ import { PdfFile } from '../../shared/models/admin/admin.models';
 import { PdfService } from '../../shared/services/pdf/pdf.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { LanguageService } from '../../shared/services/language/language.service';
+import { isAllowedPdfResourceUrl } from '../../shared/utils/api-url';
 
 @Component({
   selector: 'app-about-component',
@@ -68,6 +69,12 @@ export class AboutComponentComponent implements OnInit, OnDestroy {
   }
 
   openPdf(path: string) {
+    if (!isAllowedPdfResourceUrl(path)) {
+      this.currentPdfPath = '';
+      this.currentPdfUrl = null;
+      return;
+    }
+
     this.currentPdfPath = path;
     this.currentPdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(path);
   }

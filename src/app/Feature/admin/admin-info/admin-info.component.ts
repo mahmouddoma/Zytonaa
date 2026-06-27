@@ -17,6 +17,8 @@ import {
 import { toBackendAssetUrl } from '../../../shared/utils/api-url';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { isAllowedImageFile } from '../../../shared/utils/file-validation';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-info',
@@ -91,7 +93,7 @@ export class AdminInfoComponent implements OnInit {
         this.isLoading = false;
       },
       error: (err) => {
-        console.error('Could not load main info', err);
+        logError('Could not load main info', err);
         this.submitError = this.t('adminCouldNotLoadCompany');
         this.isLoading = false;
       },
@@ -177,6 +179,13 @@ export class AdminInfoComponent implements OnInit {
     const file = input.files?.[0];
     if (!file) return;
 
+    if (!isAllowedImageFile(file)) {
+      this.selectedLogo = null;
+      this.selectedLogoPreview = '';
+      this.submitError = this.t('adminImageUploadError');
+      return;
+    }
+
     this.selectedLogo = file;
     const reader = new FileReader();
     reader.onload = () => {
@@ -204,7 +213,7 @@ export class AdminInfoComponent implements OnInit {
         setTimeout(() => (this.submitSuccess = false), 3000);
       },
       error: (err) => {
-        console.error('Could not save main info', err);
+        logError('Could not save main info', err);
         this.submitError =
           err?.error?.message || err?.error || this.t('adminCouldNotSaveCompany');
         this.isSaving = false;

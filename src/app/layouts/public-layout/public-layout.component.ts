@@ -10,6 +10,7 @@ import { LiveEditorService } from '../../shared/services/live-editor/live-editor
 import { LanguageService } from '../../shared/services/language/language.service';
 import { MainInfoService } from '../../shared/services/main-info/main-info.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { logWarning } from '../../shared/utils/logger';
 
 @Component({
   selector: 'app-public-layout',
@@ -98,7 +99,7 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (info) => (this.info = info),
-        error: (err) => console.warn('Could not load floating social links.', err),
+        error: (err) => logWarning('Could not load floating social links.', err),
       });
   }
 

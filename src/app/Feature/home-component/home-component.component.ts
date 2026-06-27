@@ -6,6 +6,7 @@ import { CategoryService } from '../../shared/services/category/category.service
 import { Category } from '../../shared/models/admin/admin.models';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { LanguageService } from '../../shared/services/language/language.service';
+import { logError } from '../../shared/utils/logger';
 
 @Component({
   selector: 'app-home-component',
@@ -42,7 +43,7 @@ export class HomeComponentComponent implements OnInit, OnDestroy {
           this.categories = cats;
         },
         error: (err) => {
-          console.error('Error fetching categories:', err);
+          logError('Error fetching categories:', err);
         },
       });
   }

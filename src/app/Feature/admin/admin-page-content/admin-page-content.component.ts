@@ -7,6 +7,7 @@ import {
   LiveEditorService,
 } from '../../../shared/services/live-editor/live-editor.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-page-content',
@@ -38,7 +39,7 @@ export class AdminPageContentComponent implements OnInit {
   loadRecords(): void {
     this.liveEditorService.getByRoute(this.selectedRoute).subscribe({
       next: (records) => (this.records = records),
-      error: (err) => console.error('Could not load page content records', err),
+      error: (err) => logError('Could not load page content records', err),
     });
     this.form.route = this.selectedRoute;
   }
@@ -81,14 +82,14 @@ export class AdminPageContentComponent implements OnInit {
         this.loadRecords();
         this.startCreate();
       },
-      error: (err) => console.error('Could not save page content record', err),
+      error: (err) => logError('Could not save page content record', err),
     });
   }
 
   delete(record: LiveEditRecord): void {
     this.liveEditorService.delete(record.id).subscribe({
       next: () => this.loadRecords(),
-      error: (err) => console.error('Could not delete page content record', err),
+      error: (err) => logError('Could not delete page content record', err),
     });
   }
 }

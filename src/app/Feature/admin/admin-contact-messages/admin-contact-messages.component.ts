@@ -8,6 +8,7 @@ import {
 import { AdminContactMessagesService } from '../../../shared/services/contact-messages/admin-contact-messages.service';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-contact-messages',
@@ -67,7 +68,7 @@ export class AdminContactMessagesComponent implements OnInit {
           this.isLoading = false;
         },
         error: (err) => {
-          console.error('Could not load contact messages', err);
+          logError('Could not load contact messages', err);
           this.errorMessage =
             err?.error?.message || err?.error || this.t('adminCouldNotLoadMessages');
           this.isLoading = false;
@@ -99,7 +100,7 @@ export class AdminContactMessagesComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Could not update message status', err);
+        logError('Could not update message status', err);
         this.errorMessage =
           err?.error?.message ||
           err?.error ||
@@ -120,7 +121,7 @@ export class AdminContactMessagesComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Could not delete contact message', err);
+        logError('Could not delete contact message', err);
         this.errorMessage =
           err?.error?.message || err?.error || this.t('adminCouldNotDeleteMessage');
       },

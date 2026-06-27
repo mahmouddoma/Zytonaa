@@ -6,6 +6,8 @@ import { StorageService } from '../../../shared/services/storage/storage.service
 import { Product } from '../../../shared/models/admin/admin.models';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { isAllowedImageFile } from '../../../shared/utils/file-validation';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-products',
@@ -37,7 +39,7 @@ export class AdminProductsComponent implements OnInit {
   constructor(
     private productService: ProductService,
     private storageService: StorageService,
-    private languageService: LanguageService
+    private languageService: LanguageService,
   ) {}
 
   t(key: string): string {
@@ -54,7 +56,7 @@ export class AdminProductsComponent implements OnInit {
         this.products = result.items;
       },
       error: (err) => {
-        console.error('Error fetching products:', err);
+        logError('Error fetching products:', err);
       },
     });
   }
@@ -100,11 +102,17 @@ export class AdminProductsComponent implements OnInit {
   async onImageSelect(event: any): Promise<void> {
     const file = event.target.files[0];
     if (file) {
+      if (!isAllowedImageFile(file)) {
+        this.selectedFile = null;
+        alert(this.t('adminImageUploadError'));
+        return;
+      }
+
       this.selectedFile = file;
       try {
         this.formData.img = await this.storageService.imageToBase64(file);
       } catch (error) {
-        console.error('Error converting image:', error);
+        logError('Error converting image:', error);
         alert(this.t('adminImageUploadError'));
       }
     }
@@ -120,11 +128,7 @@ export class AdminProductsComponent implements OnInit {
     ).trim();
     const descriptionEn = (this.formData.descriptionEn || '').trim();
 
-    if (
-      !nameAr ||
-      !descriptionAr ||
-      (!this.selectedFile && !this.editMode)
-    ) {
+    if (!nameAr || !descriptionAr || (!this.selectedFile && !this.editMode)) {
       alert(this.t('adminRequiredImage'));
       return;
     }
@@ -149,7 +153,7 @@ export class AdminProductsComponent implements OnInit {
             this.closeModal();
           },
           error: (err) => {
-            console.error('Error updating product', err);
+            logError('Error updating product', err);
             alert(this.t('adminProductUpdateError'));
           },
         });
@@ -160,7 +164,7 @@ export class AdminProductsComponent implements OnInit {
           this.closeModal();
         },
         error: (err) => {
-          console.error('Error creating product', err);
+          logError('Error creating product', err);
           alert(this.t('adminProductCreateError'));
         },
       });
@@ -168,13 +172,17 @@ export class AdminProductsComponent implements OnInit {
   }
 
   deleteProduct(product: Product): void {
-    if (confirm(this.t('adminDeleteProductConfirm').replace('{name}', product.name))) {
+    if (
+      confirm(
+        this.t('adminDeleteProductConfirm').replace('{name}', product.name),
+      )
+    ) {
       this.productService.deleteProduct(product.id).subscribe({
         next: () => {
           this.loadProducts();
         },
         error: (err) => {
-          console.error('Error deleting product', err);
+          logError('Error deleting product', err);
           alert(this.t('adminProductDeleteError'));
         },
       });

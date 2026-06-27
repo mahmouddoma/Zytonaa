@@ -6,6 +6,7 @@ import { ThemeService } from '../../shared/services/theme/theme.service';
 import { LanguageService } from '../../shared/services/language/language.service';
 import { MainInfoPublicDto } from '../../shared/models/admin/admin.models';
 import { MainInfoService } from '../../shared/services/main-info/main-info.service';
+import { logWarning } from '../../shared/utils/logger';
 
 @Component({
   selector: 'app-navbar',
@@ -69,7 +70,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
           this.info = info;
           this.logoLoadFailed = false;
         },
-        error: (err) => console.warn('Could not load navbar main info.', err),
+        error: (err) => logWarning('Could not load navbar main info.', err),
       });
   }
 
