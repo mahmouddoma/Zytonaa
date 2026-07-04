@@ -1,5 +1,5 @@
-<div class="translations-container">
-  <div class="header-row">
+<div class="translations-container container-fluid px-0">
+  <div class="header-row d-flex flex-column flex-lg-row align-items-stretch align-items-lg-start justify-content-between gap-3 mb-4">
     <div>
       <h2 class="page-title">{{ 'adminTranslations' | tr }}</h2>
       <p class="page-subtitle">{{ 'adminTranslationsSubtitle' | tr }}</p>
@@ -53,33 +53,35 @@
     <section class="translations-panel">
       <div class="loading" *ngIf="isLoading">{{ 'loading' | tr }}</div>
 
-      <table class="translations-table" *ngIf="!isLoading && translations.length">
-        <thead>
-          <tr>
-            <th>{{ 'adminSection' | tr }}</th>
-            <th>{{ 'adminKey' | tr }}</th>
-            <th>{{ 'adminArabic' | tr }}</th>
-            <th>{{ 'adminEnglish' | tr }}</th>
-            <th>{{ 'adminUpdated' | tr }}</th>
-            <th>{{ 'actions' | tr }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let item of translations">
-            <td>{{ item.section }}</td>
-            <td>{{ item.key }}</td>
-            <td>{{ item.ar }}</td>
-            <td>{{ item.en || "-" }}</td>
-            <td>{{ item.updatedAtUtc ? (item.updatedAtUtc | date : "medium") : "-" }}</td>
-            <td>
-              <div class="actions">
-                <button type="button" class="edit-btn" (click)="startEdit(item)">{{ 'edit' | tr }}</button>
-                <button type="button" class="delete-btn" (click)="deleteTranslation(item)">{{ 'delete' | tr }}</button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive translations-table-wrap" *ngIf="!isLoading && translations.length">
+        <table class="translations-table table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>{{ 'adminSection' | tr }}</th>
+              <th>{{ 'adminKey' | tr }}</th>
+              <th>{{ 'adminArabic' | tr }}</th>
+              <th>{{ 'adminEnglish' | tr }}</th>
+              <th>{{ 'adminUpdated' | tr }}</th>
+              <th>{{ 'actions' | tr }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of translations">
+              <td>{{ item.section }}</td>
+              <td>{{ item.key }}</td>
+              <td>{{ item.ar }}</td>
+              <td>{{ item.en || "-" }}</td>
+              <td>{{ item.updatedAtUtc ? (item.updatedAtUtc | date : "medium") : "-" }}</td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="edit-btn" (click)="startEdit(item)">{{ 'edit' | tr }}</button>
+                  <button type="button" class="delete-btn" (click)="deleteTranslation(item)">{{ 'delete' | tr }}</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div class="empty-state" *ngIf="!isLoading && !translations.length">
         {{ 'adminNoTranslations' | tr }}

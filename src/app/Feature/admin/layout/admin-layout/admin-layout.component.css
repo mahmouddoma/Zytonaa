@@ -26,6 +26,7 @@
 }
 
 .admin-workspace {
+  min-width: 0;
   min-height: 100vh;
   margin-inline-start: var(--admin-sidebar-width);
   display: flex;
@@ -38,6 +39,8 @@
 }
 
 .admin-content {
+  min-width: 0;
+  max-width: 100%;
   width: 100%;
   flex: 1;
   padding: clamp(16px, 2.2vw, 28px);
@@ -60,14 +63,16 @@
   pointer-events: auto;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 1199.98px) {
   .admin-workspace,
   .admin-shell.is-sidebar-collapsed .admin-workspace {
     margin-inline-start: 0;
   }
+}
 
+@media (max-width: 575.98px) {
   .admin-content {
-    padding: 14px;
+    padding: 12px;
   }
 }
 

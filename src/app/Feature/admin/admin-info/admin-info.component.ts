@@ -71,6 +71,7 @@ export class AdminInfoComponent implements OnInit {
       email: ['', Validators.email],
       whatsAppPhone: [''],
       facebookUrl: [''],
+      instagramUrl: [''],
       linkedInUrl: [''],
       mapUrl: [''],
       addresses: this.fb.array([]),
@@ -112,6 +113,7 @@ export class AdminInfoComponent implements OnInit {
       email: info.email || '',
       whatsAppPhone: info.whatsAppPhone || '',
       facebookUrl: info.facebookUrl || '',
+      instagramUrl: info.instagramUrl || '',
       linkedInUrl: info.linkedInUrl || '',
       mapUrl: info.mapUrl || '',
     });
@@ -134,17 +136,19 @@ export class AdminInfoComponent implements OnInit {
   }
 
   addAddress(address?: MainInfoAddressDto): void {
+    const fullAddress = this.fullAddressText(address);
+
     this.addresses.push(
       this.fb.group({
         id: [address?.id || null],
-        line1Ar: [address?.line1Ar || '', Validators.required],
-        line1En: [address?.line1En || ''],
-        line2Ar: [address?.line2Ar || ''],
-        line2En: [address?.line2En || ''],
-        cityAr: [address?.cityAr || ''],
-        cityEn: [address?.cityEn || ''],
-        stateAr: [address?.stateAr || ''],
-        stateEn: [address?.stateEn || ''],
+        line1Ar: [fullAddress, Validators.required],
+        line1En: [''],
+        line2Ar: [''],
+        line2En: [''],
+        cityAr: [''],
+        cityEn: [''],
+        stateAr: [''],
+        stateEn: [''],
         isPrimary: [address?.isPrimary ?? false],
         displayOrder: [address?.displayOrder ?? this.addresses.length],
       })
@@ -235,12 +239,50 @@ export class AdminInfoComponent implements OnInit {
       email: value.email,
       whatsAppPhone: value.whatsAppPhone,
       facebookUrl: value.facebookUrl,
+      instagramUrl: value.instagramUrl,
       linkedInUrl: value.linkedInUrl,
       mapUrl: value.mapUrl,
       logo: this.selectedLogo,
-      addresses: value.addresses,
+      addresses: this.toAddressPayload(value.addresses ?? []),
       phones: value.phones,
     };
+  }
+
+  private toAddressPayload(addresses: MainInfoAddressDto[]): MainInfoAddressDto[] {
+    return addresses.map((address, index) => {
+      const fullAddress = this.clean(address.line1Ar);
+      return {
+        id: address.id,
+        line1Ar: fullAddress,
+        line1En: fullAddress,
+        line2Ar: '',
+        line2En: '',
+        cityAr: '',
+        cityEn: '',
+        stateAr: '',
+        stateEn: '',
+        isPrimary: address.isPrimary,
+        displayOrder: address.displayOrder ?? index,
+      };
+    });
+  }
+
+  private fullAddressText(address?: MainInfoAddressDto): string {
+    if (!address) return '';
+
+    return [
+      address.line1Ar || address.line1En,
+      address.line2Ar || address.line2En,
+      address.cityAr || address.cityEn,
+      address.stateAr || address.stateEn,
+    ]
+      .map((part) => this.clean(part))
+      .filter(Boolean)
+      .join(' - ');
+  }
+
+  private clean(value: string | null | undefined): string {
+    return (value ?? '').trim();
   }
 
   private reorder(array: FormArray): void {

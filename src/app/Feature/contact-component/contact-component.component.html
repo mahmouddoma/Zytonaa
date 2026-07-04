@@ -1,5 +1,5 @@
 <section class="contact-section py-5">
-    <div class="container container-narrow">
+    <div class="container container-narrow px-3 px-sm-4">
         <div class="row g-4 align-items-stretch">
             <div class="col-12 col-lg-6">
                 <div class="card-zy p-4 p-md-4 h-100 d-flex flex-column">
@@ -25,12 +25,12 @@
                                 [placeholder]="'writeMessage' | tr"></textarea>
                         </div>
 
-                        <div class="col-12 d-flex flex-wrap gap-3">
-                            <button type="button" class="btn btn-brand flex-grow-1" (click)="submitEmail()"
+                        <div class="col-12 d-grid d-sm-flex gap-3">
+                            <button type="button" class="btn btn-brand flex-sm-fill" (click)="submitEmail()"
                                 [disabled]="f.invalid">
                                 <i class="bi bi-envelope me-2"></i>{{ 'sendEmail' | tr }}
                             </button>
-                            <button type="button" class="btn btn-success flex-grow-1" (click)="submitWhatsApp()"
+                            <button type="button" class="btn btn-success flex-sm-fill" (click)="submitWhatsApp()"
                                 [disabled]="!model.name || !model.message">
                                 <i class="bi bi-whatsapp me-2"></i>{{ 'sendWhatsapp' | tr }}
                             </button>

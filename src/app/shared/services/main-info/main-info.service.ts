@@ -84,6 +84,7 @@ export class MainInfoService {
     this.appendIfPresent(formData, 'Email', info.email);
     this.appendIfPresent(formData, 'WhatsAppPhone', info.whatsAppPhone);
     this.appendIfPresent(formData, 'FacebookUrl', info.facebookUrl);
+    this.appendIfPresent(formData, 'InstagramUrl', info.instagramUrl);
     this.appendIfPresent(formData, 'LinkedInUrl', info.linkedInUrl);
     this.appendIfPresent(formData, 'MapUrl', info.mapUrl);
     formData.append('AddressesJson', JSON.stringify(addresses));

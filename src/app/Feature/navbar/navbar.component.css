@@ -11,6 +11,16 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+.custom-navbar i {
+  width: 1.15em;
+  height: 1.15em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
 .custom-navbar.scrolled {
   background: rgba(15, 20, 18, 0.95);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
@@ -22,6 +32,8 @@
   font-size: 1.5rem;
   font-weight: 700;
   min-width: 0;
+  min-height: 44px;
+  padding-block: 0;
   transition: all 0.3s ease;
   color: #fff;
 }
@@ -51,10 +63,19 @@
 /* ===== Navigation Links ===== */
 .nav-link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 36px;
+  min-inline-size: 72px;
   padding: 0.5rem 1rem !important;
-  font-weight: 500;
+  font-weight: 600;
   color: #f5f5f5;
   font-size: 0.95rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
 }
 
 .nav-link::after {
@@ -92,6 +113,7 @@
   box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   margin: 0 !important;
 }
 
@@ -105,20 +127,30 @@
   font-size: 1.1rem;
 }
 
-.custom-navbar .container {
+.custom-navbar .container,
+.nav-inner {
   gap: 1rem;
   position: relative;
   min-width: 0;
 }
 
+.nav-inner {
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
 .navbar-collapse {
   align-items: center;
+  justify-content: center;
   gap: 1rem;
 }
 
 .header-tools {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   margin: 0;
 }
@@ -126,6 +158,7 @@
 .navbar-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.65rem;
   margin-inline-start: auto;
   flex-shrink: 0;
@@ -144,6 +177,8 @@
   font-size: 0.85rem;
   font-weight: 700;
   padding: 0.45rem 0.85rem;
+  line-height: 1;
+  text-align: center;
   transition: all 0.25s ease;
 }
 
@@ -165,6 +200,10 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   padding: 0.5rem 1.1rem;
   border-radius: 50px;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  text-align: center;
   transition: all 0.3s ease;
   margin: 0 !important;
 }
@@ -186,6 +225,9 @@
 .navbar-toggler {
   width: 44px;
   height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
   padding: 0;
@@ -212,6 +254,7 @@
   align-items: center;
   gap: 0.35rem;
   margin: 0;
+  /* padding-left: revert; */
 }
 
 .main-nav {
@@ -243,27 +286,30 @@
     padding-block: 0.45rem;
   }
 
-  .custom-navbar .container {
+  .custom-navbar .container,
+  .nav-inner {
     max-width: none;
     padding-inline: 1rem;
+    flex-wrap: wrap;
+    gap: 0;
+    align-items: center;
   }
 
   .navbar-collapse {
-    position: fixed;
-    top: calc(64px + 0.55rem);
-    inset-inline: max(0.75rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-right));
-    width: auto;
-    max-height: calc(100dvh - 80px);
+    flex: 0 0 100%;
+    width: 100%;
+    max-height: calc(100dvh - 76px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: rgba(15, 20, 18, 0.98);
-    padding: 0.9rem;
-    margin-top: 0;
+    background: rgba(8, 17, 13, 0.98);
+    padding: 0.75rem;
+    margin-top: 0.55rem;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.36);
-    align-items: stretch;
-    gap: 0;
+    border-radius: 14px;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32);
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
   }
 
   .navbar-collapse.collapsing {
@@ -272,21 +318,24 @@
   }
 
   .navbar-nav {
-    align-items: stretch;
-    gap: 0.15rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    width: 100%;
+  }
+
+  .nav-item {
+    width: min(100%, 220px);
   }
 
   .nav-link {
-    min-height: 44px;
-    padding: 0.7rem 0.85rem !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    width: 100%;
+    min-height: 40px;
+    padding: 0.6rem 0.75rem !important;
     border-radius: 10px;
     font-size: 0.95rem;
     text-align: center;
-  }
-
-  .nav-link:last-child {
-    border-bottom: none;
+    white-space: normal;
   }
 
   .nav-link::after {
@@ -297,33 +346,40 @@
     background: rgba(248, 161, 22, 0.1);
   }
 
+  .nav-link.active::after {
+    width: min(72px, 56%);
+  }
+
   .btn-whatsapp {
-    width: 100%;
+    width: min(100%, 360px);
     justify-content: center;
     font-size: 0.95rem;
-    min-height: 44px;
+    min-height: 42px;
   }
 
   .header-tools {
-    width: 100%;
+    width: min(100%, 360px);
     margin: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 46px;
     gap: 0.55rem;
+    justify-content: center;
+    justify-items: center;
   }
 
   .navbar-actions {
     width: 100%;
     margin-inline-start: 0;
-    margin-top: 0.75rem;
+    margin-top: 0;
     display: grid;
     grid-template-columns: 1fr;
     gap: 0.55rem;
+    justify-items: center;
   }
 
   .tool-btn {
     width: 100%;
-    min-height: 44px;
+    min-height: 42px;
     padding-inline: 0.9rem;
   }
 
@@ -333,10 +389,10 @@
   }
 
   .btn-admin-login {
-    width: 100%;
+    width: min(100%, 360px);
     justify-content: center;
     font-size: 0.95rem;
-    min-height: 44px;
+    min-height: 42px;
   }
 
   .navbar-brand {
@@ -355,16 +411,16 @@
     padding-inline: 0;
   }
 
-  .custom-navbar .container {
+  .custom-navbar .container,
+  .nav-inner {
     padding-inline: 0.85rem;
   }
 
   .navbar-collapse {
-    top: calc(64px + 0.45rem);
-    inset-inline: 0.7rem;
-    max-height: calc(100dvh - 76px);
-    padding: 0.8rem;
-    border-radius: 14px;
+    max-height: calc(100dvh - 74px);
+    padding: 0.7rem;
+    margin-top: 0.45rem;
+    border-radius: 12px;
   }
 
   .navbar-brand {
@@ -379,7 +435,8 @@
   }
 
   .nav-link {
-    padding: 0.65rem 0.5rem !important;
+    min-height: 38px;
+    padding: 0.55rem 0.5rem !important;
     font-size: 0.9rem;
     text-align: center;
   }
@@ -387,11 +444,13 @@
   .btn-whatsapp {
     padding: 0.45rem 1rem;
     font-size: 0.9rem;
+    min-height: 40px;
   }
 
   .btn-admin-login {
     padding: 0.45rem 1rem;
     font-size: 0.9rem;
+    min-height: 40px;
   }
 }
 

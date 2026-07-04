@@ -34,6 +34,14 @@ export class CategoryService {
       );
   }
 
+  getCategoryDetails(id: string): Observable<Category> {
+    return this.http
+      .get<any>(`${environment.apiUrl}/categories/${id}`, {
+        params: { lang: this.languageService.language },
+      })
+      .pipe(map((item) => this.normalizeCategory(item)));
+  }
+
   getAdminCategories(page = 1, pageSize = 200, search = ''): Observable<PagedResult<Category>> {
     const params: Record<string, string | number> = { page, pageSize };
     if (search.trim()) params['search'] = search.trim();

@@ -16,6 +16,8 @@ import { logError } from '../../shared/utils/logger';
 })
 export class HomeComponentComponent implements OnInit, OnDestroy {
   categories: Category[] = [];
+  selectedCategory: Category | null = null;
+  categoryDetailsLoading = false;
   private readonly destroy$ = new Subject<void>();
 
   constructor(
@@ -44,6 +46,26 @@ export class HomeComponentComponent implements OnInit, OnDestroy {
         },
         error: (err) => {
           logError('Error fetching categories:', err);
+        },
+      });
+  }
+
+  openCategoryDetails(category: Category): void {
+    this.selectedCategory = category;
+    if (!category.id) return;
+
+    this.categoryDetailsLoading = true;
+    this.categoryService
+      .getCategoryDetails(String(category.id))
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (details) => {
+          this.selectedCategory = details;
+          this.categoryDetailsLoading = false;
+        },
+        error: (err) => {
+          logError('Error fetching category details:', err);
+          this.categoryDetailsLoading = false;
         },
       });
   }

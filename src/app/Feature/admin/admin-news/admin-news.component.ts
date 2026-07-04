@@ -31,6 +31,8 @@ export class AdminNewsComponent implements OnInit {
     contentEn: '',
     image: '',
     publishDate: new Date(),
+    publishDateUtc: '',
+    isPublished: true,
     author: '',
   };
 
@@ -76,6 +78,8 @@ export class AdminNewsComponent implements OnInit {
       contentEn: '',
       image: '',
       publishDate: new Date(),
+      publishDateUtc: this.toDateTimeLocal(new Date()),
+      isPublished: true,
       author: this.t('adminAuthor'),
     };
     this.selectedFile = null;
@@ -92,6 +96,10 @@ export class AdminNewsComponent implements OnInit {
       contentAr: article.contentAr || article.content || '',
       contentEn: article.contentEn || '',
       image: article.image || article.imageUrl || '',
+      publishDateUtc: this.toDateTimeLocal(
+        article.publishDateUtc || article.publishDate
+      ),
+      isPublished: article.isPublished ?? true,
     };
     this.selectedFile = null;
     this.showModal = true;
@@ -152,6 +160,13 @@ export class AdminNewsComponent implements OnInit {
     if (this.formData.author) {
       formData.append('Author', this.formData.author);
     }
+    if (this.formData.publishDateUtc) {
+      formData.append(
+        'PublishDateUtc',
+        new Date(this.formData.publishDateUtc).toISOString()
+      );
+    }
+    formData.append('IsPublished', String(this.formData.isPublished ?? true));
     if (this.selectedFile) {
       formData.append('Image', this.selectedFile);
     }
@@ -195,5 +210,13 @@ export class AdminNewsComponent implements OnInit {
         });
       }
     }
+  }
+
+  private toDateTimeLocal(value: Date | string | undefined): string {
+    const date = value ? new Date(value) : new Date();
+    if (Number.isNaN(date.getTime())) return '';
+
+    const offsetMs = date.getTimezoneOffset() * 60000;
+    return new Date(date.getTime() - offsetMs).toISOString().slice(0, 16);
   }
 }

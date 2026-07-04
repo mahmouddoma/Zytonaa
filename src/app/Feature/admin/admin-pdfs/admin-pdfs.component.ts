@@ -23,7 +23,10 @@ export class AdminPdfsComponent implements OnInit {
 
   formData: PdfFile = {
     name: '',
+    nameEn: '',
     path: '',
+    displayOrder: 0,
+    isActive: true,
   };
 
   selectedFile: File | null = null;
@@ -54,7 +57,13 @@ export class AdminPdfsComponent implements OnInit {
 
   openAddModal(): void {
     this.editMode = false;
-    this.formData = { name: '', path: '' };
+    this.formData = {
+      name: '',
+      nameEn: '',
+      path: '',
+      displayOrder: this.pdfFiles.length,
+      isActive: true,
+    };
     this.selectedFile = null;
     this.showModal = true;
   }
@@ -91,13 +100,20 @@ export class AdminPdfsComponent implements OnInit {
   }
 
   savePdf(): void {
-    if (!this.formData.name || (!this.selectedFile && !this.editMode)) {
+    const nameAr = (this.formData.nameAr || this.formData.name || '').trim();
+    const nameEn = (this.formData.nameEn || '').trim();
+
+    if (!nameAr || (!this.selectedFile && !this.editMode)) {
       alert(this.t('adminRequiredPdf'));
       return;
     }
 
     const formData = new FormData();
-    formData.append('Name', this.formData.name);
+    formData.append('Name', nameAr);
+    formData.append('NameAr', nameAr);
+    formData.append('NameEn', nameEn);
+    formData.append('DisplayOrder', String(this.formData.displayOrder ?? 0));
+    formData.append('IsActive', String(this.formData.isActive ?? true));
     if (this.selectedFile) {
       formData.append('File', this.selectedFile);
     }

@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProductService } from '../../../shared/services/product/product.service';
 import { StorageService } from '../../../shared/services/storage/storage.service';
-import { Product } from '../../../shared/models/admin/admin.models';
+import { Category, Product } from '../../../shared/models/admin/admin.models';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { isAllowedImageFile } from '../../../shared/utils/file-validation';
 import { logError } from '../../../shared/utils/logger';
+import { CategoryService } from '../../../shared/services/category/category.service';
 
 @Component({
   selector: 'app-admin-products',
@@ -18,6 +19,7 @@ import { logError } from '../../../shared/utils/logger';
 })
 export class AdminProductsComponent implements OnInit {
   products: Product[] = [];
+  categories: Category[] = [];
   showModal = false;
   editMode = false;
   selectedProduct: Product | null = null;
@@ -31,6 +33,9 @@ export class AdminProductsComponent implements OnInit {
     descriptionAr: '',
     descriptionEn: '',
     img: '',
+    categoryId: null,
+    displayOrder: 0,
+    isActive: true,
   };
 
   selectedFile: File | null = null;
@@ -38,6 +43,7 @@ export class AdminProductsComponent implements OnInit {
 
   constructor(
     private productService: ProductService,
+    private categoryService: CategoryService,
     private storageService: StorageService,
     private languageService: LanguageService,
   ) {}
@@ -48,6 +54,7 @@ export class AdminProductsComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadProducts();
+    this.loadCategories();
   }
 
   loadProducts(): void {
@@ -57,6 +64,17 @@ export class AdminProductsComponent implements OnInit {
       },
       error: (err) => {
         logError('Error fetching products:', err);
+      },
+    });
+  }
+
+  loadCategories(): void {
+    this.categoryService.getAdminCategories(1, 500).subscribe({
+      next: (result) => {
+        this.categories = result.items;
+      },
+      error: (err) => {
+        logError('Error fetching categories for products:', err);
       },
     });
   }
@@ -72,6 +90,9 @@ export class AdminProductsComponent implements OnInit {
       descriptionAr: '',
       descriptionEn: '',
       img: '',
+      categoryId: null,
+      displayOrder: this.products.length,
+      isActive: true,
     };
     this.selectedFile = null;
     this.showModal = true;
@@ -87,6 +108,9 @@ export class AdminProductsComponent implements OnInit {
       descriptionAr: product.descriptionAr || product.desc || '',
       descriptionEn: product.descriptionEn || '',
       img: product.img || product.imageUrl || '',
+      categoryId: product.categoryId ?? null,
+      displayOrder: product.displayOrder ?? 0,
+      isActive: product.isActive ?? true,
     };
     this.selectedFile = null;
     this.showModal = true;
@@ -140,6 +164,11 @@ export class AdminProductsComponent implements OnInit {
     formData.append('DescriptionAr', descriptionAr);
     formData.append('NameEn', nameEn);
     formData.append('DescriptionEn', descriptionEn);
+    if (this.formData.categoryId) {
+      formData.append('CategoryId', String(this.formData.categoryId));
+    }
+    formData.append('DisplayOrder', String(this.formData.displayOrder ?? 0));
+    formData.append('IsActive', String(this.formData.isActive ?? true));
     if (this.selectedFile) {
       formData.append('Image', this.selectedFile);
     }

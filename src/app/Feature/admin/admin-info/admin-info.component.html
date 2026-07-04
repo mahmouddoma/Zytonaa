@@ -1,5 +1,5 @@
-<div class="info-container">
-  <div class="header-row">
+<div class="info-container container-fluid px-0">
+  <div class="header-row d-flex flex-column flex-md-row align-items-stretch align-items-md-start justify-content-between gap-3 mb-4">
     <div>
       <h2 class="page-title">{{ 'adminInfoTitle' | tr }}</h2>
       <p class="page-subtitle">{{ 'adminInfoSubtitle' | tr }}</p>
@@ -89,6 +89,11 @@
           </label>
 
           <label class="form-field">
+            <span>{{ 'adminInstagramUrl' | tr }}</span>
+            <input type="url" formControlName="instagramUrl" />
+          </label>
+
+          <label class="form-field">
             <span>{{ 'adminLinkedInUrl' | tr }}</span>
             <input type="url" formControlName="linkedInUrl" />
           </label>
@@ -122,45 +127,10 @@
           </div>
 
           <div class="form-grid">
-            <label class="form-field">
-              <span>{{ 'adminLine1Ar' | tr }}</span>
-              <input type="text" formControlName="line1Ar" />
+            <label class="form-field address-field">
+              <span>{{ 'adminFullAddress' | tr }}</span>
+              <textarea rows="3" formControlName="line1Ar" [placeholder]="'adminFullAddressPlaceholder' | tr"></textarea>
               <small *ngIf="address.get('line1Ar')?.invalid && address.get('line1Ar')?.touched">{{ 'required' | tr }}</small>
-            </label>
-
-            <label class="form-field">
-              <span>{{ 'adminLine1En' | tr }}</span>
-              <input type="text" formControlName="line1En" />
-            </label>
-
-            <label class="form-field">
-              <span>{{ 'adminLine2Ar' | tr }}</span>
-              <input type="text" formControlName="line2Ar" />
-            </label>
-
-            <label class="form-field">
-              <span>{{ 'adminLine2En' | tr }}</span>
-              <input type="text" formControlName="line2En" />
-            </label>
-
-            <label class="form-field">
-              <span>{{ 'adminCityAr' | tr }}</span>
-              <input type="text" formControlName="cityAr" />
-            </label>
-
-            <label class="form-field">
-              <span>{{ 'adminCityEn' | tr }}</span>
-              <input type="text" formControlName="cityEn" />
-            </label>
-
-            <label class="form-field">
-              <span>{{ 'adminStateAr' | tr }}</span>
-              <input type="text" formControlName="stateAr" />
-            </label>
-
-            <label class="form-field">
-              <span>{{ 'adminStateEn' | tr }}</span>
-              <input type="text" formControlName="stateEn" />
             </label>
           </div>
 

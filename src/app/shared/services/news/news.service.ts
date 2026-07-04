@@ -34,6 +34,14 @@ export class NewsService {
       );
   }
 
+  getNewsDetails(id: string): Observable<NewsArticle> {
+    return this.http
+      .get<any>(`${environment.apiUrl}/news/${id}`, {
+        params: { lang: this.languageService.language },
+      })
+      .pipe(map((item) => this.normalizeArticle(item)));
+  }
+
   getAdminNews(page = 1, pageSize = 200, search = ''): Observable<PagedResult<NewsArticle>> {
     const params: Record<string, string | number> = { page, pageSize };
     if (search.trim()) params['search'] = search.trim();

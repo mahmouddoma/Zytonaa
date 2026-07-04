@@ -44,6 +44,10 @@
   overflow: hidden;
 }
 
+.users-table-wrapper {
+  width: 100%;
+}
+
 .users-table {
   width: 100%;
   border-collapse: collapse;
@@ -143,7 +147,8 @@
   background: white;
   border-radius: 16px;
   width: min(92vw, 520px);
-  overflow: hidden;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
 }
 
 .modal-header {
@@ -229,11 +234,18 @@
 }
 
 @media (max-width: 760px) {
-  .users-panel {
-    overflow-x: auto;
-  }
-
   .users-table {
     min-width: 760px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .modal-form,
+  .modal-header {
+    padding-inline: 16px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
   }
 }

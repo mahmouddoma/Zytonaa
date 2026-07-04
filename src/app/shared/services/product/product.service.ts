@@ -34,6 +34,14 @@ export class ProductService {
       );
   }
 
+  getProductDetails(id: string): Observable<Product> {
+    return this.http
+      .get<any>(`${environment.apiUrl}/products/${id}`, {
+        params: { lang: this.languageService.language },
+      })
+      .pipe(map((item) => this.normalizeProduct(item)));
+  }
+
   getAdminProducts(page = 1, pageSize = 200, search = ''): Observable<PagedResult<Product>> {
     const params: Record<string, string | number> = { page, pageSize };
     if (search.trim()) params['search'] = search.trim();

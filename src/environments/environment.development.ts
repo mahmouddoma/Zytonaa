@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:5123/api',
+  apiUrl: 'https://localhost:7263/api',
   emailJs: {
     serviceId: '',
     templateId: '',

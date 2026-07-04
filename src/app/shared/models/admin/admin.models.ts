@@ -185,6 +185,7 @@ export interface MainInfoAdminDto {
   email?: string | null;
   whatsAppPhone?: string | null;
   facebookUrl?: string | null;
+  instagramUrl?: string | null;
   linkedInUrl?: string | null;
   mapUrl?: string | null;
   addresses: MainInfoAddressDto[];
@@ -200,6 +201,7 @@ export interface MainInfoPublicDto {
   email?: string | null;
   whatsAppPhone?: string | null;
   facebookUrl?: string | null;
+  instagramUrl?: string | null;
   linkedInUrl?: string | null;
   mapUrl?: string | null;
   addresses: Array<{
@@ -229,6 +231,7 @@ export interface MainInfoUpdatePayload {
   email?: string | null;
   whatsAppPhone?: string | null;
   facebookUrl?: string | null;
+  instagramUrl?: string | null;
   linkedInUrl?: string | null;
   mapUrl?: string | null;
   logo?: File | null;

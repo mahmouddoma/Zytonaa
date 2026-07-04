@@ -2,13 +2,14 @@
     [attr.dir]="languageService.language === 'ar' ? 'rtl' : 'ltr'"
     [class.nav-rtl]="languageService.language === 'ar'"
     [class.nav-ltr]="languageService.language === 'en'">
-    <div class="container container-narrow">
+    <div class="container container-narrow nav-inner">
         <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/" (click)="closeMenu()">
             <img [src]="logoUrl" width="34" height="34" [alt]="companyName" (error)="useFallbackLogo()">
             <strong>{{ companyName }}</strong>
         </a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navZy">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navZy"
+            aria-controls="navZy" aria-expanded="false">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -24,6 +25,9 @@
                 </li>
                 <li class="nav-item">
                     <a routerLink="/products" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('products') }}</a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="/news" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('news') }}</a>
                 </li>
                 <li class="nav-item">
                     <a routerLink="/contact" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('contact') }}</a>

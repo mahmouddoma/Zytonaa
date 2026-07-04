@@ -1,48 +1,70 @@
 <section class="news-page fade-in mt-2">
-    <div class="container-narrow">
-        <div class="text-center mb-4 mb-md-5">
+    <div class="container container-narrow px-3 px-sm-4">
+        <div class="news-heading text-center">
             <span class="badge news-badge mb-3">{{ 'newsBadge' | tr }}</span>
             <h2 class="section-title mb-2">{{ 'newsTitle' | tr }}</h2>
             <p class="lead-muted mb-0">{{ 'newsSubtitle' | tr }}</p>
         </div>
 
-        <div class="row g-3 g-md-4 align-items-stretch">
-            <div class="col-12 col-lg-6">
-                <article class="card-zy news-card h-100 p-3 p-md-4">
-                    <div class="d-flex align-items-center gap-2 mb-2">
-                        <i class="bi bi-stars highlight-icon"></i>
-                        <span class="news-label">{{ 'featuredReport' | tr }}</span>
+        <div class="loading-state news-state" *ngIf="loading">{{ 'loading' | tr }}</div>
+
+        <ng-container *ngIf="!loading">
+            <article class="card-zy news-empty-state" *ngIf="newsArticles.length === 0">
+                <i class="bi bi-newspaper"></i>
+                <h3>{{ 'newsEmptyTitle' | tr }}</h3>
+                <p>{{ 'newsEmptyText' | tr }}</p>
+            </article>
+
+            <ng-container *ngIf="featuredArticle as featured">
+                <article class="card-zy news-feature-card" data-bs-toggle="modal"
+                    data-bs-target="#newsDetailsModal" (click)="openDetails(featured)">
+                    <div class="news-feature-copy">
+                        <div class="news-eyebrow">
+                            <i class="bi bi-stars"></i>
+                            <span>{{ 'featuredReport' | tr }}</span>
+                        </div>
+                        <h3 class="news-title">{{ featured.title }}</h3>
+                        <p class="news-text">{{ articleExcerpt(featured, 260) }}</p>
+                        <div class="news-meta-row">
+                            <span class="news-tag">{{ featured.author || 'Zytonaa' }}</span>
+                            <span class="news-tag" *ngIf="featured.publishDate">
+                                {{ featured.publishDate | date:'mediumDate' }}
+                            </span>
+                        </div>
+                        <button type="button" class="news-read-more">
+                            <span>{{ 'viewDetails' | tr }}</span>
+                            <i class="bi bi-arrow-left-short"></i>
+                        </button>
                     </div>
-                    <h3 class="news-title mb-2">{{ 'newsMainTitle' | tr }}</h3>
-                    <p class="news-text mb-3">{{ 'newsMainText' | tr }}</p>
-                    <div class="d-flex flex-wrap gap-2 align-items-center">
-                        <span class="news-tag">{{ 'products' | tr }}</span>
-                        <span class="news-tag">{{ 'fieldCrops' | tr }}</span>
-                        <span class="news-tag">{{ 'why3' | tr }}</span>
+                    <div class="news-feature-media">
+                        <img [src]="imageSource(featured)" [alt]="featured.title" (error)="useFallbackImage($event)">
                     </div>
                 </article>
-            </div>
 
-            <div class="col-12 col-lg-6">
-                <div class="loading-state" *ngIf="loading">{{ 'loading' | tr }}</div>
-                <div class="row g-3" *ngIf="!loading">
-                    <div class="col-12" *ngFor="let article of newsArticles">
-                        <article class="card-zy news-mini-card p-3">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
-                                <div>
-                                    <h4 class="news-mini-title mb-1">{{ article.title }}</h4>
-                                    <p class="news-mini-text mb-1">{{ article.content }}</p>
-                                    <div class="d-flex flex-wrap gap-2">
-                                        <span class="news-tag">{{ article.author || 'Zytonaa' }}</span>
-                                    </div>
-                                </div>
-                                <span class="news-dot"></span>
+                <div class="news-grid" *ngIf="regularArticles.length > 0">
+                    <article class="card-zy news-tile" *ngFor="let article of regularArticles; trackBy: trackByArticle"
+                        data-bs-toggle="modal" data-bs-target="#newsDetailsModal" (click)="openDetails(article)">
+                        <div class="news-tile-media">
+                            <img [src]="imageSource(article)" [alt]="article.title" (error)="useFallbackImage($event)">
+                        </div>
+                        <div class="news-tile-body">
+                            <div class="news-meta-row">
+                                <span class="news-tag">{{ article.author || 'Zytonaa' }}</span>
+                                <span class="news-tag" *ngIf="article.publishDate">
+                                    {{ article.publishDate | date:'mediumDate' }}
+                                </span>
                             </div>
-                        </article>
-                    </div>
+                            <h4 class="news-mini-title">{{ article.title }}</h4>
+                            <p class="news-mini-text">{{ articleExcerpt(article, 130) }}</p>
+                            <span class="news-inline-action">
+                                {{ 'viewDetails' | tr }}
+                                <i class="bi bi-arrow-left-short"></i>
+                            </span>
+                        </div>
+                    </article>
                 </div>
-            </div>
-        </div>
+            </ng-container>
+        </ng-container>
 
         <div class="public-pagination" *ngIf="!loading && totalCount > pageSize">
             <button type="button" (click)="goToPage(page - 1)" [disabled]="page === 1">{{ 'previous' | tr }}</button>
@@ -51,3 +73,39 @@
         </div>
     </div>
 </section>
+
+<div class="modal fade" id="newsDetailsModal" tabindex="-1" aria-labelledby="newsDetailsModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content news-modal">
+            <div class="modal-header news-modal-header">
+                <div>
+                    <span class="news-modal-kicker">{{ 'news' | tr }}</span>
+                    <h5 class="modal-title" id="newsDetailsModalLabel">{{ selectedArticle?.title }}</h5>
+                </div>
+                <button type="button" class="btn-close btn-close-white m-0" data-bs-dismiss="modal"
+                    [attr.aria-label]="'closeAria' | tr"></button>
+            </div>
+            <div class="modal-body news-modal-body">
+                <div class="loading-state news-state" *ngIf="detailsLoading">{{ 'loading' | tr }}</div>
+                <ng-container *ngIf="!detailsLoading && selectedArticle as article">
+                    <div class="news-modal-layout">
+                        <div class="news-modal-img-wrapper">
+                            <img [src]="imageSource(article)" [alt]="article.title" (error)="useFallbackImage($event)">
+                        </div>
+                        <div class="news-modal-copy">
+                            <h4>{{ article.title }}</h4>
+                            <div class="news-meta-row">
+                                <span class="news-tag">{{ article.author || 'Zytonaa' }}</span>
+                                <span class="news-tag" *ngIf="article.publishDate">
+                                    {{ article.publishDate | date:'mediumDate' }}
+                                </span>
+                            </div>
+                            <p class="news-modal-text">{{ article.content }}</p>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</div>

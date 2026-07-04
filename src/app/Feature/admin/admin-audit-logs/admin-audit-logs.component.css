@@ -34,7 +34,7 @@
 }
 
 .toolbar input {
-  min-width: 160px;
+  min-width: min(100%, 160px);
   border: 1px solid var(--zy-border, #dde5df);
   border-radius: 8px;
   background: var(--zy-input-bg, #fff);
@@ -47,6 +47,10 @@
   border: 1px solid var(--zy-border, #dde5df);
   border-radius: 8px;
   background: var(--zy-surface, #fff);
+  overflow: hidden;
+}
+
+.table-shell {
   overflow-x: auto;
 }
 
@@ -204,8 +208,8 @@
 }
 
 .audit-modal {
-  width: min(760px, 96vw);
-  max-height: 90vh;
+  width: min(760px, 100%);
+  max-height: calc(100dvh - 2rem);
   overflow: auto;
   border-radius: 8px;
   background: var(--zy-surface, #fff);
@@ -273,8 +277,11 @@
 
   .toolbar,
   .toolbar input,
-  .toolbar button {
+  .toolbar button,
+  .pagination button,
+  .pagination span {
     width: 100%;
+    text-align: center;
   }
 
   .audit-meta {

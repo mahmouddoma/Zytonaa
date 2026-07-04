@@ -1,5 +1,5 @@
-<div class="users-container">
-  <div class="header-row">
+<div class="users-container container-fluid px-0">
+  <div class="header-row d-flex flex-column flex-md-row align-items-stretch align-items-md-start justify-content-between gap-3 mb-4">
     <div>
       <h2 class="page-title">{{ 'adminUsers' | tr }}</h2>
       <p class="page-subtitle">{{ 'adminUsersSubtitle' | tr }}</p>
@@ -16,38 +16,40 @@
   <div class="users-panel">
     <div class="loading" *ngIf="isLoading">{{ 'loading' | tr }}</div>
 
-    <table class="users-table" *ngIf="!isLoading">
-      <thead>
-        <tr>
-          <th>{{ 'name' | tr }}</th>
-          <th>{{ 'email' | tr }}</th>
-          <th>{{ 'status' | tr }}</th>
-          <th>{{ 'adminLastLogin' | tr }}</th>
-          <th>{{ 'actions' | tr }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let user of users">
-          <td>{{ user.displayName }}</td>
-          <td>{{ user.email }}</td>
-          <td>
-            <span class="status" [class.active]="user.isActive" [class.inactive]="!user.isActive">
-              {{ user.isActive ? ('adminActive' | tr) : ('adminDisabled' | tr) }}
-            </span>
-          </td>
-          <td>{{ user.lastLoginAtUtc ? (user.lastLoginAtUtc | date : "medium") : "-" }}</td>
-          <td>
-            <div class="actions">
-              <button type="button" class="edit-btn" (click)="openEditModal(user)">{{ 'edit' | tr }}</button>
-              <button type="button" class="toggle-btn" (click)="toggleActive(user)">
-                {{ user.isActive ? ('adminDisable' | tr) : ('adminEnable' | tr) }}
-              </button>
-              <button type="button" class="delete-btn" (click)="deleteUser(user)">{{ 'delete' | tr }}</button>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-responsive users-table-wrapper" *ngIf="!isLoading">
+      <table class="users-table table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>{{ 'name' | tr }}</th>
+            <th>{{ 'email' | tr }}</th>
+            <th>{{ 'status' | tr }}</th>
+            <th>{{ 'adminLastLogin' | tr }}</th>
+            <th>{{ 'actions' | tr }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.displayName }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              <span class="status" [class.active]="user.isActive" [class.inactive]="!user.isActive">
+                {{ user.isActive ? ('adminActive' | tr) : ('adminDisabled' | tr) }}
+              </span>
+            </td>
+            <td>{{ user.lastLoginAtUtc ? (user.lastLoginAtUtc | date : "medium") : "-" }}</td>
+            <td>
+              <div class="actions">
+                <button type="button" class="edit-btn" (click)="openEditModal(user)">{{ 'edit' | tr }}</button>
+                <button type="button" class="toggle-btn" (click)="toggleActive(user)">
+                  {{ user.isActive ? ('adminDisable' | tr) : ('adminEnable' | tr) }}
+                </button>
+                <button type="button" class="delete-btn" (click)="deleteUser(user)">{{ 'delete' | tr }}</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">

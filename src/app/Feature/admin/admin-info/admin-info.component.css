@@ -9,6 +9,7 @@
   align-items: flex-start;
   gap: 16px;
   margin-bottom: 24px;
+  flex-wrap: wrap;
 }
 
 .page-title {
@@ -88,6 +89,10 @@
   grid-column: span 1;
 }
 
+.form-field.address-field {
+  grid-column: 1 / -1;
+}
+
 .form-field span {
   color: var(--zy-heading, #193324);
   font-size: 13px;
@@ -112,6 +117,10 @@
   min-height: 96px;
 }
 
+.address-field textarea {
+  min-height: 82px;
+}
+
 .form-field input:focus,
 .form-field textarea:focus {
   border-color: var(--zy-primary, #2ea35f);
@@ -126,7 +135,7 @@
 
 .logo-row {
   display: grid;
-  grid-template-columns: minmax(180px, 240px) 1fr;
+  grid-template-columns: minmax(min(100%, 180px), 240px) minmax(0, 1fr);
   gap: 18px;
   align-items: start;
 }
@@ -190,6 +199,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 14px;
+  flex-wrap: wrap;
 }
 
 .nested-header strong {
@@ -286,12 +296,18 @@
     padding: 16px;
   }
 
+  .section-heading.inline {
+    align-items: stretch;
+  }
+
   .form-actions {
     justify-content: stretch;
     padding: 16px;
   }
 
-  .save-btn {
+  .save-btn,
+  .secondary-btn,
+  .danger-link {
     width: 100%;
   }
 }

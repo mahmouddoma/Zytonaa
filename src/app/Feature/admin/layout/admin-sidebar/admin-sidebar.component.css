@@ -214,9 +214,9 @@
   box-shadow: 16px 0 34px rgba(23, 54, 36, 0.1);
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 1199.98px) {
   .admin-sidebar {
-    width: min(86vw, var(--admin-sidebar-width));
+    width: min(88vw, var(--admin-sidebar-width));
     transform: translateX(calc(-100% - 20px));
   }
 
@@ -237,7 +237,7 @@
   }
 
   .admin-sidebar.is-collapsed {
-    width: min(86vw, var(--admin-sidebar-width));
+    width: min(88vw, var(--admin-sidebar-width));
   }
 
   .admin-sidebar.is-collapsed .brand-copy,
@@ -248,5 +248,12 @@
 
   .admin-sidebar.is-collapsed .nav-group-title {
     display: block;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .admin-sidebar,
+  .admin-sidebar.is-collapsed {
+    width: min(92vw, var(--admin-sidebar-width));
   }
 }

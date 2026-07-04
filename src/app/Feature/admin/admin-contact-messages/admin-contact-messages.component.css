@@ -49,6 +49,10 @@
   border: 1px solid var(--zy-border, #dde5df);
   border-radius: 8px;
   background: var(--zy-surface, #fff);
+  overflow: hidden;
+}
+
+.table-shell {
   overflow-x: auto;
 }
 
@@ -152,8 +156,8 @@
 }
 
 .message-modal {
-  width: min(720px, 96vw);
-  max-height: 90vh;
+  width: min(720px, 100%);
+  max-height: calc(100dvh - 2rem);
   overflow: auto;
   border-radius: 8px;
   background: var(--zy-surface, #fff);
@@ -223,6 +227,15 @@
 }
 
 @media (max-width: 640px) {
+  .toolbar,
+  .toolbar select,
+  .toolbar button,
+  .pagination button,
+  .pagination span {
+    width: 100%;
+    text-align: center;
+  }
+
   .message-meta {
     grid-template-columns: 1fr;
   }

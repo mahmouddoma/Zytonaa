@@ -851,3 +851,308 @@ body.theme-dark .admin-container .form-floating > label::after {
     padding-bottom: 24px;
   }
 }
+
+/* ===== Bootstrap Responsive Safety Layer ===== */
+:where(
+  .app-main,
+  .admin-container,
+  .admin-workspace,
+  .admin-content,
+  .row,
+  [class*="col-"],
+  .card,
+  .card-zy,
+  .modal-content,
+  .modal-body,
+  .info-panel,
+  .form-section,
+  .nested-card
+) {
+  min-width: 0;
+}
+
+:where(input, textarea, select, button, .btn) {
+  max-width: 100%;
+}
+
+:where(.modal-dialog) {
+  max-width: min(calc(100vw - 1rem), var(--bs-modal-width, 500px));
+}
+
+.modal {
+  z-index: 1200;
+}
+
+.modal-backdrop {
+  z-index: 1190;
+}
+
+:where(.modal-content) {
+  max-height: calc(100dvh - 1rem);
+}
+
+:where(.modal-body) {
+  overflow: auto;
+}
+
+body .admin-container .header-row {
+  min-width: 0;
+}
+
+body .admin-container .products-grid,
+body .admin-container .categories-grid,
+body .admin-container .pdfs-grid,
+body .admin-container .stats-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: clamp(12px, 2vw, 24px);
+}
+
+body .admin-container .product-card,
+body .admin-container .category-card,
+body .admin-container .news-card,
+body .admin-container .pdf-card,
+body .admin-container .stat-card,
+body .admin-container .welcome-message {
+  min-width: 0;
+}
+
+body .admin-container .product-info,
+body .admin-container .category-info,
+body .admin-container .news-content,
+body .admin-container .news-info,
+body .admin-container .pdf-info,
+body .admin-container .stat-info {
+  min-width: 0;
+}
+
+body .admin-container .product-info h3,
+body .admin-container .category-info h3,
+body .admin-container .news-content h3,
+body .admin-container .news-info h3,
+body .admin-container .pdf-info h3,
+body .admin-container .stat-info h3,
+body .admin-container .page-title {
+  overflow-wrap: anywhere;
+}
+
+body .admin-container .modal-overlay {
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+body .admin-container .modal-content {
+  width: min(100%, 720px);
+  max-height: calc(100dvh - 1.5rem);
+  overflow: auto;
+}
+
+body .admin-container .modal-form,
+body .admin-container .modal-header {
+  padding-inline: clamp(1rem, 3vw, 1.5rem);
+}
+
+body .admin-container .form-grid,
+body .admin-container .logo-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+body .admin-container .form-field.wide,
+body .admin-container .address-field {
+  grid-column: 1 / -1;
+}
+
+body .admin-container .table-responsive,
+body .admin-container .table-wrapper,
+body .admin-container .users-table-wrapper,
+body .admin-container .translations-table-wrap,
+body .admin-container .table-shell {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body .admin-container .table-responsive > table,
+body .admin-container .table-wrapper > table,
+body .admin-container .users-table-wrapper > table,
+body .admin-container .translations-table-wrap > table,
+body .admin-container .table-shell > table {
+  margin-bottom: 0;
+}
+
+body .admin-container table {
+  white-space: nowrap;
+}
+
+body .admin-container th,
+body .admin-container td {
+  vertical-align: middle;
+}
+
+body .admin-container .modal-overlay {
+  z-index: 1300;
+}
+
+body .admin-container .page-title,
+body .admin-container .header-row,
+body .admin-container .toolbar,
+body .admin-container .actions,
+body .admin-container .form-actions,
+body .admin-container .modal-actions,
+body .admin-container .product-actions,
+body .admin-container .category-actions,
+body .admin-container .pdf-actions,
+body .admin-container .news-actions {
+  min-width: 0;
+}
+
+body .admin-container .add-btn,
+body .admin-container .secondary-btn,
+body .admin-container .save-btn,
+body .admin-container .cancel-btn,
+body .admin-container .edit-btn,
+body .admin-container .delete-btn,
+body .admin-container .toggle-btn,
+body .admin-container .view-btn,
+body .admin-container .download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+}
+
+body .admin-container .toolbar input,
+body .admin-container .toolbar select,
+body .admin-container .form-group input,
+body .admin-container .form-group select,
+body .admin-container .form-group textarea,
+body .admin-container .form-field input,
+body .admin-container .form-field select,
+body .admin-container .form-field textarea {
+  min-width: 0;
+}
+
+body .admin-container .news-card {
+  min-width: 0;
+}
+
+body .admin-container .news-image {
+  width: clamp(180px, 24vw, 260px);
+}
+
+body .admin-container .logo-row,
+body .admin-container .layout-grid,
+body .admin-container .editor-grid,
+body .admin-container .content-grid {
+  min-width: 0;
+}
+
+@media (max-width: 991.98px) {
+  body .admin-container .page-title {
+    font-size: clamp(1.35rem, 4vw, 1.75rem);
+  }
+
+  body .admin-container .product-image {
+    height: clamp(160px, 28vw, 220px);
+  }
+}
+
+@media (max-width: 767.98px) {
+  body .admin-container .header-row {
+    align-items: stretch;
+  }
+
+  body .admin-container .news-card {
+    flex-direction: column;
+  }
+
+  body .admin-container .news-image {
+    width: 100%;
+    height: 180px;
+  }
+
+  body .admin-container .modal-overlay {
+    align-items: flex-start;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  :root {
+    --public-nav-offset: 64px;
+  }
+
+  .container-narrow {
+    padding-inline: 0.85rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.3rem, 7vw, 1.75rem);
+    line-height: 1.35;
+  }
+
+  .modal-dialog {
+    margin: 0.5rem;
+  }
+
+  body .admin-container .header-row {
+    flex-direction: column;
+  }
+
+  body .admin-container .toolbar,
+  body .admin-container .pagination,
+  body .admin-container .form-actions,
+  body .admin-container .modal-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  body .admin-container .toolbar > *,
+  body .admin-container .pagination > *,
+  body .admin-container .form-actions > *,
+  body .admin-container .modal-actions > * {
+    flex: 1 1 100%;
+  }
+
+  body .admin-container .add-btn,
+  body .admin-container .save-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  body .admin-container .product-actions,
+  body .admin-container .category-actions,
+  body .admin-container .pdf-actions,
+  body .admin-container .news-actions,
+  body .admin-container .modal-actions {
+    flex-direction: column;
+  }
+
+  body .admin-container .edit-btn,
+  body .admin-container .delete-btn,
+  body .admin-container .download-btn,
+  body .admin-container .cancel-btn {
+    width: 100%;
+  }
+
+  body .admin-container .form-row {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  body .admin-container .stat-card {
+    align-items: flex-start;
+  }
+
+  body .admin-container .welcome-message {
+    padding: 1.25rem;
+  }
+
+  body .admin-container table {
+    min-width: 680px;
+  }
+}

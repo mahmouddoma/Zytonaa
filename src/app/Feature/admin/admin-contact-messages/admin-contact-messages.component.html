@@ -1,5 +1,5 @@
-<div class="messages-container">
-  <div class="header-row">
+<div class="messages-container container-fluid px-0">
+  <div class="header-row d-flex flex-column flex-lg-row align-items-stretch align-items-lg-start justify-content-between gap-3 mb-4">
     <div>
       <h2 class="page-title">{{ 'adminContactMessagesTitle' | tr }}</h2>
       <p class="page-subtitle">{{ 'adminContactMessagesSubtitle' | tr }}</p>
@@ -19,43 +19,45 @@
   <div class="messages-panel">
     <div class="loading" *ngIf="isLoading">{{ 'loading' | tr }}</div>
 
-    <table class="messages-table" *ngIf="!isLoading && messages.length">
-      <thead>
-        <tr>
-          <th>{{ 'name' | tr }}</th>
-          <th>{{ 'email' | tr }}</th>
-          <th>{{ 'phone' | tr }}</th>
-          <th>{{ 'subject' | tr }}</th>
-          <th>{{ 'date' | tr }}</th>
-          <th>{{ 'status' | tr }}</th>
-          <th>{{ 'actions' | tr }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let message of messages">
-          <td>{{ message.name }}</td>
-          <td>{{ message.email || "-" }}</td>
-          <td>{{ message.phone || "-" }}</td>
-          <td>{{ message.subject || "-" }}</td>
-          <td>{{ message.createdAtUtc | date : "medium" }}</td>
-          <td>
-            <select
-              class="status-select"
-              [ngModel]="message.status"
-              (ngModelChange)="setStatus(message, $event)"
-            >
-              <option *ngFor="let status of statuses" [value]="status">{{ statusLabel(status) }}</option>
-            </select>
-          </td>
-          <td>
-            <div class="actions">
-              <button type="button" class="view-btn" (click)="openMessage(message)">{{ 'view' | tr }}</button>
-              <button type="button" class="delete-btn" (click)="deleteMessage(message)">{{ 'delete' | tr }}</button>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-responsive table-shell" *ngIf="!isLoading && messages.length">
+      <table class="messages-table table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>{{ 'name' | tr }}</th>
+            <th>{{ 'email' | tr }}</th>
+            <th>{{ 'phone' | tr }}</th>
+            <th>{{ 'subject' | tr }}</th>
+            <th>{{ 'date' | tr }}</th>
+            <th>{{ 'status' | tr }}</th>
+            <th>{{ 'actions' | tr }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let message of messages">
+            <td>{{ message.name }}</td>
+            <td>{{ message.email || "-" }}</td>
+            <td>{{ message.phone || "-" }}</td>
+            <td>{{ message.subject || "-" }}</td>
+            <td>{{ message.createdAtUtc | date : "medium" }}</td>
+            <td>
+              <select
+                class="status-select"
+                [ngModel]="message.status"
+                (ngModelChange)="setStatus(message, $event)"
+              >
+                <option *ngFor="let status of statuses" [value]="status">{{ statusLabel(status) }}</option>
+              </select>
+            </td>
+            <td>
+              <div class="actions">
+                <button type="button" class="view-btn" (click)="openMessage(message)">{{ 'view' | tr }}</button>
+                <button type="button" class="delete-btn" (click)="deleteMessage(message)">{{ 'delete' | tr }}</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <div class="empty-state" *ngIf="!isLoading && !messages.length">
       {{ 'adminNoMessages' | tr }}

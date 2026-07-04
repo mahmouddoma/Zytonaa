@@ -13,7 +13,7 @@ export const routes: Routes = [
     path: 'admin/login',
     loadComponent: () =>
       import('./Feature/admin/admin-login/admin-login.component').then(
-        (m) => m.AdminLoginComponent
+        (m) => m.AdminLoginComponent,
       ),
     title: 'Zytonaa Admin | Login',
   },
@@ -21,7 +21,7 @@ export const routes: Routes = [
     path: 'admin',
     loadComponent: () =>
       import('./Feature/admin/layout/admin-layout/admin-layout.component').then(
-        (m) => m.AdminLayoutComponent
+        (m) => m.AdminLayoutComponent,
       ),
     canActivate: [adminGuard],
     title: 'Zytonaa Admin',
@@ -37,9 +37,9 @@ export const routes: Routes = [
           adminGroupKey: 'adminNavDashboard',
         },
         loadComponent: () =>
-          import(
-            './Feature/admin/admin-overview/admin-overview.component'
-          ).then((m) => m.AdminOverviewComponent),
+          import('./Feature/admin/admin-overview/admin-overview.component').then(
+            (m) => m.AdminOverviewComponent,
+          ),
         title: 'Admin | Overview',
       },
       {
@@ -51,9 +51,9 @@ export const routes: Routes = [
           adminGroupKey: 'adminNavContent',
         },
         loadComponent: () =>
-          import(
-            './Feature/admin/admin-categories/admin-categories.component'
-          ).then((m) => m.AdminCategoriesComponent),
+          import('./Feature/admin/admin-categories/admin-categories.component').then(
+            (m) => m.AdminCategoriesComponent,
+          ),
         title: 'Admin | Categories',
       },
       {
@@ -65,9 +65,9 @@ export const routes: Routes = [
           adminGroupKey: 'adminNavContent',
         },
         loadComponent: () =>
-          import(
-            './Feature/admin/admin-products/admin-products.component'
-          ).then((m) => m.AdminProductsComponent),
+          import('./Feature/admin/admin-products/admin-products.component').then(
+            (m) => m.AdminProductsComponent,
+          ),
         title: 'Admin | Products',
       },
       {
@@ -80,7 +80,7 @@ export const routes: Routes = [
         },
         loadComponent: () =>
           import('./Feature/admin/admin-news/admin-news.component').then(
-            (m) => m.AdminNewsComponent
+            (m) => m.AdminNewsComponent,
           ),
         title: 'Admin | News',
       },
@@ -94,7 +94,7 @@ export const routes: Routes = [
         },
         loadComponent: () =>
           import('./Feature/admin/admin-pdfs/admin-pdfs.component').then(
-            (m) => m.AdminPdfsComponent
+            (m) => m.AdminPdfsComponent,
           ),
         title: 'Admin | PDFs',
       },
@@ -108,7 +108,7 @@ export const routes: Routes = [
         },
         loadComponent: () =>
           import('./Feature/admin/admin-info/admin-info.component').then(
-            (m) => m.AdminInfoComponent
+            (m) => m.AdminInfoComponent,
           ),
         title: 'Admin | Company Info',
       },
@@ -122,9 +122,9 @@ export const routes: Routes = [
           adminGroupKey: 'adminNavWebsite',
         },
         loadComponent: () =>
-          import(
-            './Feature/admin/admin-live-editor/admin-live-editor.component'
-          ).then((m) => m.AdminLiveEditorComponent),
+          import('./Feature/admin/admin-live-editor/admin-live-editor.component').then(
+            (m) => m.AdminLiveEditorComponent,
+          ),
         title: 'Admin | Live Editor',
       },
       {
@@ -136,9 +136,9 @@ export const routes: Routes = [
           adminGroupKey: 'adminNavCommunication',
         },
         loadComponent: () =>
-          import(
-            './Feature/admin/admin-contact-messages/admin-contact-messages.component'
-          ).then((m) => m.AdminContactMessagesComponent),
+          import('./Feature/admin/admin-contact-messages/admin-contact-messages.component').then(
+            (m) => m.AdminContactMessagesComponent,
+          ),
         title: 'Admin | Contact Messages',
       },
       { path: 'translations', redirectTo: 'overview', pathMatch: 'full' },
@@ -152,7 +152,7 @@ export const routes: Routes = [
         },
         loadComponent: () =>
           import('./Feature/admin/admin-users/admin-users.component').then(
-            (m) => m.AdminUsersComponent
+            (m) => m.AdminUsersComponent,
           ),
         title: 'Admin | Users',
       },
@@ -165,9 +165,9 @@ export const routes: Routes = [
           adminGroupKey: 'adminNavSystem',
         },
         loadComponent: () =>
-          import(
-            './Feature/admin/admin-audit-logs/admin-audit-logs.component'
-          ).then((m) => m.AdminAuditLogsComponent),
+          import('./Feature/admin/admin-audit-logs/admin-audit-logs.component').then(
+            (m) => m.AdminAuditLogsComponent,
+          ),
         title: 'Admin | Audit Logs',
       },
     ],

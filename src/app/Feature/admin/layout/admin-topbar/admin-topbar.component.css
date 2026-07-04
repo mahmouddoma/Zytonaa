@@ -21,8 +21,17 @@
   min-width: 0;
 }
 
+.topbar-title-group {
+  flex: 1 1 auto;
+}
+
+.topbar-actions {
+  flex: 0 0 auto;
+}
+
 .title-copy {
   min-width: 0;
+  max-width: 100%;
 }
 
 .breadcrumb-label {
@@ -39,6 +48,9 @@ h1 {
   font-size: clamp(18px, 2vw, 24px);
   font-weight: 800;
   line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .icon-btn,
@@ -145,5 +157,23 @@ h1 {
 
   h1 {
     font-size: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .admin-topbar {
+    gap: 8px;
+  }
+
+  .topbar-title-group,
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .icon-btn,
+  .action-btn,
+  .user-btn {
+    width: 38px;
+    min-height: 38px;
   }
 }

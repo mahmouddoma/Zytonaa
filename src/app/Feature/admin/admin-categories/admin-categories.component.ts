@@ -29,6 +29,8 @@ export class AdminCategoriesComponent implements OnInit {
     nameEn: '',
     img: '',
     size: 'small',
+    displayOrder: 0,
+    isActive: true,
   };
 
   constructor(
@@ -65,6 +67,8 @@ export class AdminCategoriesComponent implements OnInit {
       nameEn: '',
       img: '',
       size: 'small',
+      displayOrder: this.categories.length,
+      isActive: true,
     };
     this.selectedFile = null;
     this.showModal = true;
@@ -78,6 +82,8 @@ export class AdminCategoriesComponent implements OnInit {
       nameAr: category.nameAr || category.name || '',
       nameEn: category.nameEn || '',
       img: category.img || category.imageUrl || '',
+      displayOrder: category.displayOrder ?? 0,
+      isActive: category.isActive ?? true,
     };
     this.selectedFile = null;
     this.showModal = true;
@@ -125,6 +131,8 @@ export class AdminCategoriesComponent implements OnInit {
     formData.append('NameAr', nameAr);
     formData.append('NameEn', nameEn);
     formData.append('Size', this.formData.size || 'small');
+    formData.append('DisplayOrder', String(this.formData.displayOrder ?? 0));
+    formData.append('IsActive', String(this.formData.isActive ?? true));
     if (this.selectedFile) {
       formData.append('Image', this.selectedFile);
     }

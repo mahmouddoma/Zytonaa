@@ -1,7 +1,7 @@
-<div class="pdfs-container">
-  <div class="header-row">
+<div class="pdfs-container container-fluid px-0">
+  <div class="header-row d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-3 mb-4">
     <h2 class="page-title">{{ 'adminPdfs' | tr }}</h2>
-    <button class="add-btn" (click)="openAddModal()">
+    <button class="add-btn" type="button" (click)="openAddModal()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
         <path
           d="M12 5V19M5 12H19"
@@ -85,6 +85,39 @@
             [placeholder]="'adminFileNamePlaceholder' | tr"
             required
           />
+        </div>
+
+        <div class="form-group">
+          <label>{{ 'adminFileNameEn' | tr }}</label>
+          <input
+            type="text"
+            class="ltr-field"
+            [(ngModel)]="formData.nameEn"
+            name="nameEn"
+            [placeholder]="'adminFileNameEnPlaceholder' | tr"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>{{ 'adminDisplayOrder' | tr }}</label>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="formData.displayOrder"
+              name="displayOrder"
+              [placeholder]="'adminDisplayOrderPlaceholder' | tr"
+            />
+          </div>
+
+          <label class="checkbox-group">
+            <input
+              type="checkbox"
+              [(ngModel)]="formData.isActive"
+              name="isActive"
+            />
+            <span>{{ 'adminActive' | tr }}</span>
+          </label>
         </div>
 
         <div class="form-group">

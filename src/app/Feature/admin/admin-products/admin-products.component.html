@@ -1,7 +1,7 @@
-<div class="products-container">
-  <div class="header-row">
+<div class="products-container container-fluid px-0">
+  <div class="header-row d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-3 mb-4">
     <h2 class="page-title">{{ 'adminProducts' | tr }}</h2>
-    <button class="add-btn" (click)="openAddModal()">
+    <button class="add-btn" type="button" (click)="openAddModal()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
         <path
           d="M12 5V19M5 12H19"
@@ -96,6 +96,16 @@
         </div>
 
         <div class="form-group">
+          <label>{{ 'adminProductCategory' | tr }}</label>
+          <select [(ngModel)]="formData.categoryId" name="categoryId">
+            <option [ngValue]="null">{{ 'adminNoCategory' | tr }}</option>
+            <option *ngFor="let category of categories" [ngValue]="category.id">
+              {{ category.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
           <label>{{ 'adminDescriptionAr' | tr }}</label>
           <textarea
             [(ngModel)]="formData.descriptionAr"
@@ -115,6 +125,28 @@
             [placeholder]="'adminProductDescriptionEnPlaceholder' | tr"
             rows="4"
           ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>{{ 'adminDisplayOrder' | tr }}</label>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="formData.displayOrder"
+              name="displayOrder"
+              [placeholder]="'adminDisplayOrderPlaceholder' | tr"
+            />
+          </div>
+
+          <label class="checkbox-group">
+            <input
+              type="checkbox"
+              [(ngModel)]="formData.isActive"
+              name="isActive"
+            />
+            <span>{{ 'adminActive' | tr }}</span>
+          </label>
         </div>
 
         <div class="form-group">

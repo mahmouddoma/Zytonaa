@@ -17,6 +17,7 @@
   width: 100%;
   max-width: 420px;
   animation: slideUp 0.6s ease-out;
+  min-width: 0;
 }
 
 @keyframes slideUp {
@@ -73,6 +74,7 @@
   transition: all 0.3s ease;
   outline: none;
   background: white;
+  width: 100%;
 }
 
 .form-input:focus {
@@ -211,4 +213,20 @@
   padding: 12px;
   text-align: center;
   font-size: 14px;
+}
+
+@media (max-width: 575.98px) {
+  .login-container {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .login-card {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .login-header h1 {
+    font-size: 22px;
+  }
 }

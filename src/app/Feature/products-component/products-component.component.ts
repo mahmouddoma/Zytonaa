@@ -5,6 +5,7 @@ import { ProductService } from '../../shared/services/product/product.service';
 import { Product } from '../../shared/models/admin/admin.models';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { LanguageService } from '../../shared/services/language/language.service';
+import { MainInfoService } from '../../shared/services/main-info/main-info.service';
 import { logError } from '../../shared/utils/logger';
 
 @Component({
@@ -23,17 +24,23 @@ export class ProductsComponentComponent implements OnInit, OnDestroy {
   pageSize = 12;
   totalCount = 0;
   loading = false;
+  detailsLoading = false;
+  private whatsappPhone = '201066670226';
   private readonly destroy$ = new Subject<void>();
 
   constructor(
     private productService: ProductService,
+    private mainInfoService: MainInfoService,
     private languageService: LanguageService
   ) {}
 
   ngOnInit(): void {
     this.languageService.languageChanges$
       .pipe(takeUntil(this.destroy$))
-      .subscribe(() => this.loadProducts());
+      .subscribe(() => {
+        this.loadProducts();
+        this.loadMainInfo();
+      });
   }
 
   ngOnDestroy(): void {
@@ -43,6 +50,11 @@ export class ProductsComponentComponent implements OnInit, OnDestroy {
 
   get totalPages(): number {
     return Math.max(1, Math.ceil(this.totalCount / this.pageSize));
+  }
+
+  get whatsappUrl(): string {
+    const phone = this.whatsappPhone.replace(/[^\d]/g, '') || '201066670226';
+    return `https://wa.me/${phone}`;
   }
 
   loadProducts(): void {
@@ -66,8 +78,40 @@ export class ProductsComponentComponent implements OnInit, OnDestroy {
       });
   }
 
-  openDetails(product: Product) {
+  private loadMainInfo(): void {
+    this.mainInfoService
+      .getPublicInfo(this.languageService.language)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (info) => {
+          const phone =
+            info?.whatsAppPhone ||
+            info?.phones?.find((item) => item.isPrimary)?.number ||
+            info?.phones?.[0]?.number;
+          this.whatsappPhone = phone || this.whatsappPhone;
+        },
+        error: (err) => logError('Error fetching products company info:', err),
+      });
+  }
+
+  openDetails(product: Product): void {
     this.selectedProduct = product;
+    if (!product.id) return;
+
+    this.detailsLoading = true;
+    this.productService
+      .getProductDetails(String(product.id))
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (details) => {
+          this.selectedProduct = details;
+          this.detailsLoading = false;
+        },
+        error: (err) => {
+          logError('Error fetching product details:', err);
+          this.detailsLoading = false;
+        },
+      });
   }
 
   goToPage(page: number): void {

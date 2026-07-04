@@ -15,8 +15,12 @@ import { logError } from '../../shared/utils/logger';
   styleUrl: './news-component.component.css',
 })
 export class NewsComponentComponent implements OnInit, OnDestroy {
+  readonly fallbackNewsImage = 'assets/images/profilePic.png';
+
   newsArticles: NewsArticle[] = [];
+  selectedArticle: NewsArticle | null = null;
   loading = false;
+  detailsLoading = false;
   page = 1;
   pageSize = 6;
   totalCount = 0;
@@ -64,9 +68,57 @@ export class NewsComponentComponent implements OnInit, OnDestroy {
     return Math.max(1, Math.ceil(this.totalCount / this.pageSize));
   }
 
+  get featuredArticle(): NewsArticle | null {
+    return this.newsArticles[0] ?? null;
+  }
+
+  get regularArticles(): NewsArticle[] {
+    return this.newsArticles.slice(1);
+  }
+
   goToPage(page: number): void {
     if (page < 1 || page > this.totalPages || page === this.page) return;
     this.page = page;
     this.loadNews();
+  }
+
+  openDetails(article: NewsArticle): void {
+    this.selectedArticle = article;
+    if (!article.id) return;
+
+    this.detailsLoading = true;
+    this.newsService
+      .getNewsDetails(article.id)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (details) => {
+          this.selectedArticle = details;
+          this.detailsLoading = false;
+        },
+        error: (err) => {
+          logError('Error fetching news details:', err);
+          this.detailsLoading = false;
+        },
+      });
+  }
+
+  useFallbackImage(event: Event): void {
+    const image = event.target as HTMLImageElement | null;
+    if (!image || image.src.includes(this.fallbackNewsImage)) return;
+    image.src = this.fallbackNewsImage;
+  }
+
+  imageSource(article: NewsArticle | null | undefined): string {
+    return article?.image || article?.imageUrl || this.fallbackNewsImage;
+  }
+
+  articleExcerpt(article: NewsArticle | null | undefined, limit = 150): string {
+    const content = article?.content?.trim() ?? '';
+    if (content.length <= limit) return content;
+    return `${content.slice(0, limit).trim()}...`;
+  }
+
+  trackByArticle(_: number, article: NewsArticle): string {
+    return article.id ?? `${article.title}-${article.publishDate}`;
   }
 }

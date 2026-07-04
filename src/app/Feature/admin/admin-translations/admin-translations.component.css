@@ -36,7 +36,7 @@
 }
 
 .toolbar input {
-  min-width: 220px;
+  min-width: min(100%, 220px);
   border: 1px solid var(--zy-border, #dde5df);
   border-radius: 8px;
   background: var(--zy-input-bg, #fff);
@@ -109,6 +109,10 @@
 }
 
 .translations-panel {
+  overflow: hidden;
+}
+
+.translations-table-wrap {
   overflow-x: auto;
 }
 
@@ -229,5 +233,11 @@
 
   .form-actions {
     justify-content: stretch;
+  }
+
+  .pagination button,
+  .pagination span {
+    width: 100%;
+    text-align: center;
   }
 }
