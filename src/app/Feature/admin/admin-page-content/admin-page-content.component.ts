@@ -6,11 +6,13 @@ import {
   LiveEditType,
   LiveEditorService,
 } from '../../../shared/services/live-editor/live-editor.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-page-content',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-page-content.component.html',
   styleUrl: './admin-page-content.component.css',
 })
@@ -35,7 +37,10 @@ export class AdminPageContentComponent implements OnInit {
   }
 
   loadRecords(): void {
-    this.records = this.liveEditorService.getByRoute(this.selectedRoute);
+    this.liveEditorService.getByRoute(this.selectedRoute).subscribe({
+      next: (records) => (this.records = records),
+      error: (err) => logError('Could not load page content records', err),
+    });
     this.form.route = this.selectedRoute;
   }
 
@@ -71,15 +76,20 @@ export class AdminPageContentComponent implements OnInit {
       type: this.form.type,
       label: this.form.label,
       value: this.form.value,
+    }).subscribe({
+      next: () => {
+        this.selectedRoute = this.form.route;
+        this.loadRecords();
+        this.startCreate();
+      },
+      error: (err) => logError('Could not save page content record', err),
     });
-
-    this.selectedRoute = this.form.route;
-    this.loadRecords();
-    this.startCreate();
   }
 
   delete(record: LiveEditRecord): void {
-    this.liveEditorService.delete(record.id);
-    this.loadRecords();
+    this.liveEditorService.delete(record.id).subscribe({
+      next: () => this.loadRecords(),
+      error: (err) => logError('Could not delete page content record', err),
+    });
   }
 }

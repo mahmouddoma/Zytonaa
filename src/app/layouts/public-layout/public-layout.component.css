@@ -1,0 +1,159 @@
+/* Floating Actions Container */
+.floating-actions {
+  position: fixed;
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  right: max(2rem, env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1rem;
+  z-index: 900;
+  align-items: center;
+}
+
+/* Base FAB Button */
+.fab-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fab-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Back To Top */
+.back-to-top-btn {
+  background: #2ea35f;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.8);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.back-to-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.back-to-top-btn:hover {
+  background: #1b8e4b;
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* Social Toggle */
+.social-toggle-btn {
+  background: #1a2420;
+  color: #fff;
+  z-index: 2;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-toggle-btn:hover {
+  background: #2ea35f;
+  transform: scale(1.1) rotate(90deg);
+}
+
+/* Social Menu Items */
+.social-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.social-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.2rem;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(20px) scale(0.5);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Reveal State: When menu has .show class */
+.social-menu.show .social-btn {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Stagger Delays - Items appearing one by one */
+.social-menu.show .social-btn:nth-child(2) {
+  transition-delay: 0.05s;
+}
+
+.social-menu.show .social-btn:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.social-btn:hover {
+  transform: scale(1.1) translateX(-5px) !important;
+  transition-delay: 0s !important;
+}
+
+.social-btn.facebook {
+  background: #1877f2;
+}
+
+.social-btn.instagram {
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+}
+
+:host-context(body.theme-light) .fab-btn {
+  box-shadow: 0 8px 20px rgba(22, 54, 38, 0.16);
+}
+
+:host-context(body.theme-light) .social-toggle-btn {
+  background: #ffffff;
+  color: var(--zy-heading);
+  border: 1px solid rgba(15, 61, 38, 0.14);
+}
+
+:host-context(body.theme-light) .social-toggle-btn:hover {
+  background: var(--zy-primary);
+  color: #ffffff;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .floating-actions {
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    right: max(1rem, env(safe-area-inset-right));
+    gap: 0.65rem;
+  }
+
+  .fab-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+
+  .social-btn {
+    width: 40px;
+    height: 40px;
+  }
+}

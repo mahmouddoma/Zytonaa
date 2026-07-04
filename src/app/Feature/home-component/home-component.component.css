@@ -1,21 +1,32 @@
 /* ===== Hero ===== */
 .hero {
-  padding-top: 3.5rem;
+  padding-block: 3rem;
+}
+
+.hero-content {
+  max-width: min(100%, 720px);
 }
 
 .hero-title {
   line-height: 1.3;
-  font-size: clamp(1.75rem, 5vw, 3rem);
+  font-size: 2.5rem;
+  margin-inline: 0;
 }
 
 .hero-subtitle {
   color: #d4e4db;
   max-width: 600px;
-  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-size: 1.05rem;
 }
 
 .hero-actions .btn {
   font-size: 0.95rem;
+  min-width: 0;
+  white-space: normal;
+}
+
+.cta-grid {
+  margin-inline: 0;
 }
 
 /* ===== Categories Grid (Bento) ===== */
@@ -25,29 +36,31 @@
 
 .bento-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.2rem;
 }
 
 .bento-item {
   position: relative;
   display: block;
+  width: 100%;
   height: 220px;
+  padding: 0;
+  background: transparent;
   border-radius: 20px;
   overflow: hidden;
   text-decoration: none;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
 }
 
-/* Wide items span 2 columns */
 .bento-item.wide {
   grid-column: span 2;
-  height: 200px; /* Slightly shorter for wide items if desired, or same */
+  height: 200px;
 }
 
-/* Ensure odd last item fills width if needed, or we can leave it */
 .bento-item:last-child:nth-child(odd) {
   grid-column: span 2;
 }
@@ -83,6 +96,7 @@
   transform: translateY(0);
   transition: transform 0.3s ease;
   z-index: 2;
+  overflow-wrap: anywhere;
 }
 
 /* Hover Effects */
@@ -99,6 +113,31 @@
 .bento-item:hover .bento-title {
   transform: translateX(-5px);
   color: #f8a116;
+}
+
+.category-modal-image {
+  min-height: 220px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.category-modal-image img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 700;
+}
+
+.btn-close-white {
+  filter: invert(1) grayscale(100%) brightness(200%);
 }
 
 /* Responsive */
@@ -129,7 +168,15 @@
 
 /* ===== Services Section ===== */
 .services-section {
+  position: relative;
   overflow: hidden;
+}
+
+.services-section,
+.cta-section {
+  background: var(--zy-bg);
+  box-shadow: 0 0 0 100vmax var(--zy-bg);
+  clip-path: inset(0 -100vmax);
 }
 
 .services-grid {
@@ -172,6 +219,7 @@
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   height: 100%;
   overflow: hidden;
+  min-width: 0;
 }
 
 /* Gradient Border Effect */
@@ -238,6 +286,7 @@
 
 /* Service Content */
 .service-content {
+  min-width: 0;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -245,7 +294,7 @@
 }
 
 .service-title {
-  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-size: 1.25rem;
   font-weight: 800;
   color: #fff;
   margin: 0;
@@ -294,95 +343,18 @@
 }
 
 /* Chip */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.8rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(46, 163, 95, 0.15);
-  color: #b8d4c0;
-  border: 1px solid rgba(46, 163, 95, 0.3);
-  font-weight: 500;
-  transition: all 0.3s ease;
-}
-
-.chip:hover {
-  background: rgba(46, 163, 95, 0.25);
-  border-color: rgba(46, 163, 95, 0.5);
-  transform: scale(1.05);
-}
-
 /* Soft button داخل الكارت */
-.btn-brand-soft {
-  background: rgba(46, 163, 95, 0.16);
-  color: #e8f2ec;
-  border: 1px solid rgba(46, 163, 95, 0.4);
-  border-radius: 999px;
-  padding: 0.35rem 0.9rem;
-  font-size: 0.8rem;
-  transition: all 0.3s ease;
-}
-
-.btn-brand-soft:hover {
-  background: #2ea35f;
-  color: #fff;
-  box-shadow: 0 6px 18px rgba(46, 163, 95, 0.35);
-}
-
-/* ===== CTA ===== */
-.cta-card {
-  background: linear-gradient(
-    135deg,
-    rgba(46, 163, 95, 0.1),
-    rgba(26, 36, 33, 0.95)
-  );
-  border: 1px solid rgba(46, 163, 95, 0.2);
-  border-radius: 18px;
-  padding: 1.8rem 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  align-items: flex-start;
-}
-
-.cta-title {
-  color: #e8f2ec;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-}
-
-.cta-icon {
-  color: #f8a116;
-  margin-left: 0.4rem;
-}
-
-.cta-subtitle {
-  font-size: clamp(0.9rem, 2vw, 1.05rem);
-}
-
 /* ===== Brand Button (عام) ===== */
-.btn-brand {
-  background: linear-gradient(135deg, #2ea35f, #1b8e4b);
-  border-color: #2ea35f;
-  color: #fff;
-  font-weight: 600;
-  transition: all 0.3s ease;
-}
-
-.btn-brand:hover {
-  background: linear-gradient(135deg, #f8a116, #2ea35f);
-  border-color: #f8a116;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(46, 163, 95, 0.3);
-}
-
 /* ===== Responsive ===== */
 
 /* Tablet */
 @media (max-width: 991.98px) {
   .hero {
-    padding-top: 2.5rem;
+    padding-block: 2.25rem;
+  }
+
+  .categories-section .row {
+    row-gap: 2rem;
   }
 
   .service-card {
@@ -409,11 +381,15 @@
 /* Mobile */
 @media (max-width: 767.98px) {
   .hero {
-    padding-top: 2rem;
+    align-items: center;
+    min-height: 380px;
+    padding: 1.5rem;
+    border-radius: 16px;
   }
 
   .hero-title {
-    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    font-size: 1.9rem;
+    line-height: 1.35;
   }
 
   .hero-subtitle {
@@ -439,7 +415,14 @@
   }
 
   .service-features {
+    align-items: stretch;
     justify-content: center;
+  }
+
+  .service-features li {
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -512,6 +495,7 @@
 .cta-content {
   position: relative;
   z-index: 2;
+  min-width: 0;
 }
 
 .icon-wrapper {
@@ -531,7 +515,7 @@
   font-weight: 700;
   margin-bottom: 1rem;
   color: #fff;
-  letter-spacing: -0.5px;
+  letter-spacing: 0;
 }
 
 .cta-desc {
@@ -585,8 +569,49 @@
 
 /* Extra Small */
 @media (max-width: 575.98px) {
+  .hero {
+    min-height: 340px;
+    padding: 1.2rem;
+    border-radius: 14px;
+  }
+
+  .hero-title {
+    font-size: 1.55rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding-inline: 1rem !important;
+  }
+
+  .categories-section,
+  .services-section,
+  .cta-section {
+    margin-block: 2.25rem !important;
+  }
+
+  .bento-item,
+  .bento-item.wide,
+  .bento-item:last-child:nth-child(odd) {
+    height: 160px;
+    border-radius: 14px;
+  }
+
+  .bento-title {
+    inset-inline: 1rem;
+    bottom: 1rem;
+    font-size: 1.05rem;
+  }
+
   .service-card {
     padding: 1.2rem;
+    border-radius: 14px;
   }
 
   .service-icon {
@@ -601,5 +626,30 @@
 
   .service-features li {
     font-size: 0.85rem;
+  }
+
+  .cta-section {
+    padding-block: 1.5rem !important;
+  }
+
+  .cta-card {
+    padding: 1.35rem;
+    border-radius: 14px;
+    min-height: 0;
+  }
+
+  .cta-title {
+    font-size: 1.25rem;
+  }
+
+  .cta-desc {
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .cta-btn {
+    width: 100%;
+    justify-content: center;
+    padding-inline: 1rem;
   }
 }

@@ -1,171 +1,108 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, from, of } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { Category } from '../../models/admin/admin.models';
+import { Category, CategoryAdminDto, PagedResult } from '../../models/admin/admin.models';
+import { toBackendAssetUrl } from '../../utils/api-url';
+import { LanguageService } from '../language/language.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CategoryService {
-  private readonly STORAGE_KEY = 'zytonaa_categories';
   private http = inject(HttpClient);
+  private languageService = inject(LanguageService);
 
   getCategories(): Observable<Category[]> {
-    return of(this.readCategories());
-  }
-
-  createCategory(formData: FormData): Observable<any> {
-    return from(
-      this.categoryFromFormData(formData).then((category) => {
-        const categories = this.readCategories();
-        category.id = this.nextId();
-        categories.push(category);
-        this.saveCategories(categories);
-        return category;
+    return this.http
+      .get<any[]>(`${environment.apiUrl}/categories`, {
+        params: { lang: this.languageService.language },
       })
-    );
+      .pipe(map((items) => items.map((item) => this.normalizeCategory(item))));
   }
 
-  getCategoryById(id: any): Observable<any> {
-    return of(this.readCategories().find((category) => category.id == id));
-  }
-
-  updateCategory(id: any, formData: FormData): Observable<any> {
-    return from(
-      this.categoryFromFormData(
-        formData,
-        this.readCategories().find((category) => category.id == id)
-      ).then((category) => {
-        const categories = this.readCategories();
-        const index = categories.findIndex((item) => item.id == id);
-        if (index !== -1) {
-          categories[index] = { ...category, id };
-          this.saveCategories(categories);
-          return categories[index];
-        }
-        throw new Error('Category not found');
+  getCategoriesPage(page = 1, pageSize = 12): Observable<PagedResult<Category>> {
+    return this.http
+      .get<PagedResult<any>>(`${environment.apiUrl}/categories`, {
+        params: { lang: this.languageService.language, paged: true, page, pageSize },
       })
-    );
+      .pipe(
+        map((result) => ({
+          ...result,
+          items: result.items.map((item) => this.normalizeCategory(item)),
+        }))
+      );
   }
 
-  deleteCategory(id: any): Observable<any> {
-    const categories = this.readCategories().filter((category) => category.id != id);
-    this.saveCategories(categories);
-    return of({ success: true });
+  getCategoryDetails(id: string): Observable<Category> {
+    return this.http
+      .get<any>(`${environment.apiUrl}/categories/${id}`, {
+        params: { lang: this.languageService.language },
+      })
+      .pipe(map((item) => this.normalizeCategory(item)));
   }
 
-  private getToken(): string | null {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      return localStorage.getItem('auth_token');
-    }
-    return null;
+  getAdminCategories(page = 1, pageSize = 200, search = ''): Observable<PagedResult<Category>> {
+    const params: Record<string, string | number> = { page, pageSize };
+    if (search.trim()) params['search'] = search.trim();
+
+    return this.http
+      .get<PagedResult<CategoryAdminDto>>(`${environment.apiUrl}/admin/categories`, {
+        params,
+      })
+      .pipe(
+        map((result) => ({
+          ...result,
+          items: result.items.map((item) => this.normalizeCategory(item)),
+        }))
+      );
   }
 
-  private readCategories(): Category[] {
-    if (typeof window === 'undefined' || !window.localStorage) {
-      return this.defaultCategories();
-    }
-
-    const stored = localStorage.getItem(this.STORAGE_KEY);
-    if (stored) {
-      try {
-        return JSON.parse(stored).map((item: any) => this.normalizeCategory(item));
-      } catch {
-        localStorage.removeItem(this.STORAGE_KEY);
-      }
-    }
-
-    const defaults = this.defaultCategories();
-    this.saveCategories(defaults);
-    return defaults;
+  createCategory(formData: FormData): Observable<Category> {
+    return this.http
+      .post<any>(`${environment.apiUrl}/admin/categories`, formData)
+      .pipe(map((item) => this.normalizeCategory(item)));
   }
 
-  private saveCategories(categories: Category[]): void {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(categories));
-    }
+  getCategoryById(id: any): Observable<Category> {
+    return this.http
+      .get<any>(`${environment.apiUrl}/admin/categories/${id}`)
+      .pipe(map((item) => this.normalizeCategory(item)));
+  }
+
+  updateCategory(id: any, formData: FormData): Observable<Category> {
+    return this.http
+      .put<any>(`${environment.apiUrl}/admin/categories/${id}`, formData)
+      .pipe(map((item) => this.normalizeCategory(item)));
+  }
+
+  deleteCategory(id: any): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}/admin/categories/${id}`);
   }
 
   private normalizeCategory(item: any): Category {
+    const image = toBackendAssetUrl(
+      item.img ?? item.imageUrl ?? item.ImageUrl ?? item.image ?? ''
+    );
+    const nameAr = item.nameAr ?? item.NameAr ?? item.name ?? item.Name ?? '';
+    const nameEn = item.nameEn ?? item.NameEn ?? null;
+
     return {
-      id: item.id ?? item.categoryId ?? this.nextId(),
-      name: item.name ?? item.Name ?? '',
-      img: item.img ?? item.imageUrl ?? item.ImageUrl ?? item.image ?? '',
-      imageUrl: item.imageUrl ?? item.ImageUrl,
+      id: item.id ?? item.categoryId,
+      name: item.name ?? item.Name ?? this.pickLocalized(nameAr, nameEn),
+      img: image,
+      imageUrl: image,
       size: item.size ?? item.Size ?? 'small',
       displayOrder: item.displayOrder ?? item.DisplayOrder,
       isActive: item.isActive ?? item.IsActive ?? true,
+      nameAr,
+      nameEn,
+      createdAtUtc: item.createdAtUtc ?? item.CreatedAtUtc,
+      updatedAtUtc: item.updatedAtUtc ?? item.UpdatedAtUtc,
     };
   }
 
-  private async categoryFromFormData(
-    formData: FormData,
-    current?: Category
-  ): Promise<Category> {
-    const image = formData.get('Image');
-    const img =
-      image instanceof File && image.size > 0
-        ? await this.fileToDataUrl(image)
-        : current?.img ?? current?.imageUrl ?? '';
-
-    return {
-      id: current?.id,
-      name: String(formData.get('Name') ?? current?.name ?? ''),
-      img,
-      imageUrl: img,
-      size: String(formData.get('Size') ?? current?.size ?? 'small'),
-      isActive: true,
-    };
-  }
-
-  private fileToDataUrl(file: File): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result));
-      reader.onerror = () => reject(reader.error);
-      reader.readAsDataURL(file);
-    });
-  }
-
-  private nextId(): string {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2);
-  }
-
-  private defaultCategories(): Category[] {
-    return [
-      {
-        id: 'cat-1',
-        name: 'Plant Nutrition',
-        img: 'assets/images/1765821612465.jpg',
-        imageUrl: 'assets/images/1765821612465.jpg',
-        size: 'large',
-        isActive: true,
-      },
-      {
-        id: 'cat-2',
-        name: 'Liquid Fertilizers',
-        img: 'assets/images/1765891184328.jpg',
-        imageUrl: 'assets/images/1765891184328.jpg',
-        size: 'small',
-        isActive: true,
-      },
-      {
-        id: 'cat-3',
-        name: 'Growth Stimulants',
-        img: 'assets/images/1765891268333.jpg',
-        imageUrl: 'assets/images/1765891268333.jpg',
-        size: 'small',
-        isActive: true,
-      },
-      {
-        id: 'cat-4',
-        name: 'Soil Solutions',
-        img: 'assets/images/1765891276258.jpg',
-        imageUrl: 'assets/images/1765891276258.jpg',
-        size: 'large',
-        isActive: true,
-      },
-    ];
+  private pickLocalized(ar?: string | null, en?: string | null): string {
+    return this.languageService.language === 'en' ? en || ar || '' : ar || en || '';
   }
 }

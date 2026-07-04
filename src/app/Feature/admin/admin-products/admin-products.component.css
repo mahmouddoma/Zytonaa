@@ -40,7 +40,7 @@
 
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 24px;
 }
 
@@ -78,6 +78,7 @@
   font-weight: 600;
   color: #2c3e50;
   margin: 0 0 12px 0;
+  overflow-wrap: anywhere;
 }
 
 .product-info p {
@@ -155,9 +156,8 @@
 .modal-content {
   background: white;
   border-radius: 20px;
-  width: 90%;
-  max-width: 600px;
-  max-height: 90vh;
+  width: min(100%, 600px);
+  max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   animation: slideUp 0.3s;
 }
@@ -220,6 +220,8 @@
 }
 
 .form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select,
 .form-group textarea {
   width: 100%;
   padding: 12px 16px;
@@ -233,9 +235,39 @@
 }
 
 .form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus,
+.form-group select:focus,
 .form-group textarea:focus {
   border-color: #f093fb;
   box-shadow: 0 0 0 3px rgba(240, 147, 251, 0.1);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.checkbox-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-weight: 600;
+  color: #2c3e50;
+  cursor: pointer;
+}
+
+.checkbox-group input {
+  width: 18px;
+  height: 18px;
+  accent-color: #f5576c;
+}
+
+.form-group .ltr-field {
+  direction: ltr;
+  text-align: left;
 }
 
 .form-group input[type="file"] {
@@ -290,4 +322,21 @@
 .save-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(240, 147, 251, 0.4);
+}
+
+@media (max-width: 575.98px) {
+  .product-image {
+    height: 180px;
+  }
+
+  .product-info,
+  .product-actions,
+  .modal-form,
+  .modal-header {
+    padding-inline: 16px;
+  }
+
+  .modal-content {
+    border-radius: 14px;
+  }
 }

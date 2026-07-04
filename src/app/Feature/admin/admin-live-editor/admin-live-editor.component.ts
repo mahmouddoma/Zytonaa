@@ -14,6 +14,10 @@ import {
   LiveEditType,
   LiveEditorService,
 } from '../../../shared/services/live-editor/live-editor.service';
+import { LanguageService } from '../../../shared/services/language/language.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { isAllowedImageFile } from '../../../shared/utils/file-validation';
+import { logError } from '../../../shared/utils/logger';
 
 interface SelectedEditable {
   selector: string;
@@ -25,7 +29,7 @@ interface SelectedEditable {
 @Component({
   selector: 'app-admin-live-editor',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-live-editor.component.html',
   styleUrl: './admin-live-editor.component.css',
 })
@@ -33,11 +37,11 @@ export class AdminLiveEditorComponent implements OnInit {
   @ViewChild('previewFrame') previewFrame?: ElementRef<HTMLIFrameElement>;
 
   routes = [
-    { label: 'Home', path: '/' },
-    { label: 'About', path: '/about' },
-    { label: 'Products', path: '/products' },
-    { label: 'News', path: '/news' },
-    { label: 'Contact', path: '/contact' },
+    { labelKey: 'home', path: '/' },
+    { labelKey: 'about', path: '/about' },
+    { labelKey: 'products', path: '/products' },
+    { labelKey: 'newsTitle', path: '/news' },
+    { labelKey: 'contact', path: '/contact' },
   ];
 
   selectedRoute = '/';
@@ -51,9 +55,18 @@ export class AdminLiveEditorComponent implements OnInit {
     private liveEditorService: LiveEditorService,
     private sanitizer: DomSanitizer,
     private zone: NgZone,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    public languageService: LanguageService
   ) {
     this.safePreviewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.previewUrl);
+  }
+
+  t(key: string): string {
+    return this.languageService.t(key);
+  }
+
+  typeLabel(type: LiveEditType): string {
+    return type === 'image' ? this.t('adminImage') : this.t('adminText');
   }
 
   ngOnInit(): void {
@@ -83,17 +96,30 @@ export class AdminLiveEditorComponent implements OnInit {
   saveSelected(): void {
     if (!this.selected) return;
 
-    this.liveEditorService.save({
-      route: this.selectedRoute,
-      selector: this.selected.selector,
-      type: this.selected.type,
-      value: this.selected.value,
-      label: this.selected.label,
-    });
+    const existing = this.routeEdits.find(
+      (edit) => edit.selector === this.selected?.selector
+    );
 
-    this.applySelectedToFrame();
-    this.loadRouteEdits();
-    this.statusMessage = 'Saved';
+    this.liveEditorService
+      .save({
+        id: existing?.id,
+        route: this.selectedRoute,
+        selector: this.selected.selector,
+        type: this.selected.type,
+        value: this.selected.value,
+        label: this.selected.label,
+      })
+      .subscribe({
+        next: () => {
+          this.applySelectedToFrame();
+          this.loadRouteEdits();
+          this.statusMessage = this.t('adminSaved');
+        },
+        error: (err) => {
+          logError('Live edit save error:', err);
+          this.statusMessage = this.t('adminSaveFailed');
+        },
+      });
   }
 
   editRecord(record: LiveEditRecord): void {
@@ -106,16 +132,25 @@ export class AdminLiveEditorComponent implements OnInit {
   }
 
   deleteRecord(record: LiveEditRecord): void {
-    this.liveEditorService.delete(record.id);
-    this.loadRouteEdits();
-    this.reloadFrame();
+    this.liveEditorService.delete(record.id).subscribe({
+      next: () => {
+        this.loadRouteEdits();
+        this.reloadFrame();
+      },
+      error: (err) => logError('Live edit delete error:', err),
+    });
   }
 
   clearRoute(): void {
-    if (!confirm('Delete all edits for this page?')) return;
-    this.liveEditorService.clearRoute(this.selectedRoute);
-    this.loadRouteEdits();
-    this.reloadFrame();
+    if (!confirm(this.t('adminClearPage'))) return;
+
+    this.liveEditorService.clearRoute(this.selectedRoute).subscribe({
+      next: () => {
+        this.loadRouteEdits();
+        this.reloadFrame();
+      },
+      error: (err) => logError('Live edit clear route error:', err),
+    });
   }
 
   onImageSelect(event: Event): void {
@@ -123,20 +158,32 @@ export class AdminLiveEditorComponent implements OnInit {
     const file = input.files?.[0];
     if (!file || !this.selected) return;
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      this.zone.run(() => {
-        if (this.selected) {
-          this.selected.value = String(reader.result);
-          this.cdr.detectChanges();
-        }
-      });
-    };
-    reader.readAsDataURL(file);
+    if (!isAllowedImageFile(file)) {
+      this.statusMessage = this.t('adminImageUploadError');
+      return;
+    }
+
+    this.liveEditorService.uploadImage(file).subscribe({
+      next: (url) => {
+        this.zone.run(() => {
+          if (this.selected) {
+            this.selected.value = url;
+            this.cdr.detectChanges();
+          }
+        });
+      },
+      error: (err) => logError('Live editor image upload error:', err),
+    });
   }
 
   private loadRouteEdits(): void {
-    this.routeEdits = this.liveEditorService.getByRoute(this.selectedRoute);
+    this.liveEditorService.getByRoute(this.selectedRoute).subscribe({
+      next: (edits) => {
+        this.routeEdits = edits;
+        this.cdr.detectChanges();
+      },
+      error: (err) => logError('Live edits load error:', err),
+    });
   }
 
   private selectElement(element: HTMLElement): void {
@@ -185,7 +232,7 @@ export class AdminLiveEditorComponent implements OnInit {
     const doc = this.previewFrame?.nativeElement.contentDocument;
     if (!doc || !this.selected) return;
 
-    const element = doc.querySelector(this.selected.selector) as HTMLElement | null;
+    const element = this.querySelectorSafely(doc, this.selected.selector);
     if (!element) return;
 
     if (this.selected.type === 'image' && this.isImageElement(element)) {
@@ -259,7 +306,7 @@ export class AdminLiveEditorComponent implements OnInit {
 
   private createLabel(element: HTMLElement): string {
     if (this.isImageElement(element)) {
-      return element.getAttribute('alt') || 'Image';
+      return element.getAttribute('alt') || this.t('adminImage');
     }
 
     const text = element.textContent?.trim().replace(/\s+/g, ' ') || element.tagName;
@@ -272,5 +319,13 @@ export class AdminLiveEditorComponent implements OnInit {
 
   private isImageElement(element: Element): boolean {
     return element.tagName.toLowerCase() === 'img';
+  }
+
+  private querySelectorSafely(doc: Document, selector: string): HTMLElement | null {
+    try {
+      return doc.querySelector(selector) as HTMLElement | null;
+    } catch {
+      return null;
+    }
   }
 }

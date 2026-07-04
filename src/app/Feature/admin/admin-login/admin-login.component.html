@@ -1,13 +1,13 @@
 <div class="login-container">
   <div class="login-card">
     <div class="login-header">
-      <h1>Admin Dashboard</h1>
-      <p>Login with email OTP</p>
+      <h1>{{ 'adminLoginTitle' | tr }}</h1>
+      <p>{{ 'adminLoginSubtitle' | tr }}</p>
     </div>
 
     <form (ngSubmit)="onSubmit()" class="login-form">
       <div class="form-group">
-        <label for="email">Email</label>
+        <label for="email">{{ 'email' | tr }}</label>
         <input
           type="email"
           id="email"
@@ -20,13 +20,13 @@
       </div>
 
       <div class="form-group" *ngIf="otpSent">
-        <label for="otp">OTP</label>
+        <label for="otp">{{ 'adminOtp' | tr }}</label>
         <input
           type="text"
           id="otp"
           [(ngModel)]="otp"
           name="otp"
-          placeholder="6 digit code"
+          [placeholder]="'adminOtpPlaceholder' | tr"
           class="form-input"
           maxlength="6"
           inputmode="numeric"
@@ -34,8 +34,8 @@
         />
       </div>
 
-      <div class="dev-otp" *ngIf="otpSent && devOtp">
-        Development OTP: <strong>{{ devOtp }}</strong>
+      <div class="delivery-message" *ngIf="deliveryMessage">
+        {{ deliveryMessage }}
       </div>
 
       <div class="error-message" *ngIf="errorMessage">
@@ -43,23 +43,28 @@
       </div>
 
       <button type="submit" class="login-btn" [disabled]="isLoading">
-        <span *ngIf="!isLoading && !otpSent">Send OTP</span>
-        <span *ngIf="!isLoading && otpSent">Verify & Enter</span>
-        <span *ngIf="isLoading">Please wait...</span>
+        <span *ngIf="!isLoading && !otpSent">{{ 'adminSendOtp' | tr }}</span>
+        <span *ngIf="!isLoading && otpSent">{{ 'adminVerifyEnter' | tr }}</span>
+        <span *ngIf="isLoading">{{ 'adminPleaseWait' | tr }}</span>
       </button>
 
       <button
         type="button"
         class="secondary-btn"
         *ngIf="otpSent"
-        (click)="otpSent = false; otp = ''; devOtp = ''"
+        (click)="otpSent = false; otp = ''; deliveryMessage = ''"
       >
-        Change email
+        {{ 'adminChangeEmail' | tr }}
+      </button>
+
+      <button type="button" class="portfolio-btn" (click)="goToPortfolio()">
+        <i class="bi bi-arrow-left-short"></i>
+        <span>{{ 'adminBackToPortfolio' | tr }}</span>
       </button>
     </form>
 
     <div class="login-footer">
-      <p>Zytonaa Admin</p>
+      <p>{{ 'adminFooter' | tr }}</p>
     </div>
   </div>
 </div>

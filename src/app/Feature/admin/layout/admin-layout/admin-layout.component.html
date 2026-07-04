@@ -1,0 +1,28 @@
+<div
+  class="admin-container admin-shell"
+  [class.is-sidebar-collapsed]="isSidebarCollapsed"
+  [class.is-sidebar-open]="isSidebarOpen"
+>
+  <app-admin-sidebar
+    [isOpen]="isSidebarOpen"
+    [isCollapsed]="isSidebarCollapsed"
+    (requestClose)="closeSidebar()"
+    (requestToggleCollapse)="toggleSidebar()"
+  ></app-admin-sidebar>
+
+  <button
+    class="sidebar-backdrop"
+    type="button"
+    [class.is-visible]="isMobile && isSidebarOpen"
+    (click)="closeSidebar()"
+    aria-label="Close sidebar"
+  ></button>
+
+  <div class="admin-workspace">
+    <app-admin-topbar (menuClick)="toggleSidebar()"></app-admin-topbar>
+
+    <section class="admin-content">
+      <router-outlet></router-outlet>
+    </section>
+  </div>
+</div>

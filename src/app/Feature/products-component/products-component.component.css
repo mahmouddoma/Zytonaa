@@ -3,6 +3,10 @@
   min-height: 80vh;
 }
 
+.product-body {
+  min-width: 0;
+}
+
 .section-title {
   color: #2ea35f;
   font-weight: 800;
@@ -16,6 +20,7 @@
   transition: all 0.3s ease;
   cursor: pointer;
   overflow: hidden;
+  min-width: 0;
 }
 
 .product-card:hover {
@@ -25,7 +30,9 @@
 }
 
 .product-image-wrapper {
-  height: 250px;
+  aspect-ratio: 4 / 3;
+  min-height: 190px;
+  height: auto;
   background-color: #fff;
   display: flex;
   align-items: center;
@@ -73,10 +80,114 @@
   padding: 1rem;
 }
 
+.modal-img-wrapper img {
+  object-fit: contain;
+}
+
+.product-modal-img {
+  max-height: 400px;
+  object-fit: contain;
+}
+
 .btn-close-white {
   filter: invert(1) grayscale(100%) brightness(200%);
 }
 
 .text-white-50 {
   color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.loading-state,
+.public-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 700;
+}
+
+.loading-state {
+  min-height: 180px;
+}
+
+.public-pagination {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  text-align: center;
+}
+
+.public-pagination button {
+  border: 1px solid rgba(46, 163, 95, 0.45);
+  border-radius: 8px;
+  background: rgba(46, 163, 95, 0.14);
+  color: #ffffff;
+  padding: 9px 14px;
+  font-weight: 800;
+}
+
+.public-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 575.98px) {
+  .products-section {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .product-image-wrapper {
+    min-height: 170px;
+  }
+
+  .product-body {
+    padding: 0.85rem !important;
+  }
+
+  .product-title {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .product-desc {
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .modal-dialog {
+    margin: 0.75rem;
+  }
+
+  .modal-content {
+    border-radius: 14px;
+    max-height: calc(100dvh - 1.5rem);
+    overflow: auto;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+
+  .modal-img-wrapper {
+    padding: 0.75rem;
+  }
+
+  .modal-img-wrapper img {
+    max-height: 240px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .product-image-wrapper {
+    min-height: 150px;
+  }
+
+  .public-pagination {
+    gap: 8px;
+  }
+
+  .public-pagination button {
+    padding: 8px 10px;
+  }
 }

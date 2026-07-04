@@ -1,49 +1,54 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
+  FormArray,
   FormBuilder,
   FormGroup,
-  FormArray,
-  Validators,
   ReactiveFormsModule,
+  Validators,
 } from '@angular/forms';
 import { MainInfoService } from '../../../shared/services/main-info/main-info.service';
+import {
+  MainInfoAddressDto,
+  MainInfoAdminDto,
+  MainInfoPhoneDto,
+  MainInfoUpdatePayload,
+} from '../../../shared/models/admin/admin.models';
+import { toBackendAssetUrl } from '../../../shared/utils/api-url';
+import { LanguageService } from '../../../shared/services/language/language.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { isAllowedImageFile } from '../../../shared/utils/file-validation';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-info',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, TranslatePipe],
   templateUrl: './admin-info.component.html',
   styleUrls: ['./admin-info.component.css'],
 })
 export class AdminInfoComponent implements OnInit {
   infoForm!: FormGroup;
   selectedLogo: File | null = null;
-  selectedLogoPreview: string | ArrayBuffer | null = null;
-  submitSuccess: boolean = false;
-  submitError: boolean = false;
+  selectedLogoPreview = '';
+  isLoading = false;
+  isSaving = false;
+  submitSuccess = false;
+  submitError = '';
 
   constructor(
     private fb: FormBuilder,
-    private mainInfoService: MainInfoService
+    private mainInfoService: MainInfoService,
+    private languageService: LanguageService
   ) {}
+
+  t(key: string): string {
+    return this.languageService.t(key);
+  }
 
   ngOnInit(): void {
     this.initForm();
-  }
-
-  initForm(): void {
-    this.infoForm = this.fb.group({
-      name: ['', Validators.required],
-      whoWeAre: ['', Validators.required],
-      purpose: ['', Validators.required],
-      addresses: this.fb.array([]),
-      phones: this.fb.array([]),
-    });
-
-    // Add initial empty fields
-    this.addAddress();
-    this.addPhone();
+    this.loadInfo();
   }
 
   get addresses(): FormArray {
@@ -54,67 +59,235 @@ export class AdminInfoComponent implements OnInit {
     return this.infoForm.get('phones') as FormArray;
   }
 
-  addAddress(): void {
-    const addressGroup = this.fb.group({
-      line1: ['', Validators.required],
-      line2: [''],
-      city: ['', Validators.required],
-      state: ['', Validators.required],
-      isPrimary: [false],
+  initForm(): void {
+    this.infoForm = this.fb.group({
+      companyNameAr: ['', Validators.required],
+      companyNameEn: [''],
+      whoWeAreAr: [''],
+      whoWeAreEn: [''],
+      purposeAr: [''],
+      purposeEn: [''],
+      logoUrl: [''],
+      email: ['', Validators.email],
+      whatsAppPhone: [''],
+      facebookUrl: [''],
+      instagramUrl: [''],
+      linkedInUrl: [''],
+      mapUrl: [''],
+      addresses: this.fb.array([]),
+      phones: this.fb.array([]),
     });
-    this.addresses.push(addressGroup);
+  }
+
+  loadInfo(): void {
+    this.isLoading = true;
+    this.submitError = '';
+
+    this.mainInfoService.getInfo().subscribe({
+      next: (info) => {
+        if (info) {
+          this.patchForm(info);
+        } else {
+          this.addAddress();
+          this.addPhone();
+        }
+        this.isLoading = false;
+      },
+      error: (err) => {
+        logError('Could not load main info', err);
+        this.submitError = this.t('adminCouldNotLoadCompany');
+        this.isLoading = false;
+      },
+    });
+  }
+
+  patchForm(info: MainInfoAdminDto): void {
+    this.infoForm.patchValue({
+      companyNameAr: info.companyNameAr || '',
+      companyNameEn: info.companyNameEn || '',
+      whoWeAreAr: info.whoWeAreAr || '',
+      whoWeAreEn: info.whoWeAreEn || '',
+      purposeAr: info.purposeAr || '',
+      purposeEn: info.purposeEn || '',
+      logoUrl: info.logoUrl || '',
+      email: info.email || '',
+      whatsAppPhone: info.whatsAppPhone || '',
+      facebookUrl: info.facebookUrl || '',
+      instagramUrl: info.instagramUrl || '',
+      linkedInUrl: info.linkedInUrl || '',
+      mapUrl: info.mapUrl || '',
+    });
+
+    this.selectedLogoPreview = toBackendAssetUrl(info.logoUrl || '');
+    this.addresses.clear();
+    this.phones.clear();
+
+    if (info.addresses?.length) {
+      info.addresses.forEach((address) => this.addAddress(address));
+    } else {
+      this.addAddress();
+    }
+
+    if (info.phones?.length) {
+      info.phones.forEach((phone) => this.addPhone(phone));
+    } else {
+      this.addPhone();
+    }
+  }
+
+  addAddress(address?: MainInfoAddressDto): void {
+    const fullAddress = this.fullAddressText(address);
+
+    this.addresses.push(
+      this.fb.group({
+        id: [address?.id || null],
+        line1Ar: [fullAddress, Validators.required],
+        line1En: [''],
+        line2Ar: [''],
+        line2En: [''],
+        cityAr: [''],
+        cityEn: [''],
+        stateAr: [''],
+        stateEn: [''],
+        isPrimary: [address?.isPrimary ?? false],
+        displayOrder: [address?.displayOrder ?? this.addresses.length],
+      })
+    );
   }
 
   removeAddress(index: number): void {
     this.addresses.removeAt(index);
+    this.reorder(this.addresses);
   }
 
-  addPhone(): void {
-    const phoneGroup = this.fb.group({
-      number: ['', Validators.required],
-      isPrimary: [false],
-    });
-    this.phones.push(phoneGroup);
+  addPhone(phone?: MainInfoPhoneDto): void {
+    this.phones.push(
+      this.fb.group({
+        id: [phone?.id || null],
+        number: [phone?.number || '', Validators.required],
+        labelAr: [phone?.labelAr || ''],
+        labelEn: [phone?.labelEn || ''],
+        isPrimary: [phone?.isPrimary ?? false],
+        displayOrder: [phone?.displayOrder ?? this.phones.length],
+      })
+    );
   }
 
   removePhone(index: number): void {
     this.phones.removeAt(index);
+    this.reorder(this.phones);
   }
 
-  onLogoSelect(event: any): void {
-    const file = event.target.files[0];
-    if (file) {
-      this.selectedLogo = file;
+  onLogoSelect(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
 
-      const reader = new FileReader();
-      reader.onload = (e) => (this.selectedLogoPreview = reader.result);
-      reader.readAsDataURL(file);
+    if (!isAllowedImageFile(file)) {
+      this.selectedLogo = null;
+      this.selectedLogoPreview = '';
+      this.submitError = this.t('adminImageUploadError');
+      return;
     }
+
+    this.selectedLogo = file;
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.selectedLogoPreview = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
   }
 
   onSubmit(): void {
-    if (this.infoForm.valid) {
-      const formValue = this.infoForm.value;
-      const infoData = {
-        ...formValue,
-        logo: this.selectedLogo,
-      };
-
-      this.mainInfoService.submitInfo(infoData).subscribe({
-        next: (res) => {
-          this.submitSuccess = true;
-          this.submitError = false;
-          // specific success logic if needed
-          setTimeout(() => (this.submitSuccess = false), 3000);
-        },
-        error: (err) => {
-          console.error('Error submitting info', err);
-          this.submitError = true;
-          this.submitSuccess = false;
-        },
-      });
-    } else {
+    if (this.infoForm.invalid) {
       this.infoForm.markAllAsTouched();
+      return;
     }
+
+    this.isSaving = true;
+    this.submitSuccess = false;
+    this.submitError = '';
+
+    this.mainInfoService.updateInfo(this.toPayload()).subscribe({
+      next: (info) => {
+        this.patchForm(info);
+        this.selectedLogo = null;
+        this.submitSuccess = true;
+        this.isSaving = false;
+        setTimeout(() => (this.submitSuccess = false), 3000);
+      },
+      error: (err) => {
+        logError('Could not save main info', err);
+        this.submitError =
+          err?.error?.message || err?.error || this.t('adminCouldNotSaveCompany');
+        this.isSaving = false;
+      },
+    });
+  }
+
+  private toPayload(): MainInfoUpdatePayload {
+    const value = this.infoForm.value;
+
+    return {
+      companyNameAr: value.companyNameAr,
+      companyNameEn: value.companyNameEn,
+      whoWeAreAr: value.whoWeAreAr,
+      whoWeAreEn: value.whoWeAreEn,
+      purposeAr: value.purposeAr,
+      purposeEn: value.purposeEn,
+      logoUrl: value.logoUrl,
+      email: value.email,
+      whatsAppPhone: value.whatsAppPhone,
+      facebookUrl: value.facebookUrl,
+      instagramUrl: value.instagramUrl,
+      linkedInUrl: value.linkedInUrl,
+      mapUrl: value.mapUrl,
+      logo: this.selectedLogo,
+      addresses: this.toAddressPayload(value.addresses ?? []),
+      phones: value.phones,
+    };
+  }
+
+  private toAddressPayload(addresses: MainInfoAddressDto[]): MainInfoAddressDto[] {
+    return addresses.map((address, index) => {
+      const fullAddress = this.clean(address.line1Ar);
+      return {
+        id: address.id,
+        line1Ar: fullAddress,
+        line1En: fullAddress,
+        line2Ar: '',
+        line2En: '',
+        cityAr: '',
+        cityEn: '',
+        stateAr: '',
+        stateEn: '',
+        isPrimary: address.isPrimary,
+        displayOrder: address.displayOrder ?? index,
+      };
+    });
+  }
+
+  private fullAddressText(address?: MainInfoAddressDto): string {
+    if (!address) return '';
+
+    return [
+      address.line1Ar || address.line1En,
+      address.line2Ar || address.line2En,
+      address.cityAr || address.cityEn,
+      address.stateAr || address.stateEn,
+    ]
+      .map((part) => this.clean(part))
+      .filter(Boolean)
+      .join(' - ');
+  }
+
+  private clean(value: string | null | undefined): string {
+    return (value ?? '').trim();
+  }
+
+  private reorder(array: FormArray): void {
+    array.controls.forEach((control, index) => {
+      control.get('displayOrder')?.setValue(index);
+    });
   }
 }

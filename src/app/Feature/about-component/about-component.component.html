@@ -1,25 +1,31 @@
 <section class="about-section py-5">
-    <div class="container">
+    <div class="container px-3 px-sm-4">
         <div class="text-center mb-5 fade-in-up">
             <h1 class="display-4 fw-bold text-success mb-2">{{ 'aboutTitle' | tr }}</h1>
-            <p class="lead text-muted fst-italic">{{ 'aboutSubtitle' | tr }}</p>
+            <p class="lead text-muted fst-italic">{{ companyPurpose }}</p>
             <div class="d-flex justify-content-center align-items-center gap-2 text-secondary">
                 <i class="bi bi-geo-alt-fill"></i>
-                <span>{{ 'address' | tr }}</span>
+                <span>{{ address || ('address' | tr) }}</span>
             </div>
         </div>
 
         <div class="row g-4 mb-5 align-items-center">
-            <div class="col-lg-6 fade-in-right">
+            <div class="col-12 col-lg-6 fade-in-right">
                 <div class="card card-custom-dark border-0 p-4 h-100">
-                    <h2 class="section-title mb-4">{{ 'aboutWhoTitle' | tr }}</h2>
-                    <p class="about-text">{{ 'aboutWhoText' | tr }}</p>
+                    <div class="company-card-head mb-4">
+                        <img [src]="companyLogoUrl" [alt]="companyName" loading="lazy" (error)="useFallbackLogo($event)" />
+                        <div>
+                            <span>{{ 'aboutWhoTitle' | tr }}</span>
+                            <h2>{{ companyName }}</h2>
+                        </div>
+                    </div>
+                    <p class="about-text">{{ companyWhoWeAre }}</p>
                 </div>
             </div>
 
-            <div class="col-lg-6 fade-in-left">
+            <div class="col-12 col-lg-6 fade-in-left">
                 <div class="row g-3">
-                    <div class="col-md-6">
+                    <div class="col-12 col-md-6">
                         <div class="mission-vision-card vision-card h-100 p-4 rounded-3 text-center">
                             <div class="icon-wrapper mx-auto mb-3">
                                 <i class="bi bi-eye icon-main"></i>
@@ -29,7 +35,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6">
+                    <div class="col-12 col-md-6">
                         <div class="mission-vision-card mission-card h-100 p-4 rounded-3 text-center">
                             <div class="icon-wrapper mx-auto mb-3">
                                 <i class="bi bi-bullseye icon-alt"></i>
@@ -51,37 +57,37 @@
                 <div class="rounded-4 p-5 text-center position-relative overflow-hidden why-section">
                     <h2 class="section-title mb-5 position-relative z-1">{{ 'whyTitle' | tr }}</h2>
                     <div class="row g-4 position-relative z-1">
-                        <div class="col-md-4 col-sm-6">
+                        <div class="col-12 col-sm-6 col-md-4">
                             <div class="feature-item">
                                 <i class="bi bi-lightning-charge-fill text-warning fs-3 mb-2"></i>
                                 <h6 class="fw-bold">{{ 'why1' | tr }}</h6>
                             </div>
                         </div>
-                        <div class="col-md-4 col-sm-6">
+                        <div class="col-12 col-sm-6 col-md-4">
                             <div class="feature-item">
                                 <i class="bi bi-journal-check text-primary fs-3 mb-2"></i>
                                 <h6 class="fw-bold">{{ 'why2' | tr }}</h6>
                             </div>
                         </div>
-                        <div class="col-md-4 col-sm-6">
+                        <div class="col-12 col-sm-6 col-md-4">
                             <div class="feature-item">
                                 <i class="bi bi-flower1 text-success fs-3 mb-2"></i>
                                 <h6 class="fw-bold">{{ 'why3' | tr }}</h6>
                             </div>
                         </div>
-                        <div class="col-md-4 col-sm-6">
+                        <div class="col-12 col-sm-6 col-md-4">
                             <div class="feature-item">
                                 <i class="bi bi-grid-3x3-gap-fill text-info fs-3 mb-2"></i>
                                 <h6 class="fw-bold">{{ 'why4' | tr }}</h6>
                             </div>
                         </div>
-                        <div class="col-md-4 col-sm-6">
+                        <div class="col-12 col-sm-6 col-md-4">
                             <div class="feature-item">
                                 <i class="bi bi-headset text-danger fs-3 mb-2"></i>
                                 <h6 class="fw-bold">{{ 'why5' | tr }}</h6>
                             </div>
                         </div>
-                        <div class="col-md-4 col-sm-6">
+                        <div class="col-12 col-sm-6 col-md-4">
                             <div class="feature-item">
                                 <i class="bi bi-shield-check text-success fs-3 mb-2"></i>
                                 <h6 class="fw-bold">{{ 'why6' | tr }}</h6>
@@ -94,46 +100,79 @@
             </div>
         </div>
 
-        <div class="mb-5 fade-in-up">
-            <div class="text-center mb-4">
-                <h2 class="section-title">{{ 'brochuresTitle' | tr }}</h2>
-                <p class="text-muted">{{ 'brochuresSubtitle' | tr }}</p>
+        <div class="brochures-section fade-in-up" id="brochures">
+            <div class="brochures-heading">
+                <div>
+                    <span class="brochures-kicker">{{ 'productCatalogPdf' | tr }}</span>
+                    <h2 class="section-title">{{ 'brochuresTitle' | tr }}</h2>
+                    <p class="text-muted mb-0">{{ 'brochuresSubtitle' | tr }}</p>
+                </div>
+                <div class="brochures-count" *ngIf="products.length">
+                    <strong>{{ products.length }}</strong>
+                    <span>{{ 'brochureFiles' | tr }}</span>
+                </div>
             </div>
 
-            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4 justify-content-center">
-                <div class="col" *ngFor="let product of products" data-bs-toggle="modal" data-bs-target="#pdfModal"
-                    (click)="openPdf(product.pdfPath)">
-                    <div class="product-item card p-0 h-100 position-relative overflow-hidden">
-                        <div class="product-img-wrapper">
-                            <img [src]="product.image" [alt]="product.name" loading="lazy"
-                                class="img-fluid product-img">
-                            <div class="overlay">
-                                <span class="btn btn-sm btn-light rounded-pill px-3 fw-bold">{{ 'viewCatalog' | tr }}</span>
-                            </div>
+            <div class="brochure-empty" *ngIf="products.length === 0">
+                <i class="bi bi-file-earmark-pdf"></i>
+                <h3>{{ 'brochureEmptyTitle' | tr }}</h3>
+                <p>{{ 'brochureEmptyText' | tr }}</p>
+            </div>
+
+            <div class="brochures-grid" *ngIf="products.length > 0">
+                <article class="brochure-card" *ngFor="let product of products; trackBy: trackByBrochure"
+                    data-bs-toggle="modal" data-bs-target="#pdfModal" (click)="openPdf(product)">
+                    <div class="brochure-media">
+                        <img [src]="product.image" [alt]="product.name" loading="lazy">
+                        <span class="pdf-corner">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                            {{ fileSizeLabel(product.sizeBytes) }}
+                        </span>
+                    </div>
+                    <div class="brochure-body">
+                        <div class="brochure-title-row">
+                            <h3>{{ product.name }}</h3>
+                            <i class="bi bi-arrow-up-left-circle"></i>
                         </div>
-                        <div class="card-body text-center p-3">
-                            <h6 class="card-title fw-bold mb-1">{{ product.name }}</h6>
-                            <small class="text-muted d-block">{{ 'previewDownload' | tr }}</small>
+                        <p>{{ 'previewDownload' | tr }}</p>
+                        <div class="brochure-actions">
+                            <span>
+                                <i class="bi bi-eye"></i>
+                                {{ 'viewCatalog' | tr }}
+                            </span>
+                            <span>
+                                <i class="bi bi-download"></i>
+                                {{ 'downloadPdf' | tr }}
+                            </span>
                         </div>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
 
         <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-xl modal-dialog-centered">
-                <div class="modal-content text-dark">
-                    <div class="modal-header d-flex justify-content-between align-items-center w-100 flex-row">
-                        <h5 class="modal-title fw-bold m-0" id="pdfModalLabel">{{ 'catalogPreview' | tr }}</h5>
-                        <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="Close"
-                            style="margin-right: auto !important; margin-left: 0 !important;"></button>
+            <div class="modal-dialog modal-dialog-centered pdf-modal-dialog">
+                <div class="modal-content pdf-modal">
+                    <div class="modal-header pdf-modal-header">
+                        <div>
+                            <span>{{ 'catalogPreview' | tr }}</span>
+                            <h5 class="modal-title" id="pdfModalLabel">{{ currentPdfName || ('productCatalogPdf' | tr) }}</h5>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white m-0" data-bs-dismiss="modal"
+                            [attr.aria-label]="'closeAria' | tr"></button>
                     </div>
-                    <div class="modal-body p-0">
-                        <iframe *ngIf="currentPdfUrl" [src]="currentPdfUrl" title="Product Catalog PDF"
+                    <div class="modal-body pdf-modal-body">
+                        <div class="loading-state py-5" *ngIf="currentPdfLoading">{{ 'loading' | tr }}</div>
+                        <div class="pdf-error-state" *ngIf="!currentPdfLoading && currentPdfError">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            <h3>{{ 'brochurePreviewErrorTitle' | tr }}</h3>
+                            <p>{{ 'brochurePreviewErrorText' | tr }}</p>
+                        </div>
+                        <iframe *ngIf="currentPdfUrl" [src]="currentPdfUrl" [attr.title]="'productCatalogPdf' | tr"
                             class="pdf-frame"></iframe>
                     </div>
-                    <div class="modal-footer justify-content-center">
-                        <a [href]="currentPdfPath" download class="btn btn-success px-4 fw-bold">
+                    <div class="modal-footer pdf-modal-footer">
+                        <a *ngIf="currentPdfPath" [href]="currentPdfPath" download class="btn btn-success px-4 fw-bold">
                             <i class="bi bi-download me-2"></i>{{ 'downloadPdf' | tr }}
                         </a>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ 'close' | tr }}</button>
@@ -143,7 +182,7 @@
         </div>
 
         <div class="row g-4 mb-5">
-            <div class="col-lg-6 order-lg-2">
+            <div class="col-12 col-lg-6 order-lg-2">
                 <h2 class="section-title mb-4">{{ 'usageTitle' | tr }}</h2>
                 <div class="row g-3">
                     <div class="col-sm-6">
@@ -173,7 +212,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-6 order-lg-1">
+            <div class="col-12 col-lg-6 order-lg-1">
                 <div class="quality-box p-4 rounded-4 text-white h-100 position-relative overflow-hidden">
                     <h2 class="section-title text-white mb-4">{{ 'qualityTitle' | tr }}</h2>
                     <ul class="list-unstyled quality-list">
@@ -198,25 +237,33 @@
             </div>
         </div>
 
-        <div class="contact-strip rounded-4 p-4 text-center text-white fade-in-up">
-            <h3 class="mb-4">{{ 'contactTitle' | tr }}</h3>
-            <div class="row g-4 justify-content-center">
-                <div class="col-md-3 col-6">
-                    <i class="bi bi-geo-alt fs-4 d-block mb-2"></i>
-                    <small>{{ 'address' | tr }}</small>
+        <div class="contact-strip text-white fade-in-up">
+            <h3 class="contact-strip__title">{{ 'contactTitle' | tr }}</h3>
+            <div class="contact-strip__grid">
+                <div class="contact-method contact-method--address">
+                    <span class="contact-method__icon">
+                        <i class="bi bi-geo-alt"></i>
+                    </span>
+                    <span class="contact-method__value">{{ address || ('address' | tr) }}</span>
                 </div>
-                <div class="col-md-3 col-6">
-                    <i class="bi bi-telephone fs-4 d-block mb-2"></i>
-                    <small dir="ltr">+201066670226</small>
+                <a class="contact-method" [href]="'tel:' + primaryPhone">
+                    <span class="contact-method__icon">
+                        <i class="bi bi-telephone"></i>
+                    </span>
+                    <span class="contact-method__value" dir="ltr">{{ primaryPhone }}</span>
+                </a>
+                <div class="contact-method" *ngIf="secondaryPhones">
+                    <span class="contact-method__icon">
+                        <i class="bi bi-telephone-plus"></i>
+                    </span>
+                    <span class="contact-method__value" dir="ltr">{{ secondaryPhones }}</span>
                 </div>
-                <div class="col-md-3 col-6">
-                    <i class="bi bi-telephone fs-4 d-block mb-2"></i>
-                    <small dir="ltr">0225758240 - 0225758241</small>
-                </div>
-                <div class="col-md-3 col-6">
-                    <i class="bi bi-envelope fs-4 d-block mb-2"></i>
-                    <small>zaytona&#64;zaytona.info</small>
-                </div>
+                <a class="contact-method" [href]="'mailto:' + email">
+                    <span class="contact-method__icon">
+                        <i class="bi bi-envelope"></i>
+                    </span>
+                    <span class="contact-method__value" dir="ltr">{{ email }}</span>
+                </a>
             </div>
         </div>
     </div>

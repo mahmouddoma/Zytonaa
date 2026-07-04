@@ -41,7 +41,7 @@ textarea {
 
 .content-grid {
   display: grid;
-  grid-template-columns: 420px minmax(0, 1fr);
+  grid-template-columns: minmax(min(100%, 320px), 420px) minmax(0, 1fr);
   gap: 18px;
 }
 
@@ -69,6 +69,7 @@ textarea {
 .record-actions {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 button {
@@ -128,5 +129,22 @@ button.danger {
   .page-header {
     grid-template-columns: 1fr;
     display: grid;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .page-header h2 {
+    font-size: 1.35rem;
+  }
+
+  .editor-form,
+  .record,
+  .empty-state {
+    border-radius: 10px;
+  }
+
+  .form-actions button,
+  .record-actions button {
+    flex: 1 1 100%;
   }
 }

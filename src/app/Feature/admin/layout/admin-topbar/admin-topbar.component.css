@@ -1,0 +1,179 @@
+.admin-topbar {
+  min-height: 76px;
+  padding: 14px clamp(16px, 2.2vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: color-mix(in srgb, var(--zy-bg) 86%, transparent);
+  border-bottom: 1px solid var(--zy-border);
+  backdrop-filter: blur(14px);
+}
+
+.topbar-title-group,
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar-title-group {
+  flex: 1 1 auto;
+}
+
+.topbar-actions {
+  flex: 0 0 auto;
+}
+
+.title-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.breadcrumb-label {
+  display: block;
+  color: var(--admin-muted-strong, var(--zy-muted));
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 2px 0 0;
+  color: var(--zy-heading);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-btn,
+.action-btn,
+.user-btn {
+  border: 1px solid var(--zy-border);
+  font: inherit;
+  cursor: pointer;
+  min-height: 40px;
+  border-radius: 8px;
+  color: var(--zy-heading);
+  background: var(--zy-surface);
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.icon-btn {
+  width: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.menu-btn {
+  display: none;
+}
+
+.action-btn,
+.user-btn {
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.action-btn:hover,
+.user-btn:hover,
+.icon-btn:hover {
+  background: var(--zy-surface-soft);
+  border-color: color-mix(in srgb, var(--zy-primary) 42%, var(--zy-border));
+}
+
+.user-btn {
+  max-width: 260px;
+}
+
+.user-copy {
+  display: grid;
+  text-align: start;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.user-copy strong,
+.user-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-copy strong {
+  font-size: 13px;
+}
+
+.user-copy small {
+  color: var(--admin-muted-strong, var(--zy-muted));
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:host-context(body.theme-light) .admin-topbar {
+  background: color-mix(in srgb, #f8fbf7 90%, transparent);
+}
+
+@media (max-width: 1199.98px) {
+  .menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .admin-topbar {
+    min-height: 64px;
+    padding-inline: 12px;
+  }
+
+  .topbar-actions {
+    gap: 8px;
+  }
+
+  .action-btn span,
+  .user-copy {
+    display: none;
+  }
+
+  .action-btn,
+  .user-btn {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  h1 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .admin-topbar {
+    gap: 8px;
+  }
+
+  .topbar-title-group,
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .icon-btn,
+  .action-btn,
+  .user-btn {
+    width: 38px;
+    min-height: 38px;
+  }
+}

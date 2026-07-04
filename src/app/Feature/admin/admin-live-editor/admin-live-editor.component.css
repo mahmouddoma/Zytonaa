@@ -23,7 +23,7 @@
 .route-picker {
   display: grid;
   gap: 6px;
-  min-width: 220px;
+  min-width: min(100%, 220px);
 }
 
 .route-picker label,
@@ -44,13 +44,18 @@ textarea {
   color: var(--zy-input-text);
 }
 
+input[readonly] {
+  direction: ltr;
+  text-align: left;
+}
+
 textarea {
   resize: vertical;
 }
 
 .editor-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-columns: minmax(0, 1fr) minmax(min(100%, 280px), 360px);
   gap: 16px;
   min-height: calc(100vh - 210px);
 }
@@ -67,7 +72,7 @@ textarea {
 .preview-frame {
   width: 100%;
   height: calc(100vh - 220px);
-  min-height: 650px;
+  min-height: clamp(420px, 64vh, 650px);
   border: 0;
   background: #0f1412;
 }
@@ -156,6 +161,7 @@ textarea {
 .item-actions {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .item-actions button,
@@ -180,5 +186,23 @@ textarea {
 
   .preview-frame {
     height: 70vh;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .live-toolbar h2 {
+    font-size: 1.35rem;
+  }
+
+  .preview-frame {
+    min-height: 360px;
+  }
+
+  .panel-section {
+    padding: 14px;
+  }
+
+  .item-actions button {
+    flex: 1 1 100%;
   }
 }

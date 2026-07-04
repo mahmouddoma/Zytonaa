@@ -1,0 +1,243 @@
+.translations-container {
+  direction: ltr;
+  color: var(--zy-text, #25332b);
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  margin: 0 0 6px;
+  color: var(--zy-heading, #193324);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.page-subtitle {
+  margin: 0;
+  color: var(--zy-muted, #66756d);
+  font-size: 14px;
+}
+
+.toolbar,
+.actions,
+.form-actions,
+.pagination {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.toolbar input {
+  min-width: min(100%, 220px);
+  border: 1px solid var(--zy-border, #dde5df);
+  border-radius: 8px;
+  background: var(--zy-input-bg, #fff);
+  color: var(--zy-input-text, #25332b);
+  padding: 10px 12px;
+  outline: 0;
+}
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.translation-form,
+.translations-panel {
+  border: 1px solid var(--zy-border, #dde5df);
+  border-radius: 8px;
+  background: var(--zy-surface, #fff);
+}
+
+.translation-form {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.translation-form h3 {
+  margin: 0 0 4px;
+  color: var(--zy-heading, #193324);
+  font-size: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.form-field span {
+  color: var(--zy-heading, #193324);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--zy-border, #dde5df);
+  border-radius: 8px;
+  background: var(--zy-input-bg, #fff);
+  color: var(--zy-input-text, #25332b);
+  font: inherit;
+  padding: 11px 12px;
+  outline: 0;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.toolbar input:focus {
+  border-color: var(--zy-primary, #2ea35f);
+  box-shadow: 0 0 0 3px rgba(46, 163, 95, 0.15);
+}
+
+.translations-panel {
+  overflow: hidden;
+}
+
+.translations-table-wrap {
+  overflow-x: auto;
+}
+
+.translations-table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+}
+
+.translations-table th,
+.translations-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--zy-border, #dde5df);
+  vertical-align: top;
+}
+
+.translations-table th {
+  background: var(--zy-surface-2, #f7faf8);
+  color: var(--zy-muted, #66756d);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.translations-table td {
+  color: var(--zy-text, #25332b);
+  font-size: 14px;
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+
+.secondary-btn,
+.save-btn,
+.edit-btn,
+.delete-btn,
+.pagination button {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.secondary-btn,
+.pagination button {
+  background: var(--zy-surface-2, #eef5f0);
+  color: var(--zy-heading, #193324);
+  padding: 10px 14px;
+}
+
+.save-btn,
+.edit-btn {
+  background: var(--zy-primary, #2ea35f);
+  color: #fff;
+  padding: 10px 14px;
+}
+
+.delete-btn {
+  background: var(--zy-danger, #c0392b);
+  color: #fff;
+  padding: 10px 14px;
+}
+
+.form-actions {
+  justify-content: flex-end;
+}
+
+.pagination {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.pagination button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.alert,
+.loading,
+.empty-state {
+  padding: 14px;
+  font-weight: 700;
+}
+
+.alert {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.alert.error {
+  background: rgba(192, 57, 43, 0.12);
+  color: var(--zy-danger, #c0392b);
+}
+
+.alert.success {
+  background: rgba(46, 163, 95, 0.12);
+  color: var(--zy-primary, #2ea35f);
+}
+
+.loading,
+.empty-state {
+  color: var(--zy-muted, #66756d);
+}
+
+@media (max-width: 1080px) {
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .toolbar,
+  .toolbar input,
+  .form-actions,
+  .save-btn,
+  .secondary-btn {
+    width: 100%;
+  }
+
+  .form-actions {
+    justify-content: stretch;
+  }
+
+  .pagination button,
+  .pagination span {
+    width: 100%;
+    text-align: center;
+  }
+}

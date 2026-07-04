@@ -1,6 +1,6 @@
-<div class="container container-narrow">
-    <section class="hero mb-5">
-        <div class="hero-content text-white">
+<div class="container container-narrow mt-3 px-3 px-sm-4">
+    <section class="hero mb-5 justify-content-center justify-content-lg-start text-center text-lg-start">
+        <div class="hero-content text-white mx-auto mx-lg-0">
             <span class="badge badge-accent mb-3 d-inline-block">{{ 'homeBadge' | tr }}</span>
 
             <h1 class="fw-bold mb-3 mb-md-4 hero-title">
@@ -11,7 +11,7 @@
                 {{ 'homeHeroSubtitle' | tr }}
             </p>
 
-            <div class="d-flex flex-column flex-sm-row gap-3 gap-md-3 hero-actions">
+            <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 gap-md-3 hero-actions">
                 <a routerLink="/products" class="btn btn-brand btn-lg px-4 py-3">
                     <i class="bi bi-box-seam me-2"></i>{{ 'browseProducts' | tr }}
                 </a>
@@ -24,24 +24,51 @@
 
     <section class="categories-section my-5">
         <div class="row g-4 align-items-center">
-            <div class="col-lg-5 order-lg-last">
+            <div class="col-12 col-lg-5 order-lg-last text-center text-lg-start">
                 <h2 class="section-title mb-4">{{ 'homeIntroTitle' | tr }}</h2>
                 <p class="lead-muted mb-4">{{ 'homeIntroP1' | tr }}</p>
                 <p class="lead-muted">{{ 'homeIntroP2' | tr }}</p>
             </div>
 
-            <div class="col-lg-7 order-lg-first">
+            <div class="col-12 col-lg-7 order-lg-first">
                 <div class="bento-grid">
-                    <a routerLink="/products" class="bento-item" [class.wide]="cat.size === 'large'"
-                        *ngFor="let cat of categories">
+                    <button type="button" class="bento-item" [class.wide]="cat.size === 'large'"
+                        *ngFor="let cat of categories" data-bs-toggle="modal"
+                        data-bs-target="#categoryDetailsModal" (click)="openCategoryDetails(cat)">
                         <div class="bento-bg" [style.background-image]="'url(' + cat.img + ')'"></div>
                         <div class="bento-overlay"></div>
                         <h3 class="bento-title">{{ cat.name }}</h3>
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
     </section>
+
+    <div class="modal fade" id="categoryDetailsModal" tabindex="-1" aria-labelledby="categoryDetailsModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-white border-secondary">
+                <div class="modal-header border-secondary d-flex justify-content-between align-items-center w-100 flex-row">
+                    <h5 class="modal-title fw-bold m-0" id="categoryDetailsModalLabel">{{ selectedCategory?.name }}</h5>
+                    <button type="button" class="btn-close btn-close-white m-0" data-bs-dismiss="modal"
+                        [attr.aria-label]="'closeAria' | tr"
+                        style="margin-right: auto !important; margin-left: 0 !important;"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="loading-state py-4" *ngIf="categoryDetailsLoading">{{ 'loading' | tr }}</div>
+                    <div *ngIf="!categoryDetailsLoading">
+                        <div class="category-modal-image mb-3" *ngIf="selectedCategory?.img">
+                            <img [src]="selectedCategory?.img" [alt]="selectedCategory?.name">
+                        </div>
+                        <h4 class="text-success fw-bold mb-3">{{ selectedCategory?.name }}</h4>
+                        <a routerLink="/products" data-bs-dismiss="modal" class="btn btn-brand w-100">
+                            <i class="bi bi-box-seam me-2"></i>{{ 'browseProducts' | tr }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <section class="my-5 services-section">
         <h2 class="section-title text-center">{{ 'servicesTitle' | tr }}</h2>
@@ -113,31 +140,29 @@
     </section>
 
     <section class="my-5 py-5 cta-section">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="cta-card sales-card">
-                        <div class="cta-content">
-                            <div class="icon-wrapper mb-3"><i class="bi bi-bag-check-fill"></i></div>
-                            <h3 class="cta-title">{{ 'ctaSalesTitle' | tr }}</h3>
-                            <p class="cta-desc">{{ 'ctaSalesDesc' | tr }}</p>
-                            <a routerLink="/products" class="btn btn-primary cta-btn">
-                                {{ 'browseProducts' | tr }} <i class="bi bi-arrow-left ms-2"></i>
-                            </a>
-                        </div>
+        <div class="row g-4 cta-grid">
+            <div class="col-12 col-md-6">
+                <div class="cta-card sales-card">
+                    <div class="cta-content">
+                        <div class="icon-wrapper mb-3"><i class="bi bi-bag-check-fill"></i></div>
+                        <h3 class="cta-title">{{ 'ctaSalesTitle' | tr }}</h3>
+                        <p class="cta-desc">{{ 'ctaSalesDesc' | tr }}</p>
+                        <a routerLink="/products" class="btn btn-primary cta-btn">
+                            {{ 'browseProducts' | tr }} <i class="bi bi-arrow-left ms-2"></i>
+                        </a>
                     </div>
                 </div>
+            </div>
 
-                <div class="col-md-6">
-                    <div class="cta-card support-card">
-                        <div class="cta-content">
-                            <div class="icon-wrapper mb-3"><i class="bi bi-headset"></i></div>
-                            <h3 class="cta-title">{{ 'ctaSupportTitle' | tr }}</h3>
-                            <p class="cta-desc">{{ 'ctaSupportDesc' | tr }}</p>
-                            <a routerLink="/contact" class="btn btn-outline-light cta-btn glass-btn">
-                                {{ 'contact' | tr }} <i class="bi bi-whatsapp ms-2"></i>
-                            </a>
-                        </div>
+            <div class="col-12 col-md-6">
+                <div class="cta-card support-card">
+                    <div class="cta-content">
+                        <div class="icon-wrapper mb-3"><i class="bi bi-headset"></i></div>
+                        <h3 class="cta-title">{{ 'ctaSupportTitle' | tr }}</h3>
+                        <p class="cta-desc">{{ 'ctaSupportDesc' | tr }}</p>
+                        <a routerLink="/contact" class="btn btn-outline-light cta-btn glass-btn">
+                            {{ 'contact' | tr }} <i class="bi bi-whatsapp ms-2"></i>
+                        </a>
                     </div>
                 </div>
             </div>

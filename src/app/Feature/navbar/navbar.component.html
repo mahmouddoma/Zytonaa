@@ -2,13 +2,14 @@
     [attr.dir]="languageService.language === 'ar' ? 'rtl' : 'ltr'"
     [class.nav-rtl]="languageService.language === 'ar'"
     [class.nav-ltr]="languageService.language === 'en'">
-    <div class="container container-narrow">
-        <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
-            <img src="assets/images/profilePic.png" width="34" height="34" alt="Zytonaa">
-            <strong>زيتونة</strong>
+    <div class="container container-narrow nav-inner">
+        <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/" (click)="closeMenu()">
+            <img [src]="logoUrl" width="34" height="34" [alt]="companyName" (error)="useFallbackLogo()">
+            <strong>{{ companyName }}</strong>
         </a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navZy">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navZy"
+            aria-controls="navZy" aria-expanded="false">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -16,16 +17,20 @@
             <ul class="navbar-nav main-nav gap-lg-2">
                 <li class="nav-item">
                     <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"
+                        (click)="closeMenu()"
                         class="nav-link">{{ t('home') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a routerLink="/about" routerLinkActive="active" class="nav-link">{{ t('about') }}</a>
+                    <a routerLink="/about" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('about') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a routerLink="/products" routerLinkActive="active" class="nav-link">{{ t('products') }}</a>
+                    <a routerLink="/products" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('products') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a routerLink="/contact" routerLinkActive="active" class="nav-link">{{ t('contact') }}</a>
+                    <a routerLink="/news" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('news') }}</a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="/contact" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('contact') }}</a>
                 </li>
             </ul>
 
@@ -43,14 +48,14 @@
                     </button>
                 </div>
 
-                <a href="https://wa.me/966XXXXXXXXX" target="_blank"
+                <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"
                     class="btn btn-sm btn-whatsapp d-flex align-items-center gap-2">
                     {{ t('orderNow') }}
                     <i class="bi bi-whatsapp"></i>
                 </a>
 
                 <a routerLink="/admin/login" routerLinkActive="active-admin"
-                    class="btn btn-sm btn-admin-login d-flex align-items-center gap-2">
+                    class="btn btn-sm btn-admin-login d-flex align-items-center gap-2" (click)="closeMenu()">
                     {{ t('login') }}
                     <i class="bi bi-person-lock"></i>
                 </a>

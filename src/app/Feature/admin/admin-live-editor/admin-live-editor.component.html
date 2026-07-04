@@ -1,15 +1,15 @@
-<div class="live-editor-shell" dir="ltr">
-  <div class="live-toolbar">
+<div class="live-editor-shell container-fluid px-0" [attr.dir]="languageService.language === 'ar' ? 'rtl' : 'ltr'">
+  <div class="live-toolbar d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center justify-content-between gap-3 mb-3">
     <div>
-      <h2>Live Editor</h2>
-      <p>Open a page, click text or an image, edit it, then save.</p>
+      <h2>{{ 'adminLiveEditor' | tr }}</h2>
+      <p>{{ 'adminLiveEditorHint' | tr }}</p>
     </div>
 
     <div class="route-picker">
-      <label for="route">Page</label>
+      <label for="route">{{ 'adminPageLabel' | tr }}</label>
       <select id="route" [(ngModel)]="selectedRoute" (change)="changeRoute()">
         <option *ngFor="let route of routes" [value]="route.path">
-          {{ route.label }}
+          {{ route.labelKey | tr }}
         </option>
       </select>
     </div>
@@ -21,77 +21,77 @@
         #previewFrame
         class="preview-frame"
         [src]="safePreviewUrl"
-        title="Portfolio preview"
+        [attr.title]="'adminPreviewTitle' | tr"
         (load)="onFrameLoad()"
       ></iframe>
     </section>
 
     <aside class="side-panel">
       <div class="panel-section">
-        <h3>Selected Element</h3>
+        <h3>{{ 'adminSelectedElement' | tr }}</h3>
 
         <div class="empty-state" *ngIf="!selected">
-          Click any editable text or image inside the preview.
+          {{ 'adminSelectElementHint' | tr }}
         </div>
 
         <form *ngIf="selected" class="edit-form" (ngSubmit)="saveSelected()">
           <label>
-            Label
+            {{ 'adminLabel' | tr }}
             <input type="text" [(ngModel)]="selected.label" name="label" />
           </label>
 
           <label>
-            Selector
+            {{ 'adminSelector' | tr }}
             <input type="text" [(ngModel)]="selected.selector" name="selector" readonly />
           </label>
 
           <label>
-            Type
+            {{ 'adminType' | tr }}
             <select [(ngModel)]="selected.type" name="type">
-              <option value="text">Text</option>
-              <option value="image">Image</option>
+              <option value="text">{{ 'adminText' | tr }}</option>
+              <option value="image">{{ 'adminImage' | tr }}</option>
             </select>
           </label>
 
           <label *ngIf="selected.type === 'text'">
-            Content
+            {{ 'adminContent' | tr }}
             <textarea rows="6" [(ngModel)]="selected.value" name="value"></textarea>
           </label>
 
           <label *ngIf="selected.type === 'image'">
-            Image URL
+            {{ 'adminExistingLogoUrl' | tr }}
             <input type="text" [(ngModel)]="selected.value" name="imageValue" />
           </label>
 
           <label *ngIf="selected.type === 'image'">
-            Upload Image
+            {{ 'adminImage' | tr }}
             <input type="file" accept="image/*" (change)="onImageSelect($event)" />
           </label>
 
-          <button type="submit" class="primary-btn">Save Change</button>
+          <button type="submit" class="primary-btn">{{ 'adminSaveEdit' | tr }}</button>
           <span class="status" *ngIf="statusMessage">{{ statusMessage }}</span>
         </form>
       </div>
 
       <div class="panel-section">
         <div class="section-heading">
-          <h3>Saved Changes</h3>
+          <h3>{{ 'adminSavedEdits' | tr }}</h3>
           <button type="button" class="danger-link" (click)="clearRoute()" *ngIf="routeEdits.length">
-            Clear Page
+            {{ 'adminClearPage' | tr }}
           </button>
         </div>
 
-        <div class="empty-state" *ngIf="!routeEdits.length">No edits saved for this page.</div>
+        <div class="empty-state" *ngIf="!routeEdits.length">{{ 'adminNoSavedEdits' | tr }}</div>
 
         <div class="edit-list">
           <article class="edit-item" *ngFor="let edit of routeEdits">
             <div>
               <strong>{{ edit.label }}</strong>
-              <span>{{ edit.type }} · {{ edit.updatedAt | date : "short" }}</span>
+              <span>{{ typeLabel(edit.type) }} · {{ edit.updatedAt | date : "short" }}</span>
             </div>
             <div class="item-actions">
-              <button type="button" (click)="editRecord(edit)">Edit</button>
-              <button type="button" class="danger" (click)="deleteRecord(edit)">Delete</button>
+              <button type="button" (click)="editRecord(edit)">{{ 'edit' | tr }}</button>
+              <button type="button" class="danger" (click)="deleteRecord(edit)">{{ 'delete' | tr }}</button>
             </div>
           </article>
         </div>

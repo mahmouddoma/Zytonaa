@@ -1,0 +1,63 @@
+<app-navbar></app-navbar>
+
+<main class="app-main">
+  <router-outlet></router-outlet>
+</main>
+
+<app-footer></app-footer>
+
+<div class="floating-actions">
+  <div class="social-menu" [class.show]="showSocialMenu">
+    <a
+      [href]="info?.facebookUrl || 'https://www.facebook.com/zaytonafert'"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="social-btn facebook"
+      [attr.title]="'facebook' | tr"
+    >
+      <i class="bi bi-facebook"></i>
+    </a>
+    <a
+      *ngIf="info?.linkedInUrl"
+      [href]="info?.linkedInUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="social-btn facebook"
+      [attr.title]="'linkedIn' | tr"
+    >
+      <i class="bi bi-linkedin"></i>
+    </a>
+    <a
+      [href]="info?.instagramUrl || 'https://www.instagram.com/zaytona.fert/'"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="social-btn instagram"
+      [attr.title]="'instagram' | tr"
+    >
+      <i class="bi bi-instagram"></i>
+    </a>
+  </div>
+
+  <button
+    class="fab-btn social-toggle-btn"
+    type="button"
+    (click)="toggleSocialMenu()"
+    [attr.aria-label]="'share' | tr"
+  >
+    <i
+      class="bi"
+      [class.bi-share-fill]="!showSocialMenu"
+      [class.bi-x-lg]="showSocialMenu"
+    ></i>
+  </button>
+
+  <button
+    class="fab-btn back-to-top-btn"
+    type="button"
+    [class.show]="showBackToTop"
+    (click)="scrollToTop()"
+    [attr.aria-label]="'backToTop' | tr"
+  >
+    <i class="bi bi-arrow-up"></i>
+  </button>
+</div>

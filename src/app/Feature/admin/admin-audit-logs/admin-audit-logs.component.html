@@ -1,0 +1,96 @@
+<div class="audit-container container-fluid px-0">
+  <div class="header-row d-flex flex-column flex-lg-row align-items-stretch align-items-lg-start justify-content-between gap-3 mb-4">
+    <div>
+      <h2 class="page-title">{{ 'adminAuditLogs' | tr }}</h2>
+      <p class="page-subtitle">{{ 'adminAuditSubtitle' | tr }}</p>
+    </div>
+
+    <div class="toolbar">
+      <input
+        type="text"
+        [(ngModel)]="actionFilter"
+        [placeholder]="'adminAuditSearchAction' | tr"
+        (keyup.enter)="applyFilter()"
+      />
+      <input
+        type="text"
+        [(ngModel)]="entityFilter"
+        [placeholder]="'adminAuditSearchModule' | tr"
+        (keyup.enter)="applyFilter()"
+      />
+      <button type="button" class="secondary-btn" (click)="applyFilter()">{{ 'filter' | tr }}</button>
+      <button type="button" class="secondary-btn" (click)="clearFilters()">{{ 'clear' | tr }}</button>
+      <button type="button" class="secondary-btn" (click)="loadLogs()">{{ 'refresh' | tr }}</button>
+    </div>
+  </div>
+
+  <div class="alert error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="audit-panel">
+    <div class="loading" *ngIf="isLoading">{{ 'loading' | tr }}</div>
+
+    <div class="table-responsive table-shell" *ngIf="!isLoading && logs.length">
+      <table class="audit-table table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>{{ 'date' | tr }}</th>
+            <th>{{ 'adminAuditEvent' | tr }}</th>
+            <th>{{ 'adminAuditModule' | tr }}</th>
+            <th>{{ 'adminAuditResult' | tr }}</th>
+            <th>{{ 'adminIp' | tr }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let log of logs">
+            <td class="date-cell">{{ log.log.createdAtUtc | date : "medium" }}</td>
+            <td class="event-cell">
+              <strong>{{ log.title }}</strong>
+              <span>{{ log.description }}</span>
+            </td>
+            <td><span class="module-pill">{{ log.module }}</span></td>
+            <td>
+              <span class="result-badge" [ngClass]="log.resultClass">
+                {{ log.result }}
+              </span>
+            </td>
+            <td>{{ log.ipAddress }}</td>
+            <td>
+              <button type="button" class="view-btn" (click)="openLog(log)">{{ 'view' | tr }}</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" *ngIf="!isLoading && !logs.length">
+      {{ 'adminNoAuditLogs' | tr }}
+    </div>
+  </div>
+
+  <div class="pagination" *ngIf="totalCount > pageSize">
+    <button type="button" (click)="goToPage(page - 1)" [disabled]="page === 1">{{ 'previous' | tr }}</button>
+    <span>{{ 'page' | tr }} {{ page }} {{ 'of' | tr }} {{ totalPages }}</span>
+    <button type="button" (click)="goToPage(page + 1)" [disabled]="page === totalPages">{{ 'next' | tr }}</button>
+  </div>
+
+  <div class="modal-overlay" *ngIf="selectedLog" (click)="closeLog()">
+    <article class="audit-modal" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <div>
+          <h3>{{ selectedLog.title }}</h3>
+          <span>{{ selectedLog.log.createdAtUtc | date : "medium" }}</span>
+          <p>{{ selectedLog.description }}</p>
+        </div>
+        <button type="button" class="icon-btn" (click)="closeLog()" [attr.aria-label]="'closeAria' | tr">x</button>
+      </header>
+
+      <dl class="audit-meta">
+        <div *ngFor="let item of selectedLog.details">
+          <dt>{{ item.label }}</dt>
+          <dd>{{ item.value }}</dd>
+        </div>
+      </dl>
+    </article>
+  </div>
+</div>

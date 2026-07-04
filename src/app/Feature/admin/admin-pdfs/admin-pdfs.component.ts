@@ -3,11 +3,15 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PdfService } from '../../../shared/services/pdf/pdf.service';
 import { PdfFile } from '../../../shared/models/admin/admin.models';
+import { LanguageService } from '../../../shared/services/language/language.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { isAllowedPdfFile } from '../../../shared/utils/file-validation';
+import { logError } from '../../../shared/utils/logger';
 
 @Component({
   selector: 'app-admin-pdfs',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-pdfs.component.html',
   styleUrl: './admin-pdfs.component.css',
 })
@@ -19,31 +23,48 @@ export class AdminPdfsComponent implements OnInit {
 
   formData: PdfFile = {
     name: '',
+    nameEn: '',
     path: '',
+    displayOrder: 0,
+    isActive: true,
   };
 
   selectedFile: File | null = null;
 
-  constructor(private pdfService: PdfService) {}
+  constructor(
+    private pdfService: PdfService,
+    private languageService: LanguageService
+  ) {}
+
+  t(key: string): string {
+    return this.languageService.t(key);
+  }
 
   ngOnInit(): void {
     this.loadPdfs();
   }
 
   loadPdfs(): void {
-    this.pdfService.getPdfs().subscribe({
-      next: (pdfs) => {
-        this.pdfFiles = pdfs;
+    this.pdfService.getAdminPdfs().subscribe({
+      next: (result) => {
+        this.pdfFiles = result.items;
       },
       error: (err) => {
-        console.error('Error fetching pdfs:', err);
+        logError('Error fetching pdfs:', err);
       },
     });
   }
 
   openAddModal(): void {
     this.editMode = false;
-    this.formData = { name: '', path: '' };
+    this.formData = {
+      name: '',
+      nameEn: '',
+      path: '',
+      displayOrder: this.pdfFiles.length,
+      isActive: true,
+    };
+    this.selectedFile = null;
     this.showModal = true;
   }
 
@@ -51,6 +72,7 @@ export class AdminPdfsComponent implements OnInit {
     this.editMode = true;
     this.selectedPdf = pdf;
     this.formData = { ...pdf };
+    this.selectedFile = null;
     this.showModal = true;
   }
 
@@ -58,11 +80,12 @@ export class AdminPdfsComponent implements OnInit {
     this.showModal = false;
     this.editMode = false;
     this.selectedPdf = null;
+    this.selectedFile = null;
   }
 
   onFileSelect(event: any): void {
     const file = event.target.files[0];
-    if (file && file.type === 'application/pdf') {
+    if (file && isAllowedPdfFile(file)) {
       this.selectedFile = file;
       const reader = new FileReader();
       reader.onload = (e: any) => {
@@ -70,18 +93,27 @@ export class AdminPdfsComponent implements OnInit {
       };
       reader.readAsDataURL(file);
     } else {
-      alert('الرجاء اختيار ملف PDF فقط');
+      this.selectedFile = null;
+      this.formData.path = this.editMode ? this.formData.path : '';
+      alert(this.t('adminPdfOnly'));
     }
   }
 
   savePdf(): void {
-    if (!this.formData.name || (!this.selectedFile && !this.editMode)) {
-      alert('الرجاء ملء جميع الحقول واختيار ملف PDF');
+    const nameAr = (this.formData.nameAr || this.formData.name || '').trim();
+    const nameEn = (this.formData.nameEn || '').trim();
+
+    if (!nameAr || (!this.selectedFile && !this.editMode)) {
+      alert(this.t('adminRequiredPdf'));
       return;
     }
 
     const formData = new FormData();
-    formData.append('Name', this.formData.name);
+    formData.append('Name', nameAr);
+    formData.append('NameAr', nameAr);
+    formData.append('NameEn', nameEn);
+    formData.append('DisplayOrder', String(this.formData.displayOrder ?? 0));
+    formData.append('IsActive', String(this.formData.isActive ?? true));
     if (this.selectedFile) {
       formData.append('File', this.selectedFile);
     }
@@ -93,8 +125,8 @@ export class AdminPdfsComponent implements OnInit {
           this.closeModal();
         },
         error: (err) => {
-          console.error('Error updating pdf', err);
-          alert('حدث خطأ أثناء تحديث ملف PDF');
+          logError('Error updating pdf', err);
+          alert(this.t('adminPdfUpdateError'));
         },
       });
     } else {
@@ -104,23 +136,23 @@ export class AdminPdfsComponent implements OnInit {
           this.closeModal();
         },
         error: (err) => {
-          console.error('Error creating pdf', err);
-          alert('حدث خطأ أثناء إضافة ملف PDF');
+          logError('Error creating pdf', err);
+          alert(this.t('adminPdfCreateError'));
         },
       });
     }
   }
 
   deletePdf(pdf: PdfFile): void {
-    if (confirm(`هل أنت متأكد من حذف ملف "${pdf.name}"؟`)) {
+    if (confirm(this.t('adminDeletePdfConfirm').replace('{name}', pdf.name))) {
       if (pdf.id) {
         this.pdfService.deletePdf(pdf.id).subscribe({
           next: () => {
             this.loadPdfs();
           },
           error: (err) => {
-            console.error('Error deleting pdf', err);
-            alert('حدث خطأ أثناء حذف ملف PDF');
+            logError('Error deleting pdf', err);
+            alert(this.t('adminPdfDeleteError'));
           },
         });
       }

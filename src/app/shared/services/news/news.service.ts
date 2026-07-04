@@ -1,146 +1,116 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, from, of } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { NewsArticle } from '../../models/admin/admin.models';
+import { NewsAdminDto, NewsArticle, PagedResult } from '../../models/admin/admin.models';
+import { toBackendAssetUrl } from '../../utils/api-url';
+import { LanguageService } from '../language/language.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class NewsService {
-  private readonly STORAGE_KEY = 'zytonaa_news';
   private http = inject(HttpClient);
+  private languageService = inject(LanguageService);
 
   getNews(): Observable<NewsArticle[]> {
-    return of(this.readNews());
-  }
-
-  createNews(formData: FormData): Observable<any> {
-    return from(
-      this.articleFromFormData(formData).then((article) => {
-        const news = this.readNews();
-        article.id = this.nextId();
-        article.publishDate = new Date();
-        news.push(article);
-        this.saveNews(news);
-        return article;
+    return this.http
+      .get<any[]>(`${environment.apiUrl}/news`, {
+        params: { lang: this.languageService.language },
       })
-    );
+      .pipe(map((items) => items.map((item) => this.normalizeArticle(item))));
   }
 
-  getNewsById(id: any): Observable<any> {
-    return of(this.readNews().find((article) => article.id == id));
-  }
-
-  updateNews(id: any, formData: FormData): Observable<any> {
-    return from(
-      this.articleFromFormData(
-        formData,
-        this.readNews().find((article) => article.id == id)
-      ).then((article) => {
-        const news = this.readNews();
-        const index = news.findIndex((item) => item.id == id);
-        if (index !== -1) {
-          news[index] = { ...article, id };
-          this.saveNews(news);
-          return news[index];
-        }
-        throw new Error('Article not found');
+  getNewsPage(page = 1, pageSize = 6): Observable<PagedResult<NewsArticle>> {
+    return this.http
+      .get<PagedResult<any>>(`${environment.apiUrl}/news`, {
+        params: { lang: this.languageService.language, paged: true, page, pageSize },
       })
-    );
+      .pipe(
+        map((result) => ({
+          ...result,
+          items: result.items.map((item) => this.normalizeArticle(item)),
+        }))
+      );
   }
 
-  deleteNews(id: any): Observable<any> {
-    const news = this.readNews().filter((article) => article.id != id);
-    this.saveNews(news);
-    return of({ success: true });
+  getNewsDetails(id: string): Observable<NewsArticle> {
+    return this.http
+      .get<any>(`${environment.apiUrl}/news/${id}`, {
+        params: { lang: this.languageService.language },
+      })
+      .pipe(map((item) => this.normalizeArticle(item)));
   }
 
-  private getToken(): string | null {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      return localStorage.getItem('auth_token');
-    }
-    return null;
+  getAdminNews(page = 1, pageSize = 200, search = ''): Observable<PagedResult<NewsArticle>> {
+    const params: Record<string, string | number> = { page, pageSize };
+    if (search.trim()) params['search'] = search.trim();
+
+    return this.http
+      .get<PagedResult<NewsAdminDto>>(`${environment.apiUrl}/admin/news`, {
+        params,
+      })
+      .pipe(
+        map((result) => ({
+          ...result,
+          items: result.items.map((item) => this.normalizeArticle(item)),
+        }))
+      );
   }
 
-  private readNews(): NewsArticle[] {
-    if (typeof window === 'undefined' || !window.localStorage) {
-      return this.defaultNews();
-    }
-
-    const stored = localStorage.getItem(this.STORAGE_KEY);
-    if (stored) {
-      try {
-        return JSON.parse(stored).map((item: any) => this.normalizeArticle(item));
-      } catch {
-        localStorage.removeItem(this.STORAGE_KEY);
-      }
-    }
-
-    const defaults = this.defaultNews();
-    this.saveNews(defaults);
-    return defaults;
+  createNews(formData: FormData): Observable<NewsArticle> {
+    return this.http
+      .post<any>(`${environment.apiUrl}/admin/news`, formData)
+      .pipe(map((item) => this.normalizeArticle(item)));
   }
 
-  private saveNews(news: NewsArticle[]): void {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(news));
-    }
+  getNewsById(id: any): Observable<NewsArticle> {
+    return this.http
+      .get<any>(`${environment.apiUrl}/admin/news/${id}`)
+      .pipe(map((item) => this.normalizeArticle(item)));
+  }
+
+  updateNews(id: any, formData: FormData): Observable<NewsArticle> {
+    return this.http
+      .put<any>(`${environment.apiUrl}/admin/news/${id}`, formData)
+      .pipe(map((item) => this.normalizeArticle(item)));
+  }
+
+  deleteNews(id: any): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}/admin/news/${id}`);
   }
 
   private normalizeArticle(item: any): NewsArticle {
+    const titleAr = item.titleAr ?? item.TitleAr ?? item.title ?? item.Title ?? '';
+    const titleEn = item.titleEn ?? item.TitleEn ?? null;
+    const contentAr =
+      item.contentAr ??
+      item.ContentAr ??
+      item.content ??
+      item.Content ??
+      '';
+    const contentEn = item.contentEn ?? item.ContentEn ?? null;
+
     return {
-      id: item.id ?? item.newsId ?? this.nextId(),
-      title: item.title ?? item.Title ?? '',
-      content: item.content ?? item.Content ?? '',
-      image: item.image ?? item.imageUrl ?? item.ImageUrl ?? '',
-      publishDate: item.publishDate ?? item.createdAt ?? new Date(),
+      id: item.id ?? item.newsId,
+      title: item.title ?? item.Title ?? this.pickLocalized(titleAr, titleEn),
+      content: item.content ?? item.Content ?? this.pickLocalized(contentAr, contentEn),
+      image: toBackendAssetUrl(item.image ?? item.imageUrl ?? item.ImageUrl ?? ''),
+      publishDate: item.publishDate ?? item.publishDateUtc ?? item.createdAt ?? new Date(),
       author: item.author ?? item.Author ?? 'Admin',
+      titleAr,
+      titleEn,
+      contentAr,
+      contentEn,
+      imageUrl: toBackendAssetUrl(item.imageUrl ?? item.ImageUrl ?? item.image ?? ''),
+      publishDateUtc: item.publishDateUtc ?? item.PublishDateUtc,
+      isPublished: item.isPublished ?? item.IsPublished ?? true,
+      createdAtUtc: item.createdAtUtc ?? item.CreatedAtUtc,
+      updatedAtUtc: item.updatedAtUtc ?? item.UpdatedAtUtc,
     };
   }
 
-  private async articleFromFormData(
-    formData: FormData,
-    current?: NewsArticle
-  ): Promise<NewsArticle> {
-    const image = formData.get('Image');
-    return {
-      id: current?.id,
-      title: String(formData.get('Title') ?? current?.title ?? ''),
-      content: String(formData.get('Content') ?? current?.content ?? ''),
-      image:
-        image instanceof File && image.size > 0
-          ? await this.fileToDataUrl(image)
-          : current?.image ?? '',
-      publishDate: current?.publishDate ?? new Date(),
-      author: String(formData.get('Author') ?? current?.author ?? 'Admin'),
-    };
-  }
-
-  private fileToDataUrl(file: File): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result));
-      reader.onerror = () => reject(reader.error);
-      reader.readAsDataURL(file);
-    });
-  }
-
-  private nextId(): string {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2);
-  }
-
-  private defaultNews(): NewsArticle[] {
-    return [
-      {
-        id: 'news-1',
-        title: 'Seasonal nutrition programs are ready',
-        content:
-          'Prepare your crop plan with balanced fertilization programs and follow-up recommendations for each growth stage.',
-        image: 'assets/images/1765891283736.jpg',
-        publishDate: new Date(),
-        author: 'Admin',
-      },
-    ];
+  private pickLocalized(ar?: string | null, en?: string | null): string {
+    return this.languageService.language === 'en' ? en || ar || '' : ar || en || '';
   }
 }

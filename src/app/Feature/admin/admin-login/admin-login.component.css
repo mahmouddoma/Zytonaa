@@ -17,6 +17,7 @@
   width: 100%;
   max-width: 420px;
   animation: slideUp 0.6s ease-out;
+  min-width: 0;
 }
 
 @keyframes slideUp {
@@ -73,6 +74,7 @@
   transition: all 0.3s ease;
   outline: none;
   background: white;
+  width: 100%;
 }
 
 .form-input:focus {
@@ -172,11 +174,59 @@
   cursor: pointer;
 }
 
-.dev-otp {
+.portfolio-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: #1f342b;
+  padding: 12px;
+  border: 1px solid #cbdad3;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.portfolio-btn:hover {
+  background: #eef5f2;
+  border-color: #2ea35f;
+  color: #17683a;
+}
+
+.portfolio-btn i {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.delivery-message {
   background: #eef8f2;
   border: 1px solid #c7e8d4;
   border-radius: 10px;
   color: #1b5f38;
   padding: 12px;
   text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 575.98px) {
+  .login-container {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .login-card {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .login-header h1 {
+    font-size: 22px;
+  }
 }

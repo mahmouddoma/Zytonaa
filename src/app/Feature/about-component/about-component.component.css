@@ -1,10 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap");
-
 .about-section {
-  font-family: "Cairo", sans-serif;
   color: #e8f2ec;
   overflow-x: hidden;
   background-color: transparent; /* Let global dark gradient show */
+}
+
+.about-section .container {
+  min-width: 0;
 }
 
 .section-title {
@@ -35,12 +36,48 @@
   font-size: 1.1rem;
   line-height: 1.8;
   color: #a8bdb3;
+  overflow-wrap: anywhere;
 }
 
 .card-custom-dark {
   background: #1a2421;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.company-card-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.company-card-head img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 16px;
+  padding: 0.45rem;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(46, 163, 95, 0.28);
+}
+
+.company-card-head span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #3fb871;
+  font-size: 0.82rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.company-card-head h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 900;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 /* Icons */
@@ -109,6 +146,7 @@
   border-radius: 12px;
   transition: all 0.3s ease;
   border: 1px solid transparent;
+  height: 100%;
 }
 
 .feature-item:hover {
@@ -123,64 +161,199 @@
   margin-top: 10px;
 }
 
-/* Products Styles */
-.product-item {
-  background-color: #1a2421;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 12px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
+/* Brochures */
+.brochures-section {
+  margin-bottom: 3rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(46, 163, 95, 0.24);
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(46, 163, 95, 0.14), transparent 35%),
+    rgba(26, 36, 33, 0.78);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
 }
 
-.product-item:hover {
-  transform: translateY(-5px);
-  border-color: #2ea35f !important;
-  box-shadow: 0 10px 30px rgba(46, 163, 95, 0.15);
+.brochures-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
-.product-img-wrapper {
-  position: relative;
-  height: 200px;
-  background-color: #fff; /* White bg for product images usually looks best */
+.brochures-kicker {
+  display: inline-flex;
+  margin-bottom: 0.45rem;
+  color: #3fb871;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.brochures-count {
+  min-width: 112px;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(46, 163, 95, 0.28);
+  background: rgba(15, 20, 18, 0.54);
+  text-align: center;
+}
+
+.brochures-count strong {
+  display: block;
+  color: #ffffff;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.brochures-count span {
+  color: #a8bdb3;
+  font-size: 0.78rem;
+}
+
+.brochures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1rem;
+}
+
+.brochure-card {
+  min-width: 0;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(15, 20, 18, 0.72);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.brochure-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(63, 184, 113, 0.48);
+  box-shadow: 0 18px 36px rgba(46, 163, 95, 0.16);
+}
+
+.brochure-media {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 190px;
+  background:
+    linear-gradient(145deg, #ffffff, #eaf6ef);
+  overflow: hidden;
 }
 
-.product-img {
-  max-height: 100%;
-  max-width: 100%;
-  object-fit: contain;
-  transition: transform 0.5s ease;
-  padding: 10px;
-}
-
-.product-item:hover .product-img {
-  transform: scale(1.08);
-}
-
-.overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
+.brochure-media img {
   width: 100%;
-  height: 100%;
-  background: rgba(46, 163, 95, 0.4);
-  display: flex;
+  height: 190px;
+  object-fit: contain;
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.brochure-card:hover .brochure-media img {
+  transform: scale(1.06);
+}
+
+.pdf-corner {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.32rem 0.7rem;
+  background: rgba(15, 20, 18, 0.82);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
 }
 
-.product-item:hover .overlay {
-  opacity: 1;
+.brochure-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem;
 }
 
-.card-title {
-  color: #e8f2ec;
+.brochure-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.brochure-title-row h3 {
+  margin: 0;
+  color: #ffffff;
   font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.brochure-title-row i {
+  color: #3fb871;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.brochure-body p {
+  margin: 0;
+  color: #a8bdb3;
+  font-size: 0.85rem;
+}
+
+.brochure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.brochure-actions span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgba(46, 163, 95, 0.22);
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  background: rgba(46, 163, 95, 0.1);
+  color: #3fb871;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.brochure-empty,
+.pdf-error-state {
+  display: grid;
+  place-items: center;
+  gap: 0.65rem;
+  min-height: 220px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.brochure-empty i,
+.pdf-error-state i {
+  color: #3fb871;
+  font-size: 2rem;
+}
+
+.brochure-empty h3,
+.pdf-error-state h3 {
+  margin: 0;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.brochure-empty p,
+.pdf-error-state p {
+  margin: 0;
+  max-width: 520px;
+  color: #a8bdb3;
+  line-height: 1.7;
 }
 
 /* Usage Areas */
@@ -232,9 +405,82 @@
 
 /* Contact Strip */
 .contact-strip {
-  background: linear-gradient(to right, #1b4332, #2d6a4f);
-  border: 1px solid rgba(46, 163, 95, 0.4);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  width: min(100%, 1080px);
+  min-height: 168px;
+  margin-inline: auto;
+  padding: clamp(1.15rem, 3vw, 1.65rem);
+  border: 1px solid rgba(65, 190, 121, 0.36);
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, rgba(38, 105, 76, 0.96), rgba(25, 76, 54, 0.98)),
+    #1b4332;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.24);
+}
+
+.contact-strip__title {
+  margin: 0 0 1rem;
+  color: #ffffff;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 900;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.contact-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+.contact-method {
+  min-width: 0;
+  min-height: 104px;
+  padding: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+  background: rgba(10, 30, 22, 0.22);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.contact-method:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(10, 30, 22, 0.34);
+}
+
+.contact-method__icon {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  font-size: 1.12rem;
+}
+
+.contact-method__value {
+  width: 100%;
+  max-width: 30ch;
+  color: #ffffff;
+  font-size: clamp(0.78rem, 1.2vw, 0.92rem);
+  font-weight: 800;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.contact-method--address .contact-method__value {
+  max-width: 36ch;
 }
 
 /* Simple Animation Classes */
@@ -254,11 +500,73 @@
 }
 
 /* PDF Modal */
+.pdf-modal-dialog {
+  max-width: min(720px, calc(100vw - 2rem));
+}
+
+.pdf-modal {
+  overflow: hidden;
+  background: #151f1b;
+  color: #e8f2ec;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pdf-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 1.25rem;
+}
+
+.pdf-modal-header span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #3fb871;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.pdf-modal-header .modal-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.pdf-modal-body {
+  min-height: 0;
+  max-height: 54vh;
+  padding: 0;
+  background: #0f1412;
+  overflow: hidden;
+}
+
 .pdf-frame {
   width: 100%;
-  height: 75vh;
+  height: clamp(320px, 50vh, 430px);
   display: block;
   border: none;
+  background: #ffffff;
+}
+
+.pdf-modal-footer {
+  justify-content: center;
+  gap: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: #151f1b;
+}
+
+.btn-close-white {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.message-list li,
+.quality-list li,
+.contact-method__value {
+  overflow-wrap: anywhere;
 }
 
 /* Overrides for text contrast */
@@ -280,11 +588,135 @@
     font-size: 2rem;
   }
 
-  .product-img-wrapper {
-    height: 180px;
+  .pdf-modal-dialog {
+    max-width: min(680px, calc(100vw - 1.5rem));
+  }
+
+  .pdf-modal-body {
+    max-height: 50vh;
   }
 
   .pdf-frame {
-    height: 60vh;
+    height: clamp(280px, 46vh, 380px);
+  }
+
+  .why-section {
+    padding: 2rem !important;
+  }
+
+  .brochures-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .brochure-media,
+  .brochure-media img {
+    min-height: 170px;
+    height: 170px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .about-section {
+    padding-block: 2rem !important;
+  }
+
+  .about-section .container {
+    padding-inline: 0.85rem;
+  }
+
+  .about-section .display-4 {
+    font-size: 1.55rem;
+    line-height: 1.35;
+  }
+
+  .about-text {
+    font-size: 0.98rem;
+  }
+
+  .card-custom-dark,
+  .mission-vision-card,
+  .why-section,
+  .quality-box,
+  .contact-strip {
+    border-radius: 14px !important;
+    padding: 1.25rem !important;
+  }
+
+  .mission-vision-card {
+    text-align: center;
+  }
+
+  .company-card-head {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .message-list {
+    text-align: inherit !important;
+  }
+
+  .feature-item,
+  .usage-item {
+    padding: 1rem;
+  }
+
+  .brochures-section {
+    border-radius: 14px;
+    padding: 1rem;
+  }
+
+  .brochures-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brochure-media,
+  .brochure-media img {
+    min-height: 160px;
+    height: 160px;
+  }
+
+  .pdf-modal-body {
+    max-height: 56vh;
+  }
+
+  .pdf-frame {
+    height: clamp(260px, 52vh, 340px);
+  }
+
+  .modal-dialog {
+    margin: 0.75rem;
+  }
+
+  .contact-strip {
+    min-height: 0;
+  }
+
+  .contact-strip__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-method {
+    min-height: 88px;
+    padding: 0.8rem;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: start;
+  }
+
+  .contact-method__value {
+    max-width: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .about-section .container {
+    padding-inline: 0.75rem;
+  }
+
+  .feature-item h6,
+  .usage-item span,
+  .brochure-title-row h3 {
+    font-size: 0.9rem;
   }
 }

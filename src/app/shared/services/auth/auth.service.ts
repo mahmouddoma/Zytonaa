@@ -1,15 +1,14 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, map, of } from 'rxjs';
+import { BehaviorSubject, Observable, map, throwError } from 'rxjs';
 import { StorageService } from '../storage/storage.service';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
 import { environment } from '../../../../environments/environment';
 import {
-  LoginRequest,
-  LoginResponse,
-  ChangeInitialPasswordRequest,
-  ChangeInitialPasswordResponse,
+  AuthUser,
+  OtpAuthResponse,
+  RequestOtpResponse,
 } from '../../models/auth/auth.models';
 
 @Injectable({
@@ -22,8 +21,6 @@ export class AuthService {
   private readonly ROLE_KEY = 'auth_role';
   private readonly PERMISSIONS_KEY = 'auth_permissions';
   private readonly REQUIRES_PASSWORD_CHANGE_KEY = 'requires_password_change';
-  private readonly OTP_KEY = 'zytonaa_admin_otp';
-  private readonly OTP_TTL_MS = 5 * 60 * 1000;
 
   private isAuthenticatedSubject = new BehaviorSubject<boolean>(false);
   public isAuthenticated$ = this.isAuthenticatedSubject.asObservable();
@@ -43,173 +40,55 @@ export class AuthService {
     return false;
   }
 
-  login(data: LoginRequest): Observable<LoginResponse> {
+  requestOtp(email: string): Observable<RequestOtpResponse> {
     return this.http
-      .post<LoginResponse>(`${environment.apiUrl}/Auth/Login`, data)
-      .pipe(
-        map((response) => {
-          if (response && response.token) {
-            // Store the actual JWT token
-            this.storageService.setItem(this.AUTH_KEY, response.token.token);
-            // Store role and permissions
-            this.storageService.setItem(this.ROLE_KEY, response.token.roleName);
-            this.storageService.setItem(
-              this.PERMISSIONS_KEY,
-              JSON.stringify(response.token.permissions)
-            );
-            // Store password change requirement flag
-            this.storageService.setItem(
-              this.REQUIRES_PASSWORD_CHANGE_KEY,
-              response.requiresPasswordChange.toString()
-            );
-            this.isAuthenticatedSubject.next(true);
-            return response;
-          }
-          throw new Error('Invalid login response');
-        })
-      );
-  }
-
-  requestOtp(email: string): Observable<{ sent: boolean; code: string; expiresAt: number }> {
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
-    const expiresAt = Date.now() + this.OTP_TTL_MS;
-    const cleanEmail = email.trim().toLowerCase();
-
-    this.storageService.setItem(
-      this.OTP_KEY,
-      JSON.stringify({
-        email: cleanEmail,
-        code,
-        expiresAt,
+      .post<RequestOtpResponse>(`${environment.apiUrl}/auth/request-otp`, {
+        email: email.trim().toLowerCase(),
       })
-    );
-
-    const emailJs = (environment as any).emailJs;
-    if (emailJs?.serviceId && emailJs?.templateId && emailJs?.publicKey) {
-      return new Observable((observer) => {
-        import('emailjs-com')
-          .then((module: any) =>
-            module.send(
-              emailJs.serviceId,
-              emailJs.templateId,
-              {
-                to_email: cleanEmail,
-                otp_code: code,
-                expires_in: '5 minutes',
-              },
-              emailJs.publicKey
-            )
-          )
-          .then(() => {
-            observer.next({ sent: true, code: '', expiresAt });
-            observer.complete();
-          })
-          .catch((error) => observer.error(error));
-      });
-    }
-
-    return of({ sent: true, code, expiresAt });
-  }
-
-  verifyOtp(email: string, code: string): boolean {
-    const stored = this.storageService.getItem<string>(this.OTP_KEY);
-    if (!stored) return false;
-
-    try {
-      const otp = JSON.parse(stored);
-      const isValid =
-        otp.email === email.trim().toLowerCase() &&
-        otp.code === code.trim() &&
-        Date.now() <= otp.expiresAt;
-
-      if (!isValid) return false;
-
-      this.storageService.setItem(this.AUTH_KEY, `otp-session-${Date.now()}`);
-      this.storageService.setItem(this.USER_KEY, email.trim().toLowerCase());
-      this.storageService.setItem(this.ROLE_KEY, 'Admin');
-      this.storageService.setItem(
-        this.PERMISSIONS_KEY,
-        JSON.stringify(['dashboard:read', 'content:write'])
+      .pipe(
+        map((response) => ({
+          ...response,
+          expiresAt: Date.now() + response.expiresInSeconds * 1000,
+        }))
       );
-      this.storageService.removeItem(this.OTP_KEY);
-      this.isAuthenticatedSubject.next(true);
-      return true;
-    } catch {
-      this.storageService.removeItem(this.OTP_KEY);
-      return false;
-    }
   }
 
-  refreshToken(): Observable<any> {
+  verifyOtp(email: string, code: string): Observable<OtpAuthResponse> {
+    return this.http
+      .post<OtpAuthResponse>(`${environment.apiUrl}/auth/verify-otp`, {
+        email: email.trim().toLowerCase(),
+        code: code.trim(),
+      })
+      .pipe(map((response) => this.storeAuthResponse(response)));
+  }
+
+  refreshToken(): Observable<OtpAuthResponse> {
     const refreshToken = this.storageService.getItem(this.REFRESH_TOKEN_KEY);
+    if (!refreshToken) {
+      return throwError(() => new Error('Refresh token is missing.'));
+    }
+
     return this.http
-      .post<any>(`${environment.apiUrl}/Auth/refresh-token`, {
-        refreshToken: refreshToken,
+      .post<OtpAuthResponse>(`${environment.apiUrl}/auth/refresh-token`, {
+        refreshToken,
       })
-      .pipe(
-        map((response) => {
-          if (response && response.token) {
-            this.storageService.setItem(this.AUTH_KEY, response.token);
-            if (response.refreshToken) {
-              this.storageService.setItem(
-                this.REFRESH_TOKEN_KEY,
-                response.refreshToken
-              );
-            }
-            return response;
-          }
-          return null;
-        })
-      );
+      .pipe(map((response) => this.storeAuthResponse(response)));
   }
 
-  getCurrentUser(): Observable<any> {
-    const token = this.getToken();
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`,
-    });
-    return this.http.get<any>(`${environment.apiUrl}/Auth/me`, { headers });
-  }
-
-  changePassword(data: any): Observable<any> {
-    const token = this.getToken();
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`,
-    });
-    return this.http.post<any>(
-      `${environment.apiUrl}/Auth/change-password`,
-      data,
-      { headers }
+  getCurrentUser(): Observable<AuthUser> {
+    return this.http.get<AuthUser>(`${environment.apiUrl}/auth/me`).pipe(
+      map((user) => {
+        this.storeUser(user);
+        return user;
+      })
     );
-  }
-
-  changeInitialPassword(
-    data: ChangeInitialPasswordRequest
-  ): Observable<ChangeInitialPasswordResponse> {
-    const token = this.getToken();
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`,
-    });
-    return this.http
-      .post<ChangeInitialPasswordResponse>(
-        `${environment.apiUrl}/Auth/change-initial-password`,
-        data,
-        { headers }
-      )
-      .pipe(
-        map((response) => {
-          // Clear the password change requirement flag on success
-          this.storageService.removeItem(this.REQUIRES_PASSWORD_CHANGE_KEY);
-          return response;
-        })
-      );
   }
 
   logout(): void {
     const refreshToken = this.storageService.getItem(this.REFRESH_TOKEN_KEY);
     if (refreshToken) {
       this.http
-        .post(`${environment.apiUrl}/Auth/logout`, { refreshToken })
+        .post(`${environment.apiUrl}/auth/logout`, { refreshToken })
         .subscribe({
           complete: () => this.performLogoutCleanup(),
           error: () => this.performLogoutCleanup(),
@@ -219,7 +98,22 @@ export class AuthService {
     }
   }
 
-  private performLogoutCleanup(): void {
+  private storeAuthResponse(response: OtpAuthResponse): OtpAuthResponse {
+    this.storageService.setItem(this.AUTH_KEY, response.accessToken);
+    this.storageService.setItem(this.REFRESH_TOKEN_KEY, response.refreshToken);
+    this.storeUser(response.user);
+    this.storageService.removeItem(this.REQUIRES_PASSWORD_CHANGE_KEY);
+    this.isAuthenticatedSubject.next(true);
+    return response;
+  }
+
+  private storeUser(user: AuthUser): void {
+    this.storageService.setItem(this.USER_KEY, user);
+    this.storageService.setItem(this.ROLE_KEY, user.roleName);
+    this.storageService.setItem(this.PERMISSIONS_KEY, user.permissions);
+  }
+
+  clearAuthState(navigate = false): void {
     this.storageService.removeItem(this.AUTH_KEY);
     this.storageService.removeItem(this.REFRESH_TOKEN_KEY);
     this.storageService.removeItem(this.USER_KEY);
@@ -227,7 +121,13 @@ export class AuthService {
     this.storageService.removeItem(this.PERMISSIONS_KEY);
     this.storageService.removeItem(this.REQUIRES_PASSWORD_CHANGE_KEY);
     this.isAuthenticatedSubject.next(false);
-    this.router.navigate(['/admin/login']);
+    if (navigate) {
+      this.router.navigate(['/admin/login']);
+    }
+  }
+
+  private performLogoutCleanup(): void {
+    this.clearAuthState(true);
   }
 
   isLoggedIn(): boolean {
@@ -243,15 +143,24 @@ export class AuthService {
   }
 
   getPermissions(): string[] {
-    const permissions = this.storageService.getItem<string>(
+    const permissions = this.storageService.getItem<string[] | string>(
       this.PERMISSIONS_KEY
     );
     if (!permissions) return [];
+    if (Array.isArray(permissions)) return permissions;
     try {
       return JSON.parse(permissions);
     } catch {
       return [];
     }
+  }
+
+  getStoredUser(): AuthUser | null {
+    return this.storageService.getItem<AuthUser>(this.USER_KEY);
+  }
+
+  hasPermission(permission: string): boolean {
+    return this.getPermissions().includes(permission);
   }
 
   requiresPasswordChange(): boolean {
