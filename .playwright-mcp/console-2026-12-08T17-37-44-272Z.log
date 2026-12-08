@@ -1,0 +1,30 @@
+[     384ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[   16645ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[   17410ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[   86646ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[   86940ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5127/api/main-info?lang=ar:1
+[   88259ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[   88400ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5127/api/main-info?lang=ar:1
+[   95681ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[   96352ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[   96518ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[   96632ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5127/api/main-info?lang=ar:1
+[  104674ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[  104764ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5127/api/main-info?lang=ar:1
+[  116648ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[  123005ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[  123149ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[  123262ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5127/api/main-info?lang=ar:1
+[  140624ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[  140764ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[  140884ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5127/api/main-info?lang=ar:1
+[  141751ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[  141865ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5127/api/main-info?lang=ar:1
+[  142861ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[  142978ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5127/api/main-info?lang=ar:1
+[  150714ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[  150840ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[  150952ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5127/api/main-info?lang=ar:1
+[  230171ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5127/api/admin/products:1
+[  230309ms] [LOG] Angular is running in development mode. @ http://localhost:4422/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-real-e2e-b76b58d4/frontend/.angular/cache/22.3.0/vite/deps/core-CvMd86W-.js?v=025c6f52:13212
+[  234398ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4422/@vite/client:1078
