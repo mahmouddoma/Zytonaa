@@ -1,0 +1,127 @@
+[     389ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[     407ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/translations?lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     408ms] [WARNING] Could not load API translations; using local fallback. HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     411ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/translations?lang=ar:1
+[     720ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/main-info?lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     723ms] [WARNING] Could not load floating social links. HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     723ms] [WARNING] Could not load navbar main info. HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     723ms] [WARNING] Could not load footer main info. HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     724ms] [ERROR] Error fetching company info: HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     724ms] [ERROR] Error fetching products company info: HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     724ms] [WARNING] Could not load public main info. HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     726ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/main-info?lang=ar:1
+[     727ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/categories?lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     728ms] [ERROR] Error fetching categories: HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     730ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/categories?lang=ar:1
+[     730ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/pdfs?lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     731ms] [ERROR] Error fetching PDFs: HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     732ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/pdfs?lang=ar:1
+[     733ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/products?lang=ar&paged=true&page=1&pageSize=12&search=' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     733ms] [ERROR] Error fetching products: HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     735ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/products?lang=ar&paged=true&page=1&pageSize=12&search=:1
+[     735ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/products?lang=ar&paged=true&page=1&pageSize=8&search=' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     737ms] [ERROR] Error fetching hero products: HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     738ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/products?lang=ar&paged=true&page=1&pageSize=8&search=:1
+[     738ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/news?lang=ar&paged=true&page=1&pageSize=6' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     739ms] [ERROR] Error fetching news: HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     740ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/news?lang=ar&paged=true&page=1&pageSize=6:1
+[     771ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     771ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     773ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/&lang=ar:1
+[     773ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/about&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     774ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     775ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/about&lang=ar:1
+[     775ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/products&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     776ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     777ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/products&lang=ar:1
+[     777ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/news&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     778ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     780ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/news&lang=ar:1
+[     780ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/contact&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     781ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     782ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/contact&lang=ar:1
+[     955ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     955ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     956ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/&lang=ar:1
+[     956ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/about&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     957ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     958ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/about&lang=ar:1
+[     958ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/products&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     959ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     960ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/products&lang=ar:1
+[     960ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/news&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     961ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     962ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/news&lang=ar:1
+[     962ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/contact&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[     962ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[     963ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/contact&lang=ar:1
+[    1704ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[    1704ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[    1705ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/&lang=ar:1
+[    1705ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/about&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[    1706ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[    1706ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/about&lang=ar:1
+[    1706ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/products&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[    1707ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[    1707ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/products&lang=ar:1
+[    1708ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/news&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[    1708ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[    1709ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/news&lang=ar:1
+[    1709ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:5002/api/live-edits?route=/contact&lang=ar' from origin 'http://127.0.0.1:4412' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:4412/:1
+[    1710ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://127.0.0.1:4412/@vite/client:364
+[    1710ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:5002/api/live-edits?route=/contact&lang=ar:1
+[   19191ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[   34908ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[   37312ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[   38351ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[   39412ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[   40433ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[   87490ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[   88925ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[   89980ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[   91045ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[   92095ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  110583ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  111643ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  112711ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  113734ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  114792ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  129468ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  130019ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  130569ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  131113ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  131655ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  132203ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  132747ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  132930ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  133572ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  134123ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  134190ms] [ERROR] ERROR RuntimeError: NG0957: @for expected an array or an iterable, but got object. Did you mean to use the keyvalue pipe? Find more at https://v22.angular.dev/errors/NG0957
+    at reconcile (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:15685:45)
+    at Module.ɵɵrepeater (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:15980:3)
+    at AdminUsersComponent_Conditional_17_Template (http://127.0.0.1:4412/chunk-EBLVTUOS.js:182:9)
+    at executeTemplate (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:7777:3)
+    at refreshView (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:8339:28)
+    at detectChangesInView (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:8482:25)
+    at detectChangesInViewIfAttached (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:8468:2)
+    at detectChangesInEmbeddedViews (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:8442:3)
+    at refreshView (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:8353:3)
+    at detectChangesInView (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:8482:25) @ http://127.0.0.1:4412/@vite/client:364
+[  134191ms] [ERROR] ERROR RuntimeError: NG0957: @for expected an array or an iterable, but got object. Did you mean to use the keyvalue pipe? Find more at https://v22.angular.dev/errors/NG0957
+    at reconcile (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:15685:45)
+    at Module.ɵɵrepeater (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:15980:3)
+    at AdminUsersComponent_Conditional_17_Template (http://127.0.0.1:4412/chunk-EBLVTUOS.js:182:9)
+    at executeTemplate (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:7777:3)
+    at refreshView (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:8339:28)
+    at detectChangesInView (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:8482:25)
+    at detectChangesInViewIfAttached (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:8468:2)
+    at detectChangesInEmbeddedViews (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:8442:3)
+    at refreshView (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:8353:3)
+    at detectChangesInView (http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:8482:25) @ http://127.0.0.1:4412/@vite/client:364
+[  134679ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  143145ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  197617ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  198496ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  199516ms] [LOG] Angular is running in development mode. @ http://127.0.0.1:4412/@fs/C:/Users/mahmo/AppData/Local/Temp/zytonaa-angular22-9aea9089/.angular/cache/22.3.0/vite/deps/core-CZSNbpCy.js?v=292c8a9c:13212
+[  264005ms] [LOG] [vite] server connection lost. Polling for restart... @ http://127.0.0.1:4412/@vite/client:1078
+[  264007ms] [LOG] [vite] server connection lost. Polling for restart... @ http://127.0.0.1:4412/@vite/client:1078
