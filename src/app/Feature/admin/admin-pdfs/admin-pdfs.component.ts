@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { AdminListControlsComponent } from '../shared/admin-list-controls/admin-list-controls.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PdfService } from '../../../shared/services/pdf/pdf.service';
@@ -11,12 +13,29 @@ import { logError } from '../../../shared/utils/logger';
 @Component({
   selector: 'app-admin-pdfs',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, TranslatePipe, AdminListControlsComponent],
   templateUrl: './admin-pdfs.component.html',
   styleUrl: './admin-pdfs.component.css',
 })
-export class AdminPdfsComponent implements OnInit {
+export class AdminPdfsComponent implements OnInit, OnDestroy {
+  private listRequest?: Subscription;
+  search = '';
+  page = 1;
+  readonly pageSize = 50;
+  totalCount = 0;
+  isListLoading = false;
+  listError = false;
+
+  get totalPages(): number { return Math.max(1, Math.ceil(this.totalCount / this.pageSize)); }
+  goToPage(page: number): void {
+    if (page < 1 || page > this.totalPages || page === this.page) return;
+    this.page = page;
+    this.loadPdfs();
+  }
+
   pdfFiles: PdfFile[] = [];
+  operationError = '';
+  operationSuccess = '';
   showModal = false;
   editMode = false;
   selectedPdf: PdfFile | null = null;
@@ -44,18 +63,32 @@ export class AdminPdfsComponent implements OnInit {
     this.loadPdfs();
   }
 
+  ngOnDestroy(): void { this.listRequest?.unsubscribe(); }
+
+  applySearch(value: string): void { this.search = value; this.page = 1; this.loadPdfs(); }
+
   loadPdfs(): void {
-    this.pdfService.getAdminPdfs().subscribe({
+    this.listRequest?.unsubscribe();
+    this.isListLoading = true;
+    this.listError = false;
+    this.listRequest = this.pdfService.getAdminPdfs(this.page, this.pageSize, this.search).subscribe({
       next: (result) => {
+        this.isListLoading = false;
+        this.totalCount = result.totalCount;
+        if (this.page > this.totalPages) { this.page = this.totalPages; this.loadPdfs(); return; }
         this.pdfFiles = result.items;
       },
       error: (err) => {
+        this.isListLoading = false;
+        this.listError = true;
         logError('Error fetching pdfs:', err);
       },
     });
   }
 
   openAddModal(): void {
+    this.operationError = '';
+    this.operationSuccess = '';
     this.editMode = false;
     this.formData = {
       name: '',
@@ -69,6 +102,8 @@ export class AdminPdfsComponent implements OnInit {
   }
 
   openEditModal(pdf: PdfFile): void {
+    this.operationError = '';
+    this.operationSuccess = '';
     this.editMode = true;
     this.selectedPdf = pdf;
     this.formData = { ...pdf };
@@ -95,16 +130,17 @@ export class AdminPdfsComponent implements OnInit {
     } else {
       this.selectedFile = null;
       this.formData.path = this.editMode ? this.formData.path : '';
-      alert(this.t('adminPdfOnly'));
+      this.operationError = this.t('adminPdfOnly');
     }
   }
 
   savePdf(): void {
+    this.operationError = '';
     const nameAr = (this.formData.nameAr || this.formData.name || '').trim();
     const nameEn = (this.formData.nameEn || '').trim();
 
     if (!nameAr || (!this.selectedFile && !this.editMode)) {
-      alert(this.t('adminRequiredPdf'));
+      this.operationError = this.t('adminRequiredPdf');
       return;
     }
 
@@ -123,10 +159,11 @@ export class AdminPdfsComponent implements OnInit {
         next: () => {
           this.loadPdfs();
           this.closeModal();
+          this.operationSuccess = this.t('adminSaved');
         },
         error: (err) => {
           logError('Error updating pdf', err);
-          alert(this.t('adminPdfUpdateError'));
+          this.operationError = this.t('adminPdfUpdateError');
         },
       });
     } else {
@@ -134,25 +171,29 @@ export class AdminPdfsComponent implements OnInit {
         next: () => {
           this.loadPdfs();
           this.closeModal();
+          this.operationSuccess = this.t('adminSaved');
         },
         error: (err) => {
           logError('Error creating pdf', err);
-          alert(this.t('adminPdfCreateError'));
+          this.operationError = this.t('adminPdfCreateError');
         },
       });
     }
   }
 
   deletePdf(pdf: PdfFile): void {
+    this.operationError = '';
+    this.operationSuccess = '';
     if (confirm(this.t('adminDeletePdfConfirm').replace('{name}', pdf.name))) {
       if (pdf.id) {
         this.pdfService.deletePdf(pdf.id).subscribe({
           next: () => {
             this.loadPdfs();
+            this.operationSuccess = this.t('adminDeleted');
           },
           error: (err) => {
             logError('Error deleting pdf', err);
-            alert(this.t('adminPdfDeleteError'));
+            this.operationError = this.t('adminPdfDeleteError');
           },
         });
       }

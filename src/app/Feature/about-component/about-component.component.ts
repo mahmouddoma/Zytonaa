@@ -1,13 +1,21 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, catchError, of, switchMap, takeUntil } from 'rxjs';
 import { MainInfoPublicDto, PdfFile } from '../../shared/models/admin/admin.models';
 import { PdfService } from '../../shared/services/pdf/pdf.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { LanguageService } from '../../shared/services/language/language.service';
 import { MainInfoService } from '../../shared/services/main-info/main-info.service';
 import { isAllowedPdfResourceUrl } from '../../shared/utils/api-url';
+import {
+  DEFAULT_EMAIL,
+  DEFAULT_LOGO_PATH,
+  applyImageFallback,
+  getPrimaryAddressText,
+  getPrimaryPhone,
+  getSortedPhoneNumbers,
+} from '../../shared/utils/main-info.helper';
 import { logError } from '../../shared/utils/logger';
 
 interface BrochureItem {
@@ -28,15 +36,16 @@ interface BrochureItem {
 })
 export class AboutComponentComponent implements OnInit, OnDestroy {
   currentPdfUrl: SafeResourceUrl | null = null;
-  currentPdfPath: string = '';
-  currentPdfName: string = '';
+  currentPdfPath = '';
+  currentPdfName = '';
   currentPdfError = false;
   currentPdfLoading = false;
+  pdfsLoading = false;
+  pdfsError = false;
   pdfFiles: PdfFile[] = [];
   info: MainInfoPublicDto | null = null;
 
-  // Images for thumbnails
-  productImages = [
+  readonly productImages = [
     'assets/images/OmegaK.png',
     'assets/images/truep-k.png',
     'assets/images/zyto-botas.png',
@@ -50,33 +59,37 @@ export class AboutComponentComponent implements OnInit, OnDestroy {
 
   products: BrochureItem[] = [];
   private readonly destroy$ = new Subject<void>();
+  private readonly pdfLoadTrigger$ = new Subject<void>();
+  private readonly pdfDetailsTrigger$ = new Subject<BrochureItem>();
 
   constructor(
     private sanitizer: DomSanitizer,
     private pdfService: PdfService,
     private mainInfoService: MainInfoService,
-    private languageService: LanguageService
+    public languageService: LanguageService
   ) {}
 
   ngOnInit(): void {
-    this.languageService.languageChanges$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(() => {
-        this.loadPdfs();
-        this.loadMainInfo();
-      });
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
-
-  private loadPdfs(): void {
-    this.pdfService
-      .getPdfs()
-      .pipe(takeUntil(this.destroy$))
+    this.pdfLoadTrigger$
+      .pipe(
+        switchMap(() => {
+          this.pdfsLoading = true;
+          this.pdfsError = false;
+          return this.pdfService.getPdfs().pipe(
+            catchError((err) => {
+              logError('Error fetching PDFs:', err);
+              return of(null);
+            })
+          );
+        }),
+        takeUntil(this.destroy$)
+      )
       .subscribe((pdfs) => {
+        this.pdfsLoading = false;
+        if (!pdfs) {
+          this.pdfsError = true;
+          return;
+        }
         this.pdfFiles = pdfs;
         this.products = pdfs.map((pdf, i) => ({
           id: pdf.id,
@@ -87,6 +100,38 @@ export class AboutComponentComponent implements OnInit, OnDestroy {
           uploadDate: pdf.uploadDate,
         }));
       });
+
+    this.pdfDetailsTrigger$
+      .pipe(
+        switchMap((product) => {
+          if (!product.id) return of(product.pdfPath);
+          return this.pdfService.getPdfDetails(product.id).pipe(
+            switchMap((pdf) => of(pdf.path)),
+            catchError((err) => {
+              logError('Error fetching PDF details:', err);
+              return of(product.pdfPath);
+            })
+          );
+        }),
+        takeUntil(this.destroy$)
+      )
+      .subscribe((path) => this.setCurrentPdf(path));
+
+    this.languageService.languageChanges$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.pdfLoadTrigger$.next();
+        this.loadMainInfo();
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  reloadPdfs(): void {
+    this.pdfLoadTrigger$.next();
   }
 
   private loadMainInfo(): void {
@@ -112,34 +157,19 @@ export class AboutComponentComponent implements OnInit, OnDestroy {
   }
 
   get companyLogoUrl(): string {
-    return this.info?.logoUrl || 'assets/images/profilePic.png';
+    return this.info?.logoUrl || DEFAULT_LOGO_PATH;
   }
 
   get address(): string {
-    const primary = [...(this.info?.addresses ?? [])].sort(
-      (a, b) =>
-        Number(b.isPrimary ?? false) - Number(a.isPrimary ?? false) ||
-        (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
-    )[0];
-
-    return [primary?.line1, primary?.line2, primary?.city, primary?.state]
-      .filter(Boolean)
-      .join(' - ');
+    return getPrimaryAddressText(this.info);
   }
 
   get phoneNumbers(): string[] {
-    return [...(this.info?.phones ?? [])]
-      .sort(
-        (a, b) =>
-          Number(b.isPrimary ?? false) - Number(a.isPrimary ?? false) ||
-          (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
-      )
-      .map((phone) => phone.number?.trim())
-      .filter((phone): phone is string => !!phone);
+    return getSortedPhoneNumbers(this.info);
   }
 
   get primaryPhone(): string {
-    return this.phoneNumbers[0] || this.info?.whatsAppPhone || '+201066670226';
+    return getPrimaryPhone(this.info);
   }
 
   get secondaryPhones(): string {
@@ -147,13 +177,17 @@ export class AboutComponentComponent implements OnInit, OnDestroy {
   }
 
   get email(): string {
-    return this.info?.email || 'zaytona@zaytona.info';
+    return this.info?.email || DEFAULT_EMAIL;
+  }
+
+  get brochureArrowIcon(): string {
+    return this.languageService.language === 'ar'
+      ? 'bi-arrow-up-left-circle'
+      : 'bi-arrow-up-right-circle';
   }
 
   useFallbackLogo(event: Event): void {
-    const image = event.target as HTMLImageElement | null;
-    if (!image || image.src.includes('profilePic.png')) return;
-    image.src = 'assets/images/profilePic.png';
+    applyImageFallback(event, DEFAULT_LOGO_PATH);
   }
 
   openPdf(product: BrochureItem): void {
@@ -162,22 +196,7 @@ export class AboutComponentComponent implements OnInit, OnDestroy {
     this.currentPdfUrl = null;
     this.currentPdfName = product.name;
     this.currentPdfError = false;
-
-    if (!product.id) {
-      this.setCurrentPdf(product.pdfPath);
-      return;
-    }
-
-    this.pdfService
-      .getPdfDetails(product.id)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (pdf) => this.setCurrentPdf(pdf.path),
-        error: (err) => {
-          logError('Error fetching PDF details:', err);
-          this.setCurrentPdf(product.pdfPath);
-        },
-      });
+    this.pdfDetailsTrigger$.next(product);
   }
 
   private setCurrentPdf(path: string): void {

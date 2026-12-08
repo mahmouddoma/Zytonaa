@@ -33,7 +33,7 @@ export class AdminUsersComponent implements OnInit {
 
   constructor(
     private adminUsersService: AdminUsersService,
-    private languageService: LanguageService
+    public languageService: LanguageService
   ) {}
 
   t(key: string): string {
@@ -74,6 +74,7 @@ export class AdminUsersComponent implements OnInit {
     this.form = {
       displayName: user.displayName,
       email: user.email,
+      username: user.username ?? '',
       isActive: user.isActive,
     };
     this.showModal = true;
@@ -86,15 +87,21 @@ export class AdminUsersComponent implements OnInit {
   }
 
   saveUser(): void {
-    if (!this.form.displayName.trim() || !this.form.email.trim()) {
+    if (!this.form.displayName.trim() || !this.form.email.trim() || !this.form.username?.trim()) {
       this.errorMessage = this.t('adminNameEmailRequired');
       return;
     }
 
+    if ((!this.editMode && !this.form.temporaryPassword) || (this.form.temporaryPassword && (this.form.temporaryPassword.length < 12 || this.form.temporaryPassword.length > 128))) {
+      this.errorMessage = this.languageService.language === 'ar' ? 'كلمة المرور المؤقتة يجب أن تكون من 12 إلى 128 حرفًا.' : 'The temporary password must contain 12 to 128 characters.';
+      return;
+    }
     const payload = {
       displayName: this.form.displayName.trim(),
       email: this.form.email.trim().toLowerCase(),
+      username: this.form.username.trim().toLowerCase(),
       isActive: this.form.isActive,
+      ...(this.form.temporaryPassword ? { temporaryPassword: this.form.temporaryPassword } : {}),
     };
 
     const request =

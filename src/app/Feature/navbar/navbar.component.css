@@ -22,9 +22,13 @@
 }
 
 .custom-navbar.scrolled {
+  top: 0.75rem;
+  width: 80%;
+  margin-inline: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
   background: rgba(15, 20, 18, 0.95);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* ===== Brand Logo ===== */
@@ -254,7 +258,7 @@
   align-items: center;
   gap: 0.35rem;
   margin: 0;
-  /* padding-left: revert; */
+  padding-inline-start: 0;
 }
 
 .main-nav {
@@ -279,8 +283,8 @@
 
 /* ================== MEDIA QUERIES ================== */
 
-/* ≤ 991px: Collapse menu panel + full-width WhatsApp button */
-@media (max-width: 991.98px) {
+/* The full navigation needs more room than Bootstrap's default lg breakpoint. */
+@media (max-width: 1199.98px) {
   .custom-navbar {
     min-height: 64px;
     padding-block: 0.45rem;
@@ -312,6 +316,12 @@
     gap: 0.65rem;
   }
 
+  :host-context(body.theme-light) .navbar-collapse {
+    background: rgba(255, 255, 255, 0.98);
+    border-color: rgba(15, 61, 38, 0.14);
+    box-shadow: 0 16px 34px rgba(22, 54, 38, 0.14);
+  }
+
   .navbar-collapse.collapsing {
     height: 0 !important;
     overflow: hidden;
@@ -330,7 +340,7 @@
 
   .nav-link {
     width: 100%;
-    min-height: 40px;
+    min-height: 44px;
     padding: 0.6rem 0.75rem !important;
     border-radius: 10px;
     font-size: 0.95rem;
@@ -354,7 +364,7 @@
     width: min(100%, 360px);
     justify-content: center;
     font-size: 0.95rem;
-    min-height: 42px;
+    min-height: 44px;
   }
 
   .header-tools {
@@ -379,7 +389,7 @@
 
   .tool-btn {
     width: 100%;
-    min-height: 42px;
+    min-height: 44px;
     padding-inline: 0.9rem;
   }
 
@@ -392,7 +402,7 @@
     width: min(100%, 360px);
     justify-content: center;
     font-size: 0.95rem;
-    min-height: 42px;
+    min-height: 44px;
   }
 
   .navbar-brand {
@@ -404,6 +414,24 @@
     width: 30px;
     height: 30px;
   }
+}
+
+@media (min-width: 1200px) {
+  .navbar-toggler {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .custom-navbar.scrolled .nav-inner,
+  .custom-navbar.scrolled .navbar-collapse { gap: .4rem; }
+  .custom-navbar.scrolled .main-nav { gap: .1rem !important; }
+  .custom-navbar.scrolled .nav-link { min-inline-size: 0; padding-inline: .35rem !important; }
+  .custom-navbar.scrolled .navbar-actions { gap: .35rem; }
+  .custom-navbar.scrolled .btn-whatsapp,
+  .custom-navbar.scrolled .btn-admin-login,
+  .custom-navbar.scrolled .tool-btn:not(.icon-only) { padding-inline: .65rem; }
+  .custom-navbar.scrolled .navbar-brand { font-size: 1.2rem; }
 }
 
 @media (max-width: 575.98px) {
@@ -435,7 +463,7 @@
   }
 
   .nav-link {
-    min-height: 38px;
+    min-height: 44px;
     padding: 0.55rem 0.5rem !important;
     font-size: 0.9rem;
     text-align: center;
@@ -444,13 +472,13 @@
   .btn-whatsapp {
     padding: 0.45rem 1rem;
     font-size: 0.9rem;
-    min-height: 40px;
+    min-height: 44px;
   }
 
   .btn-admin-login {
     padding: 0.45rem 1rem;
     font-size: 0.9rem;
-    min-height: 40px;
+    min-height: 44px;
   }
 }
 
@@ -460,9 +488,9 @@
   }
 
   .navbar-toggler {
-    width: 40px;
-    height: 40px;
-    flex-basis: 40px;
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
   }
 
   .header-tools {

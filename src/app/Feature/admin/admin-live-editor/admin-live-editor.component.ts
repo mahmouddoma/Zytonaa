@@ -97,7 +97,7 @@ export class AdminLiveEditorComponent implements OnInit {
     if (!this.selected) return;
 
     const existing = this.routeEdits.find(
-      (edit) => edit.selector === this.selected?.selector
+      (edit) => edit.selector === this.selected?.selector && edit.language === this.languageService.language
     );
 
     this.liveEditorService
@@ -108,6 +108,7 @@ export class AdminLiveEditorComponent implements OnInit {
         type: this.selected.type,
         value: this.selected.value,
         label: this.selected.label,
+        language: this.languageService.language,
       })
       .subscribe({
         next: () => {
@@ -188,7 +189,7 @@ export class AdminLiveEditorComponent implements OnInit {
 
   private selectElement(element: HTMLElement): void {
     const selector = this.getSelector(element);
-    const existing = this.routeEdits.find((edit) => edit.selector === selector);
+    const existing = this.routeEdits.find((edit) => edit.selector === selector && edit.language === this.languageService.language);
     const isImage = this.isImageElement(element);
 
     this.selected = {

@@ -1,10 +1,12 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, catchError, of, switchMap, takeUntil } from 'rxjs';
 import { NewsService } from '../../shared/services/news/news.service';
-import { NewsArticle } from '../../shared/models/admin/admin.models';
+import { NewsArticle, PagedResult } from '../../shared/models/admin/admin.models';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { LanguageService } from '../../shared/services/language/language.service';
+import { SectionNavigationService } from '../../shared/services/navigation/section-navigation.service';
+import { applyImageFallback } from '../../shared/utils/main-info.helper';
 import { logError } from '../../shared/utils/logger';
 
 @Component({
@@ -20,18 +22,65 @@ export class NewsComponentComponent implements OnInit, OnDestroy {
   newsArticles: NewsArticle[] = [];
   selectedArticle: NewsArticle | null = null;
   loading = false;
+  loadError = false;
   detailsLoading = false;
   page = 1;
-  pageSize = 6;
+  readonly pageSize = 6;
   totalCount = 0;
   private readonly destroy$ = new Subject<void>();
+  private readonly pageTrigger$ = new Subject<number>();
+  private readonly detailsTrigger$ = new Subject<string>();
 
   constructor(
     private newsService: NewsService,
-    private languageService: LanguageService
+    public languageService: LanguageService,
+    private sectionNav: SectionNavigationService
   ) {}
 
   ngOnInit(): void {
+    this.pageTrigger$
+      .pipe(
+        switchMap((page) => {
+          this.loading = true;
+          this.loadError = false;
+          return this.newsService.getNewsPage(page, this.pageSize).pipe(
+            catchError((err) => {
+              logError('Error fetching news:', err);
+              return of(null);
+            })
+          );
+        }),
+        takeUntil(this.destroy$)
+      )
+      .subscribe((result: PagedResult<NewsArticle> | null) => {
+        this.loading = false;
+        if (!result) {
+          this.loadError = true;
+          return;
+        }
+        this.newsArticles = [...result.items].sort(
+          (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
+        );
+        this.totalCount = result.totalCount;
+      });
+
+    this.detailsTrigger$
+      .pipe(
+        switchMap((id) =>
+          this.newsService.getNewsDetails(id).pipe(
+            catchError((err) => {
+              logError('Error fetching news details:', err);
+              return of(null);
+            })
+          )
+        ),
+        takeUntil(this.destroy$)
+      )
+      .subscribe((details) => {
+        if (details) this.selectedArticle = details;
+        this.detailsLoading = false;
+      });
+
     this.languageService.languageChanges$
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => this.loadNews());
@@ -43,25 +92,7 @@ export class NewsComponentComponent implements OnInit, OnDestroy {
   }
 
   loadNews(): void {
-    this.loading = true;
-    this.newsService
-      .getNewsPage(this.page, this.pageSize)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (result) => {
-          this.newsArticles = result.items.sort(
-            (a, b) =>
-              new Date(b.publishDate).getTime() -
-              new Date(a.publishDate).getTime()
-          );
-          this.totalCount = result.totalCount;
-          this.loading = false;
-        },
-        error: (err) => {
-          logError('Error fetching news:', err);
-          this.loading = false;
-        },
-      });
+    this.pageTrigger$.next(this.page);
   }
 
   get totalPages(): number {
@@ -76,10 +107,15 @@ export class NewsComponentComponent implements OnInit, OnDestroy {
     return this.newsArticles.slice(1);
   }
 
+  get forwardArrowIcon(): string {
+    return this.languageService.language === 'ar' ? 'bi-arrow-left-short' : 'bi-arrow-right-short';
+  }
+
   goToPage(page: number): void {
     if (page < 1 || page > this.totalPages || page === this.page) return;
     this.page = page;
     this.loadNews();
+    this.sectionNav.scrollToSection('news');
   }
 
   openDetails(article: NewsArticle): void {
@@ -87,25 +123,20 @@ export class NewsComponentComponent implements OnInit, OnDestroy {
     if (!article.id) return;
 
     this.detailsLoading = true;
-    this.newsService
-      .getNewsDetails(article.id)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (details) => {
-          this.selectedArticle = details;
-          this.detailsLoading = false;
-        },
-        error: (err) => {
-          logError('Error fetching news details:', err);
-          this.detailsLoading = false;
-        },
-      });
+    this.detailsTrigger$.next(article.id);
+  }
+
+  /** Locale-aware date formatting that follows the active UI language. */
+  formatDate(value: Date | string | null | undefined): string {
+    if (!value) return '';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+    const locale = this.languageService.language === 'ar' ? 'ar-EG' : 'en-US';
+    return new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
   }
 
   useFallbackImage(event: Event): void {
-    const image = event.target as HTMLImageElement | null;
-    if (!image || image.src.includes(this.fallbackNewsImage)) return;
-    image.src = this.fallbackNewsImage;
+    applyImageFallback(event, this.fallbackNewsImage);
   }
 
   imageSource(article: NewsArticle | null | undefined): string {
@@ -115,7 +146,7 @@ export class NewsComponentComponent implements OnInit, OnDestroy {
   articleExcerpt(article: NewsArticle | null | undefined, limit = 150): string {
     const content = article?.content?.trim() ?? '';
     if (content.length <= limit) return content;
-    return `${content.slice(0, limit).trim()}...`;
+    return `${content.slice(0, limit).trim()}…`;
   }
 
   trackByArticle(_: number, article: NewsArticle): string {

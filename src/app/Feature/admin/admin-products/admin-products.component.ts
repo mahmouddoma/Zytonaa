@@ -1,6 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { AdminListControlsComponent } from '../shared/admin-list-controls/admin-list-controls.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { ProductService } from '../../../shared/services/product/product.service';
 import { StorageService } from '../../../shared/services/storage/storage.service';
 import { Category, Product } from '../../../shared/models/admin/admin.models';
@@ -13,13 +16,30 @@ import { CategoryService } from '../../../shared/services/category/category.serv
 @Component({
   selector: 'app-admin-products',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, TranslatePipe, AdminListControlsComponent],
   templateUrl: './admin-products.component.html',
   styleUrl: './admin-products.component.css',
 })
-export class AdminProductsComponent implements OnInit {
+export class AdminProductsComponent implements OnInit, OnDestroy {
+  private listRequest?: Subscription;
+  search = '';
+  page = 1;
+  readonly pageSize = 50;
+  totalCount = 0;
+  isListLoading = false;
+  listError = false;
+
+  get totalPages(): number { return Math.max(1, Math.ceil(this.totalCount / this.pageSize)); }
+  goToPage(page: number): void {
+    if (page < 1 || page > this.totalPages || page === this.page) return;
+    this.page = page;
+    this.loadProducts();
+  }
+
   products: Product[] = [];
   categories: Category[] = [];
+  operationError = '';
+  operationSuccess = '';
   showModal = false;
   editMode = false;
   selectedProduct: Product | null = null;
@@ -44,6 +64,7 @@ export class AdminProductsComponent implements OnInit {
   constructor(
     private productService: ProductService,
     private categoryService: CategoryService,
+    private route: ActivatedRoute,
     private storageService: StorageService,
     private languageService: LanguageService,
   ) {}
@@ -55,23 +76,36 @@ export class AdminProductsComponent implements OnInit {
   ngOnInit(): void {
     this.loadProducts();
     this.loadCategories();
+    if (this.route.snapshot.queryParamMap.get('action') === 'create') this.openAddModal();
   }
 
+  ngOnDestroy(): void { this.listRequest?.unsubscribe(); }
+
+  applySearch(value: string): void { this.search = value; this.page = 1; this.loadProducts(); }
+
   loadProducts(): void {
-    this.productService.getAdminProducts().subscribe({
+    this.listRequest?.unsubscribe();
+    this.isListLoading = true;
+    this.listError = false;
+    this.listRequest = this.productService.getAdminProducts(this.page, this.pageSize, this.search).subscribe({
       next: (result) => {
+        this.isListLoading = false;
+        this.totalCount = result.totalCount;
+        if (this.page > this.totalPages) { this.page = this.totalPages; this.loadProducts(); return; }
         this.products = result.items;
       },
       error: (err) => {
+        this.isListLoading = false;
+        this.listError = true;
         logError('Error fetching products:', err);
       },
     });
   }
 
   loadCategories(): void {
-    this.categoryService.getAdminCategories(1, 500).subscribe({
+    this.categoryService.getAllAdminCategories().subscribe({
       next: (result) => {
-        this.categories = result.items;
+        this.categories = result;
       },
       error: (err) => {
         logError('Error fetching categories for products:', err);
@@ -80,6 +114,8 @@ export class AdminProductsComponent implements OnInit {
   }
 
   openAddModal(): void {
+    this.operationError = '';
+    this.operationSuccess = '';
     this.editMode = false;
     this.formData = {
       id: 0,
@@ -99,6 +135,8 @@ export class AdminProductsComponent implements OnInit {
   }
 
   openEditModal(product: Product): void {
+    this.operationError = '';
+    this.operationSuccess = '';
     this.editMode = true;
     this.selectedProduct = product;
     this.formData = {
@@ -128,7 +166,7 @@ export class AdminProductsComponent implements OnInit {
     if (file) {
       if (!isAllowedImageFile(file)) {
         this.selectedFile = null;
-        alert(this.t('adminImageUploadError'));
+        this.operationError = this.t('adminImageUploadError');
         return;
       }
 
@@ -137,12 +175,13 @@ export class AdminProductsComponent implements OnInit {
         this.formData.img = await this.storageService.imageToBase64(file);
       } catch (error) {
         logError('Error converting image:', error);
-        alert(this.t('adminImageUploadError'));
+        this.operationError = this.t('adminImageUploadError');
       }
     }
   }
 
   saveProduct(): void {
+    this.operationError = '';
     const nameAr = (this.formData.nameAr || this.formData.name || '').trim();
     const nameEn = (this.formData.nameEn || '').trim();
     const descriptionAr = (
@@ -153,7 +192,7 @@ export class AdminProductsComponent implements OnInit {
     const descriptionEn = (this.formData.descriptionEn || '').trim();
 
     if (!nameAr || !descriptionAr || (!this.selectedFile && !this.editMode)) {
-      alert(this.t('adminRequiredImage'));
+      this.operationError = this.t('adminRequiredImage');
       return;
     }
 
@@ -166,6 +205,8 @@ export class AdminProductsComponent implements OnInit {
     formData.append('DescriptionEn', descriptionEn);
     if (this.formData.categoryId) {
       formData.append('CategoryId', String(this.formData.categoryId));
+    } else if (this.editMode) {
+      formData.append('ClearCategory', 'true');
     }
     formData.append('DisplayOrder', String(this.formData.displayOrder ?? 0));
     formData.append('IsActive', String(this.formData.isActive ?? true));
@@ -180,10 +221,11 @@ export class AdminProductsComponent implements OnInit {
           next: () => {
             this.loadProducts();
             this.closeModal();
+            this.operationSuccess = this.t('adminSaved');
           },
           error: (err) => {
             logError('Error updating product', err);
-            alert(this.t('adminProductUpdateError'));
+            this.operationError = this.t('adminProductUpdateError');
           },
         });
     } else {
@@ -191,16 +233,19 @@ export class AdminProductsComponent implements OnInit {
         next: () => {
           this.loadProducts();
           this.closeModal();
+          this.operationSuccess = this.t('adminSaved');
         },
         error: (err) => {
           logError('Error creating product', err);
-          alert(this.t('adminProductCreateError'));
+          this.operationError = this.t('adminProductCreateError');
         },
       });
     }
   }
 
   deleteProduct(product: Product): void {
+    this.operationError = '';
+    this.operationSuccess = '';
     if (
       confirm(
         this.t('adminDeleteProductConfirm').replace('{name}', product.name),
@@ -209,10 +254,11 @@ export class AdminProductsComponent implements OnInit {
       this.productService.deleteProduct(product.id).subscribe({
         next: () => {
           this.loadProducts();
+            this.operationSuccess = this.t('adminDeleted');
         },
         error: (err) => {
           logError('Error deleting product', err);
-          alert(this.t('adminProductDeleteError'));
+          this.operationError = this.t('adminProductDeleteError');
         },
       });
     }

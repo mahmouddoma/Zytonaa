@@ -1,70 +1,41 @@
-<div class="login-container">
+﻿<div class="login-container" [attr.dir]="languageService.language === 'ar' ? 'rtl' : 'ltr'">
   <div class="login-card">
+    <div class="login-language"><button type="button" (click)="languageService.toggle()">{{ 'language' | tr }}</button></div>
     <div class="login-header">
-      <h1>{{ 'adminLoginTitle' | tr }}</h1>
-      <p>{{ 'adminLoginSubtitle' | tr }}</p>
+      <h1>{{ changeRequired ? text('تغيير كلمة المرور', 'Change password') : ('adminLoginTitle' | tr) }}</h1>
+      <p>{{ changeRequired ? text('في أول دخول، اختر كلمة مرور جديدة قبل الدخول للوحة التحكم.', 'Choose a new password before entering the dashboard for the first time.') : text('سجّل الدخول باستخدام اسم المستخدم وكلمة المرور.', 'Sign in with your username and password.') }}</p>
     </div>
-
     <form (ngSubmit)="onSubmit()" class="login-form">
-      <div class="form-group">
-        <label for="email">{{ 'email' | tr }}</label>
-        <input
-          type="email"
-          id="email"
-          [(ngModel)]="email"
-          name="email"
-          placeholder="admin@example.com"
-          class="form-input"
-          [disabled]="isLoading || otpSent"
-        />
+      <div class="form-group" *ngIf="!changeRequired">
+        <label for="username">{{ text('اسم المستخدم', 'Username') }}</label>
+        <input id="username" name="username" type="text" [(ngModel)]="username" class="form-input" dir="ltr" autocomplete="username" required [disabled]="isLoading" />
       </div>
-
-      <div class="form-group" *ngIf="otpSent">
-        <label for="otp">{{ 'adminOtp' | tr }}</label>
-        <input
-          type="text"
-          id="otp"
-          [(ngModel)]="otp"
-          name="otp"
-          [placeholder]="'adminOtpPlaceholder' | tr"
-          class="form-input"
-          maxlength="6"
-          inputmode="numeric"
-          [disabled]="isLoading"
-        />
+      <div class="form-group" *ngIf="!changeRequired">
+        <label for="password">{{ text('كلمة المرور', 'Password') }}</label>
+        <div class="password-input">
+          <input id="password" name="password" [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" class="form-input" dir="ltr" autocomplete="current-password" required [disabled]="isLoading" />
+          <button type="button" class="toggle-password" (click)="showPassword = !showPassword" [disabled]="isLoading" [attr.aria-label]="showPassword ? text('إخفاء كلمة المرور', 'Hide password') : text('إظهار كلمة المرور', 'Show password')" [attr.aria-pressed]="showPassword"><i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'" aria-hidden="true"></i></button>
+        </div>
       </div>
-
-      <div class="delivery-message" *ngIf="deliveryMessage">
-        {{ deliveryMessage }}
-      </div>
-
-      <div class="error-message" *ngIf="errorMessage">
-        {{ errorMessage }}
-      </div>
-
-      <button type="submit" class="login-btn" [disabled]="isLoading">
-        <span *ngIf="!isLoading && !otpSent">{{ 'adminSendOtp' | tr }}</span>
-        <span *ngIf="!isLoading && otpSent">{{ 'adminVerifyEnter' | tr }}</span>
-        <span *ngIf="isLoading">{{ 'adminPleaseWait' | tr }}</span>
-      </button>
-
-      <button
-        type="button"
-        class="secondary-btn"
-        *ngIf="otpSent"
-        (click)="otpSent = false; otp = ''; deliveryMessage = ''"
-      >
-        {{ 'adminChangeEmail' | tr }}
-      </button>
-
-      <button type="button" class="portfolio-btn" (click)="goToPortfolio()">
-        <i class="bi bi-arrow-left-short"></i>
-        <span>{{ 'adminBackToPortfolio' | tr }}</span>
-      </button>
+      <ng-container *ngIf="changeRequired">
+        <div class="form-group">
+          <label for="newPassword">{{ text('كلمة المرور الجديدة', 'New password') }}</label>
+          <div class="password-input">
+            <input id="newPassword" name="newPassword" [type]="showNewPassword ? 'text' : 'password'" [(ngModel)]="newPassword" class="form-input" dir="ltr" autocomplete="new-password" minlength="12" maxlength="128" required [disabled]="isLoading" />
+            <button type="button" class="toggle-password" (click)="showNewPassword = !showNewPassword" [disabled]="isLoading" [attr.aria-label]="showNewPassword ? text('إخفاء كلمة المرور الجديدة', 'Hide new password') : text('إظهار كلمة المرور الجديدة', 'Show new password')" [attr.aria-pressed]="showNewPassword"><i class="bi" [ngClass]="showNewPassword ? 'bi-eye-slash' : 'bi-eye'" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">{{ text('تأكيد كلمة المرور الجديدة', 'Confirm new password') }}</label>
+          <div class="password-input">
+            <input id="confirmPassword" name="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'" [(ngModel)]="confirmPassword" class="form-input" dir="ltr" autocomplete="new-password" minlength="12" maxlength="128" required [disabled]="isLoading" />
+            <button type="button" class="toggle-password" (click)="showConfirmPassword = !showConfirmPassword" [disabled]="isLoading" [attr.aria-label]="showConfirmPassword ? text('إخفاء تأكيد كلمة المرور', 'Hide password confirmation') : text('إظهار تأكيد كلمة المرور', 'Show password confirmation')" [attr.aria-pressed]="showConfirmPassword"><i class="bi" [ngClass]="showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </ng-container>
+      <div class="error-message" role="alert" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <button type="submit" class="login-btn" [disabled]="isLoading">{{ isLoading ? ('adminPleaseWait' | tr) : (changeRequired ? text('حفظ ودخول', 'Save and sign in') : text('تسجيل الدخول', 'Sign in')) }}</button>
+      <button type="button" class="portfolio-btn" (click)="goToPortfolio()">{{ 'adminBackToPortfolio' | tr }}</button>
     </form>
-
-    <div class="login-footer">
-      <p>{{ 'adminFooter' | tr }}</p>
-    </div>
   </div>
 </div>

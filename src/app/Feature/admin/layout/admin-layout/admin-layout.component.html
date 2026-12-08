@@ -15,7 +15,7 @@
     type="button"
     [class.is-visible]="isMobile && isSidebarOpen"
     (click)="closeSidebar()"
-    aria-label="Close sidebar"
+  [attr.aria-label]="'adminCloseSidebar' | tr"
   ></button>
 
   <div class="admin-workspace">

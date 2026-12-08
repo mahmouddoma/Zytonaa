@@ -14,7 +14,10 @@
     </button>
   </div>
 
-  <div class="pdfs-grid">
+  <div *ngIf="!showModal && operationError" class="alert alert-danger" role="alert">{{ operationError }}</div>
+  <div *ngIf="!showModal && operationSuccess" class="alert alert-success" role="status">{{ operationSuccess }}</div>
+  <app-admin-list-controls [loading]="isListLoading" [error]="listError" [itemCount]="pdfFiles.length" [page]="page" [totalPages]="totalPages" label="adminPdfs" (retry)="loadPdfs()" (pageChange)="goToPage($event)" (searchChange)="applySearch($event)"></app-admin-list-controls>
+  <div class="pdfs-grid" *ngIf="!isListLoading && !listError">
     <div class="pdf-card" *ngFor="let pdf of pdfFiles">
       <div class="pdf-icon">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
@@ -76,6 +79,7 @@
       </div>
 
       <form class="modal-form" (ngSubmit)="savePdf()">
+        <div *ngIf="operationError" class="alert alert-danger" role="alert">{{ operationError }}</div>
         <div class="form-group">
           <label>{{ 'adminFileName' | tr }}</label>
           <input

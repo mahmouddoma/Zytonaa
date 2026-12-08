@@ -1,100 +1,149 @@
-/* Floating Actions Container */
+/* Accessibility Skip Link */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: 1rem;
+  z-index: 2000;
+  padding: 0.65rem 1.15rem;
+  border-radius: 10px;
+  background: var(--zy-primary);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: inset-block-start 0.2s ease;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* Scroll Progress Indicator */
+.scroll-progress-track {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3px;
+  z-index: 1200;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--zy-primary), var(--zy-accent));
+  transition: width 0.08s linear;
+}
+
+/* Floating Actions Container (Logical RTL/LTR end corner) */
 .floating-actions {
   position: fixed;
-  bottom: max(2rem, env(safe-area-inset-bottom));
-  right: max(2rem, env(safe-area-inset-right));
+  inset-block-end: max(1.5rem, env(safe-area-inset-bottom));
+  inset-inline-end: max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
   display: flex;
   flex-direction: column-reverse;
-  gap: 1rem;
-  z-index: 900;
+  gap: 0.85rem;
+  z-index: 1050;
   align-items: center;
 }
 
 /* Base FAB Button */
 .fab-btn {
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    background-color 0.25s ease,
+    opacity 0.3s ease;
 }
 
 .fab-btn:hover {
-  transform: scale(1.1);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  transform: scale(1.08);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.26);
 }
 
 /* Back To Top */
 .back-to-top-btn {
-  background: #2ea35f;
+  background: var(--zy-primary);
   color: #fff;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(20px) scale(0.8);
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  transform: translateY(16px) scale(0.85);
 }
 
 .back-to-top-btn.show {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(0) scale(1);
 }
 
 .back-to-top-btn:hover {
-  background: #1b8e4b;
+  background: var(--zy-primary-2);
   transform: translateY(-3px) scale(1.05);
 }
 
 /* Social Toggle */
 .social-toggle-btn {
-  background: #1a2420;
-  color: #fff;
+  background: var(--zy-surface-2);
+  color: var(--zy-heading);
+  border: 1px solid var(--zy-border);
   z-index: 2;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .social-toggle-btn:hover {
-  background: #2ea35f;
-  transform: scale(1.1) rotate(90deg);
+  background: var(--zy-primary);
+  color: #fff;
 }
 
 /* Social Menu Items */
 .social-menu {
+  position: absolute;
+  inset-block-end: calc(100% + 0.35rem);
+  inset-inline: 0;
+  width: max-content;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  margin-bottom: 0.5rem;
+  gap: 0.75rem;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.social-menu.show {
+  pointer-events: auto;
+  visibility: visible;
 }
 
 .social-btn {
-  width: 45px;
-  height: 45px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   text-decoration: none;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   opacity: 0;
-  transform: translateY(20px) scale(0.5);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: translateY(16px) scale(0.5);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    opacity 0.25s ease;
 }
 
-/* Reveal State: When menu has .show class */
 .social-menu.show .social-btn {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
 
-/* Stagger Delays - Items appearing one by one */
 .social-menu.show .social-btn:nth-child(2) {
   transition-delay: 0.05s;
 }
@@ -104,12 +153,16 @@
 }
 
 .social-btn:hover {
-  transform: scale(1.1) translateX(-5px) !important;
+  transform: scale(1.1) !important;
   transition-delay: 0s !important;
 }
 
 .social-btn.facebook {
   background: #1877f2;
+}
+
+.social-btn.linkedin {
+  background: #0a66c2;
 }
 
 .social-btn.instagram {
@@ -130,7 +183,7 @@
 :host-context(body.theme-light) .social-toggle-btn {
   background: #ffffff;
   color: var(--zy-heading);
-  border: 1px solid rgba(15, 61, 38, 0.14);
+  border: 1px solid var(--zy-border);
 }
 
 :host-context(body.theme-light) .social-toggle-btn:hover {
@@ -141,19 +194,25 @@
 /* Mobile Adjustments */
 @media (max-width: 768px) {
   .floating-actions {
-    bottom: max(1rem, env(safe-area-inset-bottom));
-    right: max(1rem, env(safe-area-inset-right));
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    inset-inline-end: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
     gap: 0.65rem;
   }
 
   .fab-btn {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     font-size: 1.1rem;
   }
 
   .social-btn {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
+}
+
+.fab-btn:focus-visible,
+.social-btn:focus-visible {
+  outline: 3px solid var(--zy-accent-2);
+  outline-offset: 3px;
 }

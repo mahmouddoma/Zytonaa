@@ -21,10 +21,10 @@ export class ProductService {
       .pipe(map((items) => items.map((item) => this.normalizeProduct(item))));
   }
 
-  getProductsPage(page = 1, pageSize = 12): Observable<PagedResult<Product>> {
+  getProductsPage(page = 1, pageSize = 12, search = ''): Observable<PagedResult<Product>> {
     return this.http
       .get<PagedResult<any>>(`${environment.apiUrl}/products`, {
-        params: { lang: this.languageService.language, paged: true, page, pageSize },
+        params: { lang: this.languageService.language, paged: true, page, pageSize, search: search.trim() },
       })
       .pipe(
         map((result) => ({

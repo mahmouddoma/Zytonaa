@@ -1,12 +1,25 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
-import { ContentService } from '../../shared/services/content/content.service';
 import { ThemeService } from '../../shared/services/theme/theme.service';
 import { LanguageService } from '../../shared/services/language/language.service';
 import { MainInfoPublicDto } from '../../shared/models/admin/admin.models';
 import { MainInfoService } from '../../shared/services/main-info/main-info.service';
+import {
+  PublicSectionId,
+  SectionNavigationService,
+} from '../../shared/services/navigation/section-navigation.service';
+import {
+  DEFAULT_LOGO_PATH,
+  buildWhatsappUrl,
+} from '../../shared/utils/main-info.helper';
 import { logWarning } from '../../shared/utils/logger';
+
+interface NavSectionItem {
+  id: PublicSectionId;
+  labelKey: string;
+  route: string;
+}
 
 @Component({
   selector: 'app-navbar',
@@ -16,49 +29,65 @@ import { logWarning } from '../../shared/utils/logger';
   styleUrl: './navbar.component.css',
 })
 export class NavbarComponent implements OnInit, OnDestroy {
-  private readonly fallbackLogoUrl = 'assets/images/profilePic.png';
+  readonly navItems: readonly NavSectionItem[] = [
+    { id: 'home', labelKey: 'home', route: '/' },
+    { id: 'about', labelKey: 'about', route: '/about' },
+    { id: 'products', labelKey: 'products', route: '/products' },
+    { id: 'news', labelKey: 'news', route: '/news' },
+    { id: 'contact', labelKey: 'contact', route: '/contact' },
+  ];
 
-  brand: { name: string; logo: string } | null = null;
-  links: Array<{ label: string; route: string; exact?: boolean }> = [];
-  cta: { text: string; url: string } | null = null;
   info: MainInfoPublicDto | null = null;
   logoLoadFailed = false;
+  isScrolled = false;
+  activeSection: PublicSectionId = 'home';
   private readonly destroy$ = new Subject<void>();
 
   constructor(
-    private content: ContentService,
     private mainInfoService: MainInfoService,
+    private sectionNav: SectionNavigationService,
+    private router: Router,
     public themeService: ThemeService,
     public languageService: LanguageService
-  ) {
-    window.addEventListener('scroll', () => {
-      const nav = document.querySelector('.custom-navbar');
-      if (window.scrollY > 20) {
-        nav?.classList.add('scrolled');
-      } else {
-        nav?.classList.remove('scrolled');
-      }
-    });
-  }
+  ) {}
 
   ngOnInit(): void {
-    this.content
-      .getSection<any>('navbar')
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((nv) => {
-        this.brand = nv.brand;
-        this.links = nv.links ?? [];
-        this.cta = nv.cta ?? null;
-      });
+    this.updateScrolledState();
 
     this.languageService.languageChanges$
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => this.loadMainInfo());
+
+    this.sectionNav.activeSection$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((section) => {
+        this.activeSection = section;
+      });
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.updateScrolledState();
+  }
+
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    this.updateScrolledState();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    this.closeMenu();
+  }
+
+  private updateScrolledState(): void {
+    if (typeof window === 'undefined') return;
+    this.isScrolled = window.scrollY >= window.innerHeight * 0.15;
   }
 
   private loadMainInfo(): void {
@@ -75,24 +104,32 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   get logoUrl(): string {
-    if (this.logoLoadFailed) return this.fallbackLogoUrl;
-    return this.info?.logoUrl || this.brand?.logo || this.fallbackLogoUrl;
+    if (this.logoLoadFailed) return DEFAULT_LOGO_PATH;
+    return this.info?.logoUrl || DEFAULT_LOGO_PATH;
   }
 
   get companyName(): string {
-    return this.info?.companyName || this.brand?.name || 'Zytonaa';
+    return this.info?.companyName || (this.languageService.language === 'ar' ? 'زيتونة' : 'Zytonaa');
   }
 
   get whatsappUrl(): string {
-    const raw = this.info?.whatsAppPhone || this.cta?.url || '';
-    if (raw.startsWith('http')) return raw;
-
-    const phone = raw.replace(/[^\d]/g, '') || '201066670226';
-    return `https://wa.me/${phone}`;
+    return buildWhatsappUrl(this.info?.whatsAppPhone);
   }
 
   t(key: string): string {
     return this.languageService.t(key);
+  }
+
+  navigateToSection(event: Event, sectionId: PublicSectionId, route: string): void {
+    event.preventDefault();
+    this.closeMenu();
+
+    if (this.router.url.startsWith('/admin')) {
+      this.router.navigate([route]);
+      return;
+    }
+
+    this.sectionNav.scrollToSection(sectionId);
   }
 
   toggleLanguage(): void {

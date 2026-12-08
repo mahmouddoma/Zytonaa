@@ -1,70 +1,80 @@
-<section class="contact-section py-5">
+<div class="contact-section py-5">
     <div class="container container-narrow px-3 px-sm-4">
         <div class="row g-4 align-items-stretch">
-            <div class="col-12 col-lg-6">
+            <div class="col-12 col-lg-6 gsap-reveal">
                 <div class="card-zy p-4 p-md-4 h-100 d-flex flex-column">
                     <h2 class="section-title mb-3">{{ 'contactTitle' | tr }}</h2>
                     <p class="contact-intro lead-muted mb-4">{{ 'contactIntro' | tr }}</p>
 
-                    <form #f="ngForm" class="row g-3 mt-auto">
+                    <div *ngIf="submitStatus === 'success'" class="alert alert-success" role="status" aria-live="polite">
+                        <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>{{ 'contactSuccessMessage' | tr }}
+                    </div>
+                    <div *ngIf="submitStatus === 'error'" class="alert alert-danger" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>{{ 'contactSendError' | tr }}
+                    </div>
+
+                    <form #f="ngForm" (ngSubmit)="submitEmail(f)" class="row g-3 mt-auto" novalidate>
                         <div class="col-12">
-                            <label class="form-label">{{ 'name' | tr }}</label>
-                            <input class="form-control" name="name" [(ngModel)]="model.name" required
-                                [placeholder]="'fullName' | tr" />
+                            <label class="form-label" for="contactName">{{ 'name' | tr }}</label>
+                            <input id="contactName" class="form-control" name="name" [(ngModel)]="model.name"
+                                required autocomplete="name" [placeholder]="'fullName' | tr" />
                         </div>
 
                         <div class="col-12">
-                            <label class="form-label">{{ 'email' | tr }}</label>
-                            <input class="form-control" type="email" name="email" [(ngModel)]="model.email" required
-                                [placeholder]="placeholders.email" />
+                            <label class="form-label" for="contactEmail">{{ 'email' | tr }}</label>
+                            <input id="contactEmail" class="form-control" type="email" name="email"
+                                [(ngModel)]="model.email" required email autocomplete="email"
+                                placeholder="name@example.com" dir="ltr" />
                         </div>
 
                         <div class="col-12">
-                            <label class="form-label">{{ 'message' | tr }}</label>
-                            <textarea rows="4" class="form-control" name="message" [(ngModel)]="model.message" required
-                                [placeholder]="'writeMessage' | tr"></textarea>
+                            <label class="form-label" for="contactMessage">{{ 'message' | tr }}</label>
+                            <textarea id="contactMessage" rows="4" class="form-control" name="message"
+                                [(ngModel)]="model.message" required [placeholder]="'writeMessage' | tr"></textarea>
                         </div>
 
                         <div class="col-12 d-grid d-sm-flex gap-3">
-                            <button type="button" class="btn btn-brand flex-sm-fill" (click)="submitEmail()"
-                                [disabled]="f.invalid">
-                                <i class="bi bi-envelope me-2"></i>{{ 'sendEmail' | tr }}
+                            <button type="submit" class="btn btn-brand flex-sm-fill"
+                                [disabled]="f.invalid || isSending">
+                                <span *ngIf="isSending" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                                <i *ngIf="!isSending" class="bi bi-envelope me-2" aria-hidden="true"></i>
+                                {{ isSending ? ('contactSending' | tr) : ('sendEmail' | tr) }}
                             </button>
                             <button type="button" class="btn btn-success flex-sm-fill" (click)="submitWhatsApp()"
-                                [disabled]="!model.name || !model.message">
-                                <i class="bi bi-whatsapp me-2"></i>{{ 'sendWhatsapp' | tr }}
+                                [disabled]="!model.name.trim() || !model.message.trim() || isSending">
+                                <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>{{ 'sendWhatsapp' | tr }}
                             </button>
                         </div>
                     </form>
                 </div>
             </div>
 
-            <div class="col-12 col-lg-6">
+            <div class="col-12 col-lg-6 gsap-reveal">
                 <div class="card-zy p-4 p-md-4 h-100 d-flex flex-column">
-                    <h5 class="fw-bold mb-3">{{ 'contactInfo' | tr }}</h5>
+                    <h3 class="h5 fw-bold mb-3 contact-info-heading">{{ 'contactInfo' | tr }}</h3>
                     <ul class="list-unstyled lead-muted mb-3">
-                        <li class="mb-2">
-                            <i class="bi bi-geo-alt me-1"></i>
-                            {{ info.address || ('address' | tr) }}
+                        <li class="mb-2 d-flex align-items-start gap-2">
+                            <i class="bi bi-geo-alt text-success mt-1" aria-hidden="true"></i>
+                            <span>{{ info.address || ('address' | tr) }}</span>
                         </li>
-                        <li class="mb-2" *ngFor="let p of info.phones">
-                            <i class="bi bi-telephone me-1"></i>
-                            {{ p }}
+                        <li class="mb-2 d-flex align-items-center gap-2" *ngFor="let p of info.phones">
+                            <i class="bi bi-telephone text-success" aria-hidden="true"></i>
+                            <a [href]="'tel:' + p" class="contact-link" dir="ltr">{{ p }}</a>
                         </li>
-                        <li class="mb-2">
-                            <i class="bi bi-envelope me-1"></i>
-                            <a [href]="'mailto:' + (info.email || '')" class="contact-link">
+                        <li class="mb-2 d-flex align-items-center gap-2">
+                            <i class="bi bi-envelope text-success" aria-hidden="true"></i>
+                            <a [href]="'mailto:' + (info.email || '')" class="contact-link" dir="ltr">
                                 {{ info.email }}
                             </a>
                         </li>
                     </ul>
 
-                    <div class="ratio ratio-16x9 rounded overflow-hidden mt-auto">
-                        <iframe *ngIf="mapUrl" [src]="mapUrl" style="border: 0" loading="lazy"
+                    <div class="ratio ratio-16x9 rounded overflow-hidden mt-auto" *ngIf="mapUrl">
+                        <iframe [src]="mapUrl" [attr.title]="'contactInfo' | tr" style="border: 0" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</section>
+</div>

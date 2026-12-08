@@ -136,19 +136,17 @@ export class AdminInfoComponent implements OnInit {
   }
 
   addAddress(address?: MainInfoAddressDto): void {
-    const fullAddress = this.fullAddressText(address);
-
     this.addresses.push(
       this.fb.group({
         id: [address?.id || null],
-        line1Ar: [fullAddress, Validators.required],
-        line1En: [''],
-        line2Ar: [''],
-        line2En: [''],
-        cityAr: [''],
-        cityEn: [''],
-        stateAr: [''],
-        stateEn: [''],
+        line1Ar: [address?.line1Ar || '', Validators.required],
+        line1En: [address?.line1En || ''],
+        line2Ar: [address?.line2Ar || ''],
+        line2En: [address?.line2En || ''],
+        cityAr: [address?.cityAr || ''],
+        cityEn: [address?.cityEn || ''],
+        stateAr: [address?.stateAr || ''],
+        stateEn: [address?.stateEn || ''],
         isPrimary: [address?.isPrimary ?? false],
         displayOrder: [address?.displayOrder ?? this.addresses.length],
       })
@@ -250,35 +248,12 @@ export class AdminInfoComponent implements OnInit {
 
   private toAddressPayload(addresses: MainInfoAddressDto[]): MainInfoAddressDto[] {
     return addresses.map((address, index) => {
-      const fullAddress = this.clean(address.line1Ar);
       return {
-        id: address.id,
-        line1Ar: fullAddress,
-        line1En: fullAddress,
-        line2Ar: '',
-        line2En: '',
-        cityAr: '',
-        cityEn: '',
-        stateAr: '',
-        stateEn: '',
-        isPrimary: address.isPrimary,
+        ...address,
+        line1Ar: this.clean(address.line1Ar),
         displayOrder: address.displayOrder ?? index,
       };
     });
-  }
-
-  private fullAddressText(address?: MainInfoAddressDto): string {
-    if (!address) return '';
-
-    return [
-      address.line1Ar || address.line1En,
-      address.line2Ar || address.line2En,
-      address.cityAr || address.cityEn,
-      address.stateAr || address.stateEn,
-    ]
-      .map((part) => this.clean(part))
-      .filter(Boolean)
-      .join(' - ');
   }
 
   private clean(value: string | null | undefined): string {

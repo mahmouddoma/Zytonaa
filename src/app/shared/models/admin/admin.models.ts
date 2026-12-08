@@ -311,6 +311,7 @@ export interface DashboardOverviewDto {
 export interface AdminUserManagementDto {
   id: string;
   email: string;
+  username: string | null;
   displayName: string;
   roleName: string;
   isActive: boolean;
@@ -323,4 +324,6 @@ export interface AdminUserUpsertRequest {
   email: string;
   displayName: string;
   isActive: boolean;
+  temporaryPassword?: string;
+  username?: string;
 }

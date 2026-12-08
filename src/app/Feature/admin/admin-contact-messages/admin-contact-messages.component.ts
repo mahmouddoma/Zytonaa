@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import {
   ContactMessageDto,
   ContactMessageStatus,
@@ -36,6 +37,7 @@ export class AdminContactMessagesComponent implements OnInit {
 
   constructor(
     private messagesService: AdminContactMessagesService,
+    private route: ActivatedRoute,
     private languageService: LanguageService
   ) {}
 
@@ -48,6 +50,8 @@ export class AdminContactMessagesComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    const status = this.route.snapshot.queryParamMap.get('status') as ContactMessageStatus | null;
+    if (status && this.statuses.includes(status)) this.selectedStatus = status;
     this.loadMessages();
   }
 
@@ -97,6 +101,9 @@ export class AdminContactMessagesComponent implements OnInit {
         );
         if (this.selectedMessage?.id === updated.id) {
           this.selectedMessage = updated;
+        }
+        if (this.selectedStatus && updated.status !== this.selectedStatus) {
+          this.loadMessages();
         }
       },
       error: (err) => {

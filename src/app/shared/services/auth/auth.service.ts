@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, map, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, finalize, map, shareReplay } from 'rxjs';
 import { StorageService } from '../storage/storage.service';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -21,6 +21,7 @@ export class AuthService {
   private readonly ROLE_KEY = 'auth_role';
   private readonly PERMISSIONS_KEY = 'auth_permissions';
   private readonly REQUIRES_PASSWORD_CHANGE_KEY = 'requires_password_change';
+  private refreshInFlight?: Observable<OtpAuthResponse>;
 
   private isAuthenticatedSubject = new BehaviorSubject<boolean>(false);
   public isAuthenticated$ = this.isAuthenticatedSubject.asObservable();
@@ -53,26 +54,43 @@ export class AuthService {
       );
   }
 
+  login(username: string, password: string): Observable<{ requiresPasswordChange: boolean; accessToken: string; user?: AuthUser; expiresInSeconds?: number }> {
+    return this.http.post<{ requiresPasswordChange: boolean; accessToken: string; user?: AuthUser; expiresInSeconds?: number }>(
+      `${environment.apiUrl}/auth/login`, { username: username.trim(), password }, { withCredentials: true }
+    ).pipe(map(response => {
+      if (!response.requiresPasswordChange && response.user) this.storeAuthResponse(response as OtpAuthResponse);
+      return response;
+    }));
+  }
+
+  changeInitialPassword(token: string, currentPassword: string, newPassword: string): Observable<OtpAuthResponse> {
+    return this.http.post<OtpAuthResponse>(`${environment.apiUrl}/auth/change-initial-password`, { currentPassword, newPassword }, {
+      withCredentials: true, headers: { Authorization: `Bearer ${token}` }
+    }).pipe(map(response => this.storeAuthResponse(response)));
+  }
+
   verifyOtp(email: string, code: string): Observable<OtpAuthResponse> {
     return this.http
       .post<OtpAuthResponse>(`${environment.apiUrl}/auth/verify-otp`, {
         email: email.trim().toLowerCase(),
         code: code.trim(),
-      })
+      }, { withCredentials: true })
       .pipe(map((response) => this.storeAuthResponse(response)));
   }
 
   refreshToken(): Observable<OtpAuthResponse> {
-    const refreshToken = this.storageService.getItem(this.REFRESH_TOKEN_KEY);
-    if (!refreshToken) {
-      return throwError(() => new Error('Refresh token is missing.'));
-    }
-
-    return this.http
-      .post<OtpAuthResponse>(`${environment.apiUrl}/auth/refresh-token`, {
-        refreshToken,
+    if (this.refreshInFlight) return this.refreshInFlight;
+    this.refreshInFlight = this.http
+      .post<OtpAuthResponse>(`${environment.apiUrl}/auth/refresh-token`, {}, {
+        withCredentials: true,
+        headers: { 'X-Zytonaa-Request': '1' },
       })
-      .pipe(map((response) => this.storeAuthResponse(response)));
+      .pipe(
+        map((response) => this.storeAuthResponse(response)),
+        finalize(() => { this.refreshInFlight = undefined; }),
+        shareReplay({ bufferSize: 1, refCount: false })
+      );
+    return this.refreshInFlight;
   }
 
   getCurrentUser(): Observable<AuthUser> {
@@ -85,22 +103,17 @@ export class AuthService {
   }
 
   logout(): void {
-    const refreshToken = this.storageService.getItem(this.REFRESH_TOKEN_KEY);
-    if (refreshToken) {
-      this.http
-        .post(`${environment.apiUrl}/auth/logout`, { refreshToken })
-        .subscribe({
-          complete: () => this.performLogoutCleanup(),
-          error: () => this.performLogoutCleanup(),
-        });
-    } else {
-      this.performLogoutCleanup();
-    }
+    this.http
+      .post(`${environment.apiUrl}/auth/logout`, {}, { withCredentials: true, headers: { 'X-Zytonaa-Request': '1' } })
+      .subscribe({
+        complete: () => this.performLogoutCleanup(),
+        error: () => this.performLogoutCleanup(),
+      });
   }
 
   private storeAuthResponse(response: OtpAuthResponse): OtpAuthResponse {
     this.storageService.setItem(this.AUTH_KEY, response.accessToken);
-    this.storageService.setItem(this.REFRESH_TOKEN_KEY, response.refreshToken);
+    this.storageService.removeItem(this.REFRESH_TOKEN_KEY);
     this.storeUser(response.user);
     this.storageService.removeItem(this.REQUIRES_PASSWORD_CHANGE_KEY);
     this.isAuthenticatedSubject.next(true);

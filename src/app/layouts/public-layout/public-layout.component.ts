@@ -28,6 +28,7 @@ import { logWarning } from '../../shared/utils/logger';
 export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
   showBackToTop = false;
   showSocialMenu = false;
+  scrollProgress = 0;
   info: MainInfoPublicDto | null = null;
   private liveEditTimers: number[] = [];
   private readonly destroy$ = new Subject<void>();
@@ -57,6 +58,7 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.scheduleLiveEdits(window.location.pathname);
+    this.updateScrollState();
   }
 
   ngOnDestroy(): void {
@@ -67,22 +69,49 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
 
   @HostListener('window:scroll')
   onWindowScroll(): void {
-    this.showBackToTop = window.scrollY > window.innerHeight;
+    this.updateScrollState();
+  }
+
+  private updateScrollState(): void {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    const scrollY = window.scrollY;
+    this.showBackToTop = scrollY > window.innerHeight * 0.65;
+
+    const maxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight,
+    );
+    this.scrollProgress = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
   }
 
   scrollToTop(): void {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window === 'undefined') return;
+    const prefersReducedMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  }
+
+  skipToMain(event: Event): void {
+    event.preventDefault();
+    const main = document.getElementById('main-content');
+    main?.focus();
+    main?.scrollIntoView({ behavior: 'auto' });
   }
 
   toggleSocialMenu(): void {
     this.showSocialMenu = !this.showSocialMenu;
   }
 
+  @HostListener('document:keydown.escape')
+  closeSocialMenu(): void {
+    this.showSocialMenu = false;
+  }
+
   private scheduleLiveEdits(route: string): void {
     if (route.startsWith('/admin')) return;
 
     this.clearLiveEditTimers();
-    const routes = route === '/' ? [route] : [route, '/'];
+    const routes = ['/', '/about', '/products', '/news', '/contact'];
     for (const delay of [0, 250, 1000]) {
       const timer = window.setTimeout(() => {
         for (const routeToApply of routes) {

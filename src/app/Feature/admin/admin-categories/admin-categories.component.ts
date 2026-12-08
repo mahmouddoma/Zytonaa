@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { AdminListControlsComponent } from '../shared/admin-list-controls/admin-list-controls.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { StorageService } from '../../../shared/services/storage/storage.service';
@@ -13,12 +15,29 @@ import { logError } from '../../../shared/utils/logger';
 @Component({
   selector: 'app-admin-categories',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, TranslatePipe, AdminListControlsComponent],
   templateUrl: './admin-categories.component.html',
   styleUrl: './admin-categories.component.css',
 })
-export class AdminCategoriesComponent implements OnInit {
+export class AdminCategoriesComponent implements OnInit, OnDestroy {
+  private listRequest?: Subscription;
+  search = '';
+  page = 1;
+  readonly pageSize = 50;
+  totalCount = 0;
+  isListLoading = false;
+  listError = false;
+
+  get totalPages(): number { return Math.max(1, Math.ceil(this.totalCount / this.pageSize)); }
+  goToPage(page: number): void {
+    if (page < 1 || page > this.totalPages || page === this.page) return;
+    this.page = page;
+    this.loadCategories();
+  }
+
   categories: Category[] = [];
+  operationError = '';
+  operationSuccess = '';
   showModal = false;
   editMode = false;
   selectedCategory: Category | null = null;
@@ -47,18 +66,32 @@ export class AdminCategoriesComponent implements OnInit {
     this.loadCategories();
   }
 
+  ngOnDestroy(): void { this.listRequest?.unsubscribe(); }
+
+  applySearch(value: string): void { this.search = value; this.page = 1; this.loadCategories(); }
+
   loadCategories(): void {
-    this.categoryService.getAdminCategories().subscribe({
+    this.listRequest?.unsubscribe();
+    this.isListLoading = true;
+    this.listError = false;
+    this.listRequest = this.categoryService.getAdminCategories(this.page, this.pageSize, this.search).subscribe({
       next: (result) => {
+        this.isListLoading = false;
+        this.totalCount = result.totalCount;
+        if (this.page > this.totalPages) { this.page = this.totalPages; this.loadCategories(); return; }
         this.categories = result.items;
       },
       error: (err) => {
+        this.isListLoading = false;
+        this.listError = true;
         logError('Error fetching categories:', err);
       },
     });
   }
 
   openAddModal(): void {
+    this.operationError = '';
+    this.operationSuccess = '';
     this.editMode = false;
     this.selectedCategory = null;
     this.formData = {
@@ -75,6 +108,8 @@ export class AdminCategoriesComponent implements OnInit {
   }
 
   openEditModal(category: Category): void {
+    this.operationError = '';
+    this.operationSuccess = '';
     this.editMode = true;
     this.selectedCategory = category;
     this.formData = {
@@ -103,7 +138,7 @@ export class AdminCategoriesComponent implements OnInit {
     if (file) {
       if (!isAllowedImageFile(file)) {
         this.selectedFile = null;
-        alert(this.t('adminImageUploadError'));
+        this.operationError = this.t('adminImageUploadError');
         return;
       }
 
@@ -112,17 +147,18 @@ export class AdminCategoriesComponent implements OnInit {
         this.formData.img = await this.storageService.imageToBase64(file);
       } catch (error) {
         logError('Error converting image:', error);
-        alert(this.t('adminImageUploadError'));
+        this.operationError = this.t('adminImageUploadError');
       }
     }
   }
 
   saveCategory(): void {
+    this.operationError = '';
     const nameAr = (this.formData.nameAr || this.formData.name || '').trim();
     const nameEn = (this.formData.nameEn || '').trim();
 
     if (!nameAr || (!this.selectedFile && !this.editMode)) {
-      alert(this.t('adminRequiredImage'));
+      this.operationError = this.t('adminRequiredImage');
       return;
     }
 
@@ -144,10 +180,11 @@ export class AdminCategoriesComponent implements OnInit {
           next: (res) => {
             this.loadCategories();
             this.closeModal();
+            this.operationSuccess = this.t('adminSaved');
           },
           error: (err) => {
             logError('Error updating category', err);
-            alert(this.t('adminCategoryUpdateError'));
+            this.operationError = this.t('adminCategoryUpdateError');
           },
         });
     } else {
@@ -155,25 +192,29 @@ export class AdminCategoriesComponent implements OnInit {
         next: (res) => {
           this.loadCategories();
           this.closeModal();
+          this.operationSuccess = this.t('adminSaved');
         },
         error: (err) => {
           logError('Error creating category', err);
-          alert(this.t('adminCategoryCreateError'));
+          this.operationError = this.t('adminCategoryCreateError');
         },
       });
     }
   }
 
   deleteCategory(category: Category): void {
+    this.operationError = '';
+    this.operationSuccess = '';
     if (confirm(this.t('adminDeleteCategoryConfirm').replace('{name}', category.name))) {
       if (category.id) {
         this.categoryService.deleteCategory(category.id).subscribe({
           next: () => {
             this.loadCategories();
+            this.operationSuccess = this.t('adminDeleted');
           },
           error: (err) => {
             logError('Error deleting category', err);
-            alert(this.t('adminCategoryDeleteError'));
+            this.operationError = this.t('adminCategoryDeleteError');
           },
         });
       }

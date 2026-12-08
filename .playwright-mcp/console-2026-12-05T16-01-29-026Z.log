@@ -1,0 +1,310 @@
+[     293ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=f019f613:15048
+[     712ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5002/uploads/seed/logo.jpg:1
+[  187154ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=f019f613:15048
+[  187375ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5002/uploads/seed/logo.jpg:1
+[  197411ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=f019f613:15048
+[  197564ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5002/uploads/seed/logo.jpg:1
+[  246154ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=f019f613:15048
+[  246309ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5002/uploads/seed/logo.jpg:1
+[  286430ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=f019f613:15048
+[  286672ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5002/uploads/seed/logo.jpg:1
+[  842663ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=f019f613:15048
+[  842679ms] [WARNING] Could not load API translations; using local fallback. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  842679ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/translations?lang=en:1
+[  842809ms] [WARNING] Could not load floating social links. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  842809ms] [WARNING] Could not load navbar main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  842810ms] [WARNING] Could not load footer main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  842810ms] [ERROR] Error fetching company info: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  842810ms] [ERROR] Error fetching products company info: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  842810ms] [WARNING] Could not load public main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  842812ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/main-info?lang=en:1
+[  842813ms] [ERROR] Error fetching categories: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  842814ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/categories?lang=en:1
+[  842815ms] [ERROR] Error fetching hero products: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  842816ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/products?lang=en&paged=true&page=1&pageSize=8&search=:1
+[  842817ms] [ERROR] Error fetching PDFs: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  842818ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/pdfs?lang=en:1
+[  842819ms] [ERROR] Error fetching products: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  842821ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/products?lang=en&paged=true&page=1&pageSize=12&search=:1
+[  842822ms] [ERROR] Error fetching news: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  842824ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/news?lang=en&paged=true&page=1&pageSize=6:1
+[  842837ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  842838ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[  842839ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  842839ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[  842840ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  842841ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[  842842ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  842842ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[  842843ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  842844ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[  843056ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  843057ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[  843057ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  843058ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[  843058ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  843059ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[  843059ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  843059ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[  843060ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  843061ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[  843792ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  843793ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[  843794ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  843795ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[  843795ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  843796ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[  843796ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  843797ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[  843797ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  843798ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[  875294ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=f019f613:15048
+[  875302ms] [WARNING] Could not load API translations; using local fallback. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  875302ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/translations?lang=en:1
+[  875394ms] [WARNING] Could not load floating social links. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  875395ms] [WARNING] Could not load navbar main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  875395ms] [WARNING] Could not load footer main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  875395ms] [ERROR] Error fetching company info: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875395ms] [ERROR] Error fetching products company info: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875395ms] [WARNING] Could not load public main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  875396ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/main-info?lang=en:1
+[  875398ms] [ERROR] Error fetching categories: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875399ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/categories?lang=en:1
+[  875400ms] [ERROR] Error fetching hero products: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875400ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/products?lang=en&paged=true&page=1&pageSize=8&search=:1
+[  875401ms] [ERROR] Error fetching PDFs: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875404ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/pdfs?lang=en:1
+[  875404ms] [ERROR] Error fetching products: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875406ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/products?lang=en&paged=true&page=1&pageSize=12&search=:1
+[  875407ms] [ERROR] Error fetching news: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875408ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/news?lang=en&paged=true&page=1&pageSize=6:1
+[  875420ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875421ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[  875421ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875422ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[  875423ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875423ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[  875424ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875425ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[  875425ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875426ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[  875639ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875639ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[  875642ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875642ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[  875643ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875643ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[  875644ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875644ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[  875645ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  875645ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[  876389ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  876390ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[  876390ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  876391ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[  876392ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  876393ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[  876393ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  876394ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[  876394ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  876395ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[  937008ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=f019f613:15048
+[  937014ms] [WARNING] Could not load API translations; using local fallback. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  937014ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/translations?lang=en:1
+[  937126ms] [WARNING] Could not load floating social links. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  937127ms] [WARNING] Could not load navbar main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  937127ms] [WARNING] Could not load footer main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  937127ms] [ERROR] Error fetching company info: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937127ms] [ERROR] Error fetching products company info: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937128ms] [WARNING] Could not load public main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[  937129ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/main-info?lang=en:1
+[  937130ms] [ERROR] Error fetching categories: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937132ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/categories?lang=en:1
+[  937134ms] [ERROR] Error fetching hero products: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937135ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/products?lang=en&paged=true&page=1&pageSize=8&search=:1
+[  937135ms] [ERROR] Error fetching PDFs: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937137ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/pdfs?lang=en:1
+[  937138ms] [ERROR] Error fetching products: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937139ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/products?lang=en&paged=true&page=1&pageSize=12&search=:1
+[  937139ms] [ERROR] Error fetching news: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937140ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/news?lang=en&paged=true&page=1&pageSize=6:1
+[  937151ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937151ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[  937152ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937152ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[  937153ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937154ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[  937154ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937155ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[  937155ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937156ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[  937372ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937372ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[  937373ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937373ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[  937374ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937375ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[  937375ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937376ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[  937376ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  937377ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[  938119ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  938120ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[  938122ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  938123ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[  938123ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  938123ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[  938124ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  938125ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[  938125ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[  938126ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[ 1007950ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=f019f613:15048
+[ 1007957ms] [WARNING] Could not load API translations; using local fallback. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1007957ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/translations?lang=en:1
+[ 1008036ms] [WARNING] Could not load floating social links. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1008036ms] [WARNING] Could not load navbar main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1008037ms] [WARNING] Could not load footer main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1008037ms] [ERROR] Error fetching company info: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008037ms] [ERROR] Error fetching products company info: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008037ms] [WARNING] Could not load public main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1008038ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/main-info?lang=en:1
+[ 1008050ms] [ERROR] Error fetching categories: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008053ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/categories?lang=en:1
+[ 1008054ms] [ERROR] Error fetching hero products: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008054ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/products?lang=en&paged=true&page=1&pageSize=8&search=:1
+[ 1008055ms] [ERROR] Error fetching PDFs: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008056ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/pdfs?lang=en:1
+[ 1008056ms] [ERROR] Error fetching products: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008058ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/products?lang=en&paged=true&page=1&pageSize=12&search=:1
+[ 1008058ms] [ERROR] Error fetching news: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008060ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/news?lang=en&paged=true&page=1&pageSize=6:1
+[ 1008071ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008072ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[ 1008072ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008073ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[ 1008073ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008074ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[ 1008074ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008075ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[ 1008075ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008075ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[ 1008285ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008286ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[ 1008286ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008287ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[ 1008287ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008288ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[ 1008288ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008288ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[ 1008289ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1008289ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[ 1009037ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1009037ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[ 1009038ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1009039ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[ 1009039ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1009040ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[ 1009040ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1009041ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[ 1009041ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1009042ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[ 1439148ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=f019f613:15048
+[ 1439161ms] [WARNING] Could not load API translations; using local fallback. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1439161ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/translations?lang=en:1
+[ 1439294ms] [WARNING] Could not load floating social links. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1439294ms] [WARNING] Could not load navbar main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1439294ms] [WARNING] Could not load footer main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1439294ms] [ERROR] Error fetching company info: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439295ms] [ERROR] Error fetching products company info: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439295ms] [WARNING] Could not load public main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1439296ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/main-info?lang=en:1
+[ 1439297ms] [ERROR] Error fetching categories: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439298ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/categories?lang=en:1
+[ 1439299ms] [ERROR] Error fetching hero products: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439300ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/products?lang=en&paged=true&page=1&pageSize=8&search=:1
+[ 1439301ms] [ERROR] Error fetching PDFs: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439302ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/pdfs?lang=en:1
+[ 1439304ms] [ERROR] Error fetching products: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439308ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/products?lang=en&paged=true&page=1&pageSize=12&search=:1
+[ 1439310ms] [ERROR] Error fetching news: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439311ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/news?lang=en&paged=true&page=1&pageSize=6:1
+[ 1439328ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439329ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[ 1439330ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439330ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[ 1439332ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439333ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[ 1439333ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439334ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[ 1439335ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439335ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[ 1439532ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439532ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[ 1439534ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439537ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[ 1439538ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439539ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[ 1439540ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439541ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[ 1439546ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1439547ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[ 1440290ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1440291ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[ 1440292ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1440293ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[ 1440296ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1440297ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[ 1440299ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1440300ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[ 1440301ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1440302ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[ 1483902ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=f019f613:15048
+[ 1483909ms] [WARNING] Could not load API translations; using local fallback. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1483909ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/translations?lang=en:1
+[ 1483958ms] [WARNING] Could not load floating social links. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1483959ms] [WARNING] Could not load navbar main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1483959ms] [WARNING] Could not load footer main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1483959ms] [ERROR] Error fetching company info: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1483959ms] [ERROR] Error fetching products company info: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1483959ms] [WARNING] Could not load public main info. HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:59
+[ 1483959ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/main-info?lang=en:1
+[ 1483969ms] [ERROR] Error fetching categories: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1483970ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/categories?lang=en:1
+[ 1483970ms] [ERROR] Error fetching hero products: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1483971ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/products?lang=en&paged=true&page=1&pageSize=8&search=:1
+[ 1483971ms] [ERROR] Error fetching PDFs: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1483972ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/pdfs?lang=en:1
+[ 1483972ms] [ERROR] Error fetching products: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1483973ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/products?lang=en&paged=true&page=1&pageSize=12&search=:1
+[ 1483973ms] [ERROR] Error fetching news: HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1483974ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/news?lang=en&paged=true&page=1&pageSize=6:1
+[ 1483982ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1483983ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[ 1483984ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1483985ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[ 1483986ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1483987ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[ 1483987ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1483988ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[ 1483989ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1483989ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[ 1484223ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1484223ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[ 1484223ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1484224ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[ 1484224ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1484224ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[ 1484224ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1484225ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[ 1484225ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1484225ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1
+[ 1484958ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1484958ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/&lang=en:1
+[ 1484959ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1484959ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/about&lang=en:1
+[ 1484960ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1484960ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/products&lang=en:1
+[ 1484961ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1484961ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/news&lang=en:1
+[ 1484962ms] [ERROR] Could not apply live edits HttpErrorResponse @ http://localhost:4200/chunk-CPRY3BRC.js:54
+[ 1484962ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5002/api/live-edits?route=/contact&lang=en:1

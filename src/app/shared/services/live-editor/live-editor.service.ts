@@ -97,6 +97,8 @@ export class LiveEditorService {
         for (const edit of edits) {
           const element = this.querySelectorSafely(doc, edit.selector);
           if (!element) continue;
+          const section = this.normalizeRoute(route).slice(1);
+          if (section && !doc.getElementById(section)?.contains(element)) continue;
 
           if (edit.type === 'image' && element instanceof HTMLImageElement) {
             element.src = edit.value;

@@ -1,0 +1,40 @@
+[     517ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=8c28d334:15048
+[     682ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=8c28d334:15048
+[   19687ms] [ERROR] Error fetching products: TypeError: Cannot read properties of undefined (reading 'map')
+    at http://localhost:4200/chunk-NOBU32JG.js:48:27
+    at http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:2526:31
+    at OperatorSubscriber2._this._next (http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:823:9)
+    at Subscriber2.next (http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:526:12)
+    at http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:2526:18
+    at OperatorSubscriber2._this._next (http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:823:9)
+    at Subscriber2.next (http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:526:12)
+    at http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:3149:68
+    at OperatorSubscriber2._this._next (http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:823:9)
+    at Subscriber2.next (http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:526:12) @ http://localhost:4200/chunk-7V2K2ZHE.js:54
+[   19691ms] [ERROR] Error fetching categories for products: TypeError: Cannot read properties of undefined (reading 'map')
+    at http://localhost:4200/chunk-O76T6LSN.js:48:27
+    at http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:2526:31
+    at OperatorSubscriber2._this._next (http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:823:9)
+    at Subscriber2.next (http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:526:12)
+    at http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:2526:18
+    at OperatorSubscriber2._this._next (http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:823:9)
+    at Subscriber2.next (http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:526:12)
+    at http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:3149:68
+    at OperatorSubscriber2._this._next (http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:823:9)
+    at Subscriber2.next (http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-P6U2JBMQ.js?v=8c28d334:526:12) @ http://localhost:4200/chunk-7V2K2ZHE.js:54
+[  150101ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=8c28d334:15048
+[  150287ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=8c28d334:15048
+[  800001ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4200/@vite/client:958
+[  801041ms] [ERROR] WebSocket connection to 'ws://localhost:4200/' failed: Error in connection establishment: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:4200/@vite/client:1029
+[  802338ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=8c28d334:15048
+[  865387ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4200/@vite/client:958
+[13510522ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=8c28d334:15048
+[13511203ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4200/@vite/client:958
+[13513852ms] [ERROR] WebSocket connection to 'ws://localhost:4200/' failed: Error in connection establishment: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:4200/@vite/client:1029
+[13515110ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=8c28d334:15048
+[13518844ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4200/@vite/client:958
+[13573438ms] [ERROR] WebSocket connection to 'ws://localhost:4200/' failed: Error in connection establishment: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:4200/@vite/client:1029
+[17999040ms] [ERROR] Failed to load resource: net::ERR_TIMED_OUT @ https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap:1
+[17999161ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Users/mahmo/OneDrive/Desktop/Zytonaa/.angular/cache/19.2.19/zytonaa-portfolio/vite/deps/chunk-KQGXHOHP.js?v=8c28d334:15048
+[249330275ms] [ERROR] WebSocket connection to 'ws://localhost:4200/?token=DsPne8r2TQ_0' failed: WebSocket opening handshake timed out @ http://localhost:4200/@vite/client:796
+[249332482ms] [INFO] [vite] Direct websocket connection fallback. Check out https://vite.dev/config/server-options.html#server-hmr to remove the previous connection error. @ http://localhost:4200/@vite/client:817

@@ -69,6 +69,15 @@
           <label>{{ 'email' | tr }}</label>
           <input type="email" name="email" [(ngModel)]="form.email" required />
         </div>
+        <div class="form-group">
+          <label for="adminUsername">{{ languageService.language === 'ar' ? 'اسم المستخدم' : 'Username' }}</label>
+          <input id="adminUsername" type="text" name="username" [(ngModel)]="form.username" maxlength="100" autocomplete="off" required />
+        </div>
+
+        <div class="form-group">
+          <label for="temporaryPassword">{{ languageService.language === 'ar' ? (editMode ? 'كلمة مرور مؤقتة جديدة (اختياري)' : 'كلمة المرور المؤقتة') : (editMode ? 'New temporary password (optional)' : 'Temporary password') }}</label>
+          <input id="temporaryPassword" type="password" name="temporaryPassword" [(ngModel)]="form.temporaryPassword" minlength="12" maxlength="128" autocomplete="new-password" [required]="!editMode" />
+        </div>
 
         <label class="checkbox-row">
           <input type="checkbox" name="isActive" [(ngModel)]="form.isActive" />

@@ -1,7 +1,6 @@
 /* ===== Contact Section ===== */
 .contact-section {
-  margin-top: 3rem;
-  margin-bottom: 3rem;
+  margin-block: 0;
 }
 
 .contact-intro {
@@ -15,12 +14,16 @@
 .section-title {
   font-size: 1.6rem;
   font-weight: 700;
-  color: #e8f2ec;
+  color: var(--zy-heading);
+}
+
+.contact-info-heading {
+  color: var(--zy-heading);
 }
 
 /* نصوص هادئة */
 .lead-muted {
-  color: #a8bdb3;
+  color: var(--zy-muted);
 }
 
 /* لينك الإيميل */
@@ -38,9 +41,13 @@
 
 /* Form Labels */
 .form-label {
-  color: #e8f2ec;
+  color: var(--zy-heading);
   font-weight: 500;
   margin-bottom: 0.5rem;
+}
+
+.contact-section form .btn {
+  min-height: 46px;
 }
 
 /* أزرار */
@@ -86,11 +93,6 @@
 
 /* ===== Responsive Tweaks ===== */
 @media (max-width: 767.98px) {
-  .contact-section {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-  }
-
   .card-zy {
     padding: 1.5rem !important;
   }

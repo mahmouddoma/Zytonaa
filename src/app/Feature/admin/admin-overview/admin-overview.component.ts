@@ -1,43 +1,39 @@
-import { Component, OnInit } from '@angular/core';
+﻿import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { AdminDashboardService } from '../../../shared/services/dashboard/admin-dashboard.service';
+import { AuthService } from '../../../shared/services/auth/auth.service';
+import { DashboardOverviewDto } from '../../../shared/models/admin/admin.models';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+
+type StatKey = 'categoriesCount' | 'productsCount' | 'newsCount' | 'pdfsCount';
+interface OverviewStat { key: StatKey; label: string; icon: string; route: string; }
 
 @Component({
   selector: 'app-admin-overview',
   standalone: true,
-  imports: [CommonModule, TranslatePipe],
+  imports: [CommonModule, RouterLink, TranslatePipe],
   templateUrl: './admin-overview.component.html',
   styleUrl: './admin-overview.component.css',
 })
 export class AdminOverviewComponent implements OnInit {
-  stats = {
-    categories: 0,
-    products: 0,
-    news: 0,
-    pdfs: 0,
-    contactMessages: 0,
-    newContactMessages: 0,
-    liveEdits: 0,
-  };
-
-  constructor(private dashboardService: AdminDashboardService) {}
-
-  ngOnInit(): void {
-    this.loadStats();
-  }
-
+  loading = true;
+  loadError = false;
+  overview: DashboardOverviewDto | null = null;
+  readonly cards: OverviewStat[] = [
+    { key: 'categoriesCount', label: 'adminTotalCategories', icon: 'bi-grid', route: '/admin/categories' },
+    { key: 'productsCount', label: 'adminTotalProducts', icon: 'bi-box-seam', route: '/admin/products' },
+    { key: 'newsCount', label: 'adminTotalNews', icon: 'bi-newspaper', route: '/admin/news' },
+    { key: 'pdfsCount', label: 'adminTotalPdfs', icon: 'bi-file-earmark-pdf', route: '/admin/pdfs' },
+  ];
+  constructor(private dashboardService: AdminDashboardService, public auth: AuthService) {}
+  ngOnInit(): void { this.loadStats(); }
   loadStats(): void {
-    this.dashboardService.getOverview().subscribe((overview) => {
-      this.stats = {
-        categories: overview.categoriesCount,
-        products: overview.productsCount,
-        news: overview.newsCount,
-        pdfs: overview.pdfsCount,
-        contactMessages: overview.contactMessagesCount,
-        newContactMessages: overview.newContactMessagesCount,
-        liveEdits: overview.liveEditsCount,
-      };
+    this.loading = true;
+    this.loadError = false;
+    this.dashboardService.getOverview().subscribe({
+      next: result => { this.overview = result; this.loading = false; },
+      error: () => { this.overview = null; this.loading = false; this.loadError = true; },
     });
   }
 }

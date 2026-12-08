@@ -1,0 +1,362 @@
+- generic [ref=e3]:
+  - link "تخطي إلى المحتوى" [ref=e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation [ref=e5]:
+    - generic [ref=e6]:
+      - link [ref=e7] [cursor=pointer]:
+        - /url: /
+        - img "زيتونة" [ref=e8]
+        - strong [ref=e9]: زيتونة
+      - button "فتح القائمة" [ref=e10] [cursor=pointer]
+      - generic [ref=e12]:
+        - list [ref=e13]:
+          - listitem [ref=e14]:
+            - link "الرئيسية" [ref=e15] [cursor=pointer]:
+              - /url: "#home"
+          - listitem [ref=e16]:
+            - link "من نحن" [ref=e17] [cursor=pointer]:
+              - /url: "#about"
+          - listitem [ref=e18]:
+            - link "منتجاتنا" [ref=e19] [cursor=pointer]:
+              - /url: "#products"
+          - listitem [ref=e20]:
+            - link "الأخبار" [ref=e21] [cursor=pointer]:
+              - /url: "#news"
+          - listitem [ref=e22]:
+            - link "تواصل معنا" [ref=e23] [cursor=pointer]:
+              - /url: "#contact"
+        - generic [ref=e24]:
+          - generic [ref=e25]:
+            - button "English" [ref=e26] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e27]: 
+              - text: English
+            - button "فاتح" [ref=e28] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e29]: 
+          - link "اطلب الآن" [ref=e30] [cursor=pointer]:
+            - /url: https://wa.me/201066670226
+            - text: اطلب الآن
+            - generic [aria-hidden] [ref=e31]: 
+          - link "تسجيل الدخول" [ref=e32] [cursor=pointer]:
+            - /url: /admin/login
+            - text: تسجيل الدخول
+            - generic [aria-hidden] [ref=e33]: 
+  - main [ref=e34]:
+    - generic [ref=e36]:
+      - region "الرئيسية" [ref=e37]:
+        - generic [ref=e39]:
+          - generic [ref=e41]:
+            - generic [ref=e42]: زراعتك أجود مع زيتونة
+            - heading "حلول أسمدة ذكية لصحة التربة وجودة المحصول" [level=1] [ref=e43]
+            - paragraph [ref=e44]: نوفر منتجات وأساليب تغذية نباتية مستدامة، مدعومة بخبرة ميدانية وفريق دعم فني متخصص.
+            - generic [ref=e45]:
+              - link "تصفح المنتجات" [ref=e46] [cursor=pointer]:
+                - /url: "#products"
+                - generic [aria-hidden] [ref=e47]: 
+                - text: تصفح المنتجات
+              - link "تواصل معنا" [ref=e48] [cursor=pointer]:
+                - /url: "#contact"
+                - generic [aria-hidden] [ref=e49]: 
+                - text: تواصل معنا
+          - generic [ref=e52]:
+            - heading "زيتونة للكيماويات والحلول الزراعية" [level=2] [ref=e53]
+            - paragraph [ref=e54]: نقدم مجموعة وفيرة من المنتجات الزراعية التي تتضمن المبيدات الحشرية والمبيدات الفطرية ومبيدات الحشائش ومبيدات النيماتودا، وكذلك أكثر من 100 منتج من الأسمدة والصحة العامة.
+            - paragraph [ref=e55]: نعمل مع كبرى الشركات العالمية لتقديم أفضل التكنولوجيا الزراعية في السوق المصري.
+          - text: 
+          - generic [ref=e56]:
+            - heading "خدماتنا للمزارع والموزعين" [level=2] [ref=e57]
+            - paragraph [ref=e58]: نقدم حلولاً متكاملة لتحسين الإنتاج الزراعي من خلال تركيبات أسمدة عالية الجودة ودعم فني متخصص.
+            - generic [ref=e59]:
+              - article [ref=e61]:
+                - generic [aria-hidden] [ref=e63]: 
+                - generic [ref=e64]:
+                  - heading "توريد أسمدة ومخصبات" [level=3] [ref=e65]
+                  - paragraph [ref=e66]: نوفر مجموعة واسعة من الأسمدة العضوية والكيميائية والمخصبات الزراعية عالية الجودة مع توريد سريع ومستمر.
+                  - list [ref=e67]:
+                    - listitem [ref=e68]:
+                      - generic [aria-hidden] [ref=e69]: 
+                      - text: منتجات معتمدة ومضمونة
+                    - listitem [ref=e70]:
+                      - generic [aria-hidden] [ref=e71]: 
+                      - text: توريد سريع ومستمر
+                    - listitem [ref=e72]:
+                      - generic [aria-hidden] [ref=e73]: 
+                      - text: أسعار تنافسية
+              - article [ref=e75]:
+                - generic [aria-hidden] [ref=e77]: 
+                - generic [ref=e78]:
+                  - heading "خطط تغذية نباتية متكاملة" [level=3] [ref=e79]
+                  - paragraph [ref=e80]: نصمم برامج تسميد مخصصة بناءً على نوع التربة والمحصول والظروف المناخية لتحقيق أفضل إنتاجية.
+                  - list [ref=e81]:
+                    - listitem [ref=e82]:
+                      - generic [aria-hidden] [ref=e83]: 
+                      - text: تحليل شامل للتربة
+                    - listitem [ref=e84]:
+                      - generic [aria-hidden] [ref=e85]: 
+                      - text: برامج مخصصة لكل محصول
+                    - listitem [ref=e86]:
+                      - generic [aria-hidden] [ref=e87]: 
+                      - text: متابعة دورية
+              - article [ref=e89]:
+                - generic [aria-hidden] [ref=e91]: 
+                - generic [ref=e92]:
+                  - heading "الدعم الفني والاستشارات" [level=3] [ref=e93]
+                  - paragraph [ref=e94]: فريق متخصص جاهز لتقديم المشورة وحل المشكلات الزراعية ميدانيًا وعن بُعد.
+                  - list [ref=e95]:
+                    - listitem [ref=e96]:
+                      - generic [aria-hidden] [ref=e97]: 
+                      - text: استشارات مجانية
+                    - listitem [ref=e98]:
+                      - generic [aria-hidden] [ref=e99]: 
+                      - text: زيارات ميدانية
+                    - listitem [ref=e100]:
+                      - generic [aria-hidden] [ref=e101]: 
+                      - text: دعم فني على مدار الساعة
+              - article [ref=e103]:
+                - generic [aria-hidden] [ref=e105]: 
+                - generic [ref=e106]:
+                  - heading "توصيات بيئية ومستدامة" [level=3] [ref=e107]
+                  - paragraph [ref=e108]: نقدم حلولاً زراعية صديقة للبيئة تحافظ على صحة التربة والموارد الطبيعية.
+                  - list [ref=e109]:
+                    - listitem [ref=e110]:
+                      - generic [aria-hidden] [ref=e111]: 
+                      - text: حلول صديقة للبيئة
+                    - listitem [ref=e112]:
+                      - generic [aria-hidden] [ref=e113]: 
+                      - text: إدارة موارد مستدامة
+                    - listitem [ref=e114]:
+                      - generic [aria-hidden] [ref=e115]: 
+                      - text: شهادات عضوية
+          - generic [ref=e117]:
+            - generic [ref=e120]:
+              - generic [aria-hidden] [ref=e122]: 
+              - heading "ابدأ موسمك بقوة" [level=3] [ref=e123]
+              - paragraph [ref=e124]: اكتشف تشكيلة واسعة من الأسمدة والمبيدات المتخصصة لضمان أفضل إنتاجية لمحصولك.
+              - link "تصفح المنتجات" [ref=e125] [cursor=pointer]:
+                - /url: "#products"
+                - text: تصفح المنتجات
+                - generic [aria-hidden] [ref=e126]: 
+            - generic [ref=e129]:
+              - generic [aria-hidden] [ref=e131]: 
+              - heading "دعم فني متخصص" [level=3] [ref=e132]
+              - paragraph [ref=e133]: فريق من المهندسين الزراعيين جاهز للرد على استفساراتك وتقديم جداول تسميد مخصصة.
+              - link "تواصل معنا" [ref=e134] [cursor=pointer]:
+                - /url: "#contact"
+                - text: تواصل معنا
+                - generic [aria-hidden] [ref=e135]: 
+      - region "من نحن" [ref=e136]:
+        - generic [ref=e139]:
+          - generic [ref=e140]:
+            - heading "زيتونة للأسمدة والمخصبات الزراعية" [level=2] [ref=e141]
+            - paragraph [ref=e142]: حلول علمية لزيادة الإنتاج وتحسين جودة المحصول
+            - generic [ref=e143]:
+              - generic [aria-hidden] [ref=e144]: 
+              - generic [ref=e145]: 1191ش كورنيش النيل - مركز التجارة العالمي - قصر النيل - القاهرة
+          - generic [ref=e146]:
+            - generic [ref=e148]:
+              - generic [ref=e149]:
+                - img "زيتونة للأسمدة والمخصبات الزراعية" [ref=e150]
+                - generic [ref=e151]:
+                  - generic [ref=e152]: من نحن
+                  - heading "زيتونة للأسمدة والمخصبات الزراعية" [level=3] [ref=e153]
+              - paragraph [ref=e154]: شركة زيتونة شركة مصرية متخصصة في إنتاج وتوريد الأسمدة والمخصبات الزراعية، نعمل على تقديم حلول تغذية نباتية متكاملة تعتمد على الأسس العلمية الحديثة والتجارب الحقلية الواقعية بهدف مساعدة المزارع على تحقيق أعلى إنتاجية ممكنة بأفضل جودة.
+            - generic [ref=e156]:
+              - generic [ref=e158]:
+                - generic [aria-hidden] [ref=e160]: 
+                - heading "رؤيتنا" [level=3] [ref=e161]
+                - paragraph [ref=e162]: أن نكون من الشركات الرائدة في مجال الأسمدة والمخصبات الزراعية داخل السوق المصري.
+              - generic [ref=e164]:
+                - generic [aria-hidden] [ref=e166]: 
+                - heading "رسالتنا" [level=3] [ref=e167]
+                - list [ref=e168]:
+                  - listitem [ref=e169]:
+                    - generic [aria-hidden] [ref=e170]: 
+                    - text: تحسين النمو الخضري والجذري
+                  - listitem [ref=e171]:
+                    - generic [aria-hidden] [ref=e172]: 
+                    - text: رفع كفاءة امتصاص العناصر
+                  - listitem [ref=e173]:
+                    - generic [aria-hidden] [ref=e174]: 
+                    - text: زيادة مقاومة الإجهادات
+          - generic [ref=e177]:
+            - heading "لماذا زيتونة؟" [level=2] [ref=e178]
+            - generic [ref=e179]:
+              - generic [ref=e181]:
+                - generic [aria-hidden] [ref=e182]: 
+                - heading "سريعة الامتصاص" [level=3] [ref=e183]
+              - generic [ref=e185]:
+                - generic [aria-hidden] [ref=e186]: 
+                - heading "توصيات علمية دقيقة" [level=3] [ref=e187]
+              - generic [ref=e189]:
+                - generic [aria-hidden] [ref=e190]: 
+                - heading "نتائج واضحة في الحقل" [level=3] [ref=e191]
+              - generic [ref=e193]:
+                - generic [aria-hidden] [ref=e194]: 
+                - heading "تناسب مختلف المحاصيل" [level=3] [ref=e195]
+              - generic [ref=e197]:
+                - generic [aria-hidden] [ref=e198]: 
+                - heading "دعم فني متخصص" [level=3] [ref=e199]
+              - generic [ref=e201]:
+                - generic [aria-hidden] [ref=e202]: 
+                - heading "جودة مضمونة" [level=3] [ref=e203]
+            - generic [aria-hidden]: 
+          - generic [ref=e204]:
+            - generic [ref=e206]:
+              - generic [ref=e207]: كتالوج المنتج PDF
+              - heading "نشرات المنتجات" [level=2] [ref=e208]
+              - paragraph [ref=e209]: حمل الكتالوجات الفنية لمنتجاتنا
+            - status [ref=e210]:
+              - paragraph [ref=e212]: جاري التحميل...
+          - generic [ref=e213]:
+            - generic [ref=e214]:
+              - heading "مجالات الاستخدام" [level=2] [ref=e215]
+              - generic [ref=e216]:
+                - generic [ref=e218]:
+                  - generic [aria-hidden] [ref=e219]: 
+                  - generic [ref=e220]: المحاصيل الحقلية
+                - generic [ref=e222]:
+                  - generic [aria-hidden] [ref=e223]: 
+                  - generic [ref=e224]: محاصيل الخضر
+                - generic [ref=e226]:
+                  - generic [aria-hidden] [ref=e227]: 
+                  - generic [ref=e228]: محاصيل الفاكهة
+                - generic [ref=e230]:
+                  - generic [aria-hidden] [ref=e231]: 
+                  - generic [ref=e232]: النباتات الطبية
+            - generic [ref=e234]:
+              - heading "التزامنا بالجودة" [level=2] [ref=e235]
+              - list [ref=e236]:
+                - listitem [ref=e237]:
+                  - generic [aria-hidden] [ref=e238]: 
+                  - generic [ref=e239]: اختيار خامات عالية الكفاءة
+                - listitem [ref=e240]:
+                  - generic [aria-hidden] [ref=e241]: 
+                  - generic [ref=e242]: الالتزام بمعايير التصنيع الآمن
+                - listitem [ref=e243]:
+                  - generic [aria-hidden] [ref=e244]: 
+                  - generic [ref=e245]: اختبار فعالية المنتجات
+                - listitem [ref=e246]:
+                  - generic [aria-hidden] [ref=e247]: 
+                  - generic [ref=e248]: المتابعة الفنية بعد الاستخدام
+          - generic [ref=e249]:
+            - heading "تواصل معنا" [level=3] [ref=e250]
+            - generic [ref=e251]:
+              - generic [ref=e252]:
+                - generic [aria-hidden] [ref=e254]: 
+                - generic [ref=e255]: 1191ش كورنيش النيل - مركز التجارة العالمي - قصر النيل - القاهرة
+              - link "+201066670226" [ref=e256] [cursor=pointer]:
+                - /url: tel:+201066670226
+                - generic [aria-hidden] [ref=e258]: 
+              - link "zaytona@zaytona.info" [ref=e260] [cursor=pointer]:
+                - /url: mailto:zaytona@zaytona.info
+                - generic [aria-hidden] [ref=e262]: 
+      - region "منتجاتنا" [ref=e264]:
+        - generic [ref=e265]:
+          - generic [ref=e266]:
+            - generic [ref=e267]:
+              - heading "منتجاتنا المميزة" [level=2] [ref=e268]
+              - paragraph [ref=e269]: اكتشف مجموعتنا المختارة من أفضل الأسمدة والمخصبات الزراعية.
+            - status [ref=e270]: جاري التحميل...
+          - text: 
+      - region "الأخبار" [ref=e272]:
+        - generic [ref=e275]:
+          - generic [ref=e276]:
+            - generic [ref=e277]: آخر أخبار التغذية النباتية
+            - heading "مستجدات عالم الأسمدة الذكية وخصوبة التربة" [level=2] [ref=e278]
+            - paragraph [ref=e279]: تابع أحدث الابتكارات والتجارب الميدانية ونصائح الخبراء لزيادة إنتاجية محاصيلك مع حلول زيتونة المستدامة.
+          - status [ref=e280]: جاري التحميل...
+      - region "تواصل معنا" [ref=e282]:
+        - generic [ref=e286]:
+          - generic [ref=e288]:
+            - heading "تواصل معنا" [level=2] [ref=e289]
+            - paragraph [ref=e290]: يسعدنا تواصلك معنا لأي استفسار حول منتجات زيتونة أو طلب عروض خاصة للمزارع والتوزيع.
+            - generic [ref=e291]:
+              - generic [ref=e292]:
+                - generic [ref=e293]: الاسم
+                - textbox "الاسم" [ref=e294]:
+                  - /placeholder: الاسم الكامل
+              - generic [ref=e295]:
+                - generic [ref=e296]: البريد الإلكتروني
+                - textbox "البريد الإلكتروني" [ref=e297]:
+                  - /placeholder: name@example.com
+              - generic [ref=e298]:
+                - generic [ref=e299]: الرسالة
+                - textbox "الرسالة" [ref=e300]:
+                  - /placeholder: اكتب رسالتك هنا...
+              - generic [ref=e301]:
+                - button "إرسال عبر البريد" [disabled]:
+                  - generic [aria-hidden]: 
+                  - text: إرسال عبر البريد
+                - button "إرسال عبر واتساب" [disabled]:
+                  - generic [aria-hidden]: 
+                  - text: إرسال عبر واتساب
+          - generic [ref=e303]:
+            - heading "معلومات التواصل" [level=3] [ref=e304]
+            - list [ref=e305]:
+              - listitem [ref=e306]:
+                - generic [aria-hidden] [ref=e307]: 
+                - generic [ref=e308]: 1191ش كورنيش النيل - مركز التجارة العالمي - قصر النيل - القاهرة
+              - listitem [ref=e309]:
+                - generic [aria-hidden] [ref=e310]: 
+                - link "+201066670226" [ref=e311] [cursor=pointer]:
+                  - /url: tel:+201066670226
+              - listitem [ref=e312]:
+                - generic [aria-hidden] [ref=e313]: 
+                - link "zaytona@zaytona.info" [ref=e314] [cursor=pointer]:
+                  - /url: mailto:zaytona@zaytona.info
+  - contentinfo [ref=e316]:
+    - generic [ref=e318]:
+      - generic [ref=e319]:
+        - heading "زيتونة للأسمدة والمخصبات الزراعية" [level=5] [ref=e320]
+        - paragraph [ref=e321]: نوفر منتجات وأساليب تغذية نباتية مستدامة، مدعومة بخبرة ميدانية وفريق دعم فني متخصص.
+        - generic [ref=e322]: © 2026 جميع الحقوق محفوظة.
+      - generic [ref=e323]:
+        - heading "روابط سريعة" [level=6] [ref=e324]
+        - list [ref=e325]:
+          - listitem [ref=e326]:
+            - link "الرئيسية" [ref=e327] [cursor=pointer]:
+              - /url: "#home"
+          - listitem [ref=e328]:
+            - link "من نحن" [ref=e329] [cursor=pointer]:
+              - /url: "#about"
+          - listitem [ref=e330]:
+            - link "منتجاتنا" [ref=e331] [cursor=pointer]:
+              - /url: "#products"
+          - listitem [ref=e332]:
+            - link "الأخبار" [ref=e333] [cursor=pointer]:
+              - /url: "#news"
+          - listitem [ref=e334]:
+            - link "تواصل معنا" [ref=e335] [cursor=pointer]:
+              - /url: "#contact"
+      - generic [ref=e336]:
+        - heading "معلومات التواصل" [level=6] [ref=e337]
+        - list [ref=e338]:
+          - listitem [ref=e339]:
+            - generic [aria-hidden] [ref=e340] [cursor=pointer]: 
+            - generic [ref=e341]: 1191ش كورنيش النيل - مركز التجارة العالمي - قصر النيل - القاهرة
+          - listitem [ref=e342]:
+            - generic [aria-hidden] [ref=e343] [cursor=pointer]: 
+            - link "+201066670226" [ref=e344] [cursor=pointer]:
+              - /url: tel:+201066670226
+          - listitem [ref=e345]:
+            - generic [aria-hidden] [ref=e346] [cursor=pointer]: 
+            - link "zaytona@zaytona.info" [ref=e347] [cursor=pointer]:
+              - /url: mailto:zaytona@zaytona.info
+      - generic [ref=e349]:
+        - heading "تابعنا" [level=6] [ref=e350]
+        - generic [ref=e351]:
+          - link "إنستجرام" [ref=e352] [cursor=pointer]:
+            - /url: https://www.instagram.com/zaytona.fert/
+            - generic [aria-hidden] [ref=e353]: 
+          - link "فيسبوك" [ref=e354] [cursor=pointer]:
+            - /url: https://www.facebook.com/zaytonafert
+            - generic [aria-hidden] [ref=e355]: 
+  - generic [ref=e356]:
+    - generic [aria-hidden]:
+      - link:
+        - /url: https://www.facebook.com/zaytonafert
+        - generic [aria-hidden]: 
+      - link:
+        - /url: https://www.instagram.com/zaytona.fert/
+        - generic [aria-hidden]: 
+    - button "مشاركة" [ref=e357] [cursor=pointer]:
+      - generic [aria-hidden] [ref=e358]: 

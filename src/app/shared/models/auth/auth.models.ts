@@ -40,7 +40,6 @@ export interface AuthUser {
 
 export interface OtpAuthResponse {
   accessToken: string;
-  refreshToken: string;
   expiresInSeconds: number;
   user: AuthUser;
 }

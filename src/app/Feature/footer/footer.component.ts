@@ -1,37 +1,45 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
-import { ContentService } from '../../shared/services/content/content.service';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { MainInfoPublicDto } from '../../shared/models/admin/admin.models';
 import { MainInfoService } from '../../shared/services/main-info/main-info.service';
 import { LanguageService } from '../../shared/services/language/language.service';
+import {
+  PublicSectionId,
+  SectionNavigationService,
+} from '../../shared/services/navigation/section-navigation.service';
+import {
+  DEFAULT_EMAIL,
+  getPrimaryAddressText,
+  getPrimaryPhone,
+} from '../../shared/utils/main-info.helper';
 import { logWarning } from '../../shared/utils/logger';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink, CommonModule, RouterLinkActive, TranslatePipe],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './footer.component.html',
   styleUrls: ['./footer.component.css'],
 })
 export class FooterComponent implements OnInit, OnDestroy {
   year = new Date().getFullYear();
-  data: any;
   info: MainInfoPublicDto | null = null;
+  readonly quickLinks: ReadonlyArray<{ id: PublicSectionId; labelKey: string }> = [
+    { id: 'home', labelKey: 'home' },
+    { id: 'about', labelKey: 'about' },
+    { id: 'products', labelKey: 'products' },
+    { id: 'news', labelKey: 'news' },
+    { id: 'contact', labelKey: 'contact' },
+  ];
   private readonly destroy$ = new Subject<void>();
 
   constructor(
-    private content: ContentService,
     private mainInfoService: MainInfoService,
-    private languageService: LanguageService
-  ) {
-    this.content
-      .getSection<any>('footer')
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((f) => (this.data = f));
-  }
+    private languageService: LanguageService,
+    private sectionNav: SectionNavigationService
+  ) {}
 
   ngOnInit(): void {
     this.languageService.languageChanges$
@@ -54,23 +62,20 @@ export class FooterComponent implements OnInit, OnDestroy {
       });
   }
 
+  navigateToSection(event: Event, sectionId: PublicSectionId): void {
+    event.preventDefault();
+    this.sectionNav.scrollToSection(sectionId);
+  }
+
   get address(): string {
-    const primary = [...(this.info?.addresses ?? [])].sort(
-      (a, b) =>
-        Number(b.isPrimary ?? false) - Number(a.isPrimary ?? false) ||
-        (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
-    )[0];
-    return [primary?.line1, primary?.line2, primary?.city, primary?.state]
-      .filter(Boolean)
-      .join(' - ');
+    return getPrimaryAddressText(this.info);
   }
 
   get phone(): string {
-    return (
-      this.info?.phones?.find((item) => item.isPrimary)?.number ||
-      this.info?.phones?.[0]?.number ||
-      this.info?.whatsAppPhone ||
-      '+201066670226'
-    );
+    return getPrimaryPhone(this.info);
+  }
+
+  get email(): string {
+    return this.info?.email || DEFAULT_EMAIL;
   }
 }

@@ -3,12 +3,12 @@
         <div class="row g-3 g-md-4 align-items-start justify-content-center text-center text-lg-start">
             <div class="col-12 col-lg-4">
                 <h5 class="mb-3 fw-bold">
-                    <span class="gradient-text">{{ info?.companyName || 'Zytonaa' }}</span>
+                    <span class="gradient-text">{{ info?.companyName || ('brandFull' | tr) }}</span>
                 </h5>
                 <p class="lead-muted mb-3 footer-desc">
                     {{ info?.purpose || ('homeHeroSubtitle' | tr) }}
                 </p>
-                <small class="text-white d-block">
+                <small class="footer-copyright d-block">
                     &copy; {{ year }} {{ 'footerRights' | tr }}
                 </small>
             </div>
@@ -16,20 +16,13 @@
             <div class="col-5 col-sm-4 col-lg-2 footer-links-col">
                 <h6 class="mb-3 fw-semibold footer-title">{{ 'quickLinks' | tr }}</h6>
                 <ul class="list-unstyled footer-links">
+                    @for (item of quickLinks; track item.id) {
                     <li class="mb-2">
-                        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
-                            {{ 'home' | tr }}
+                        <a [href]="'#' + item.id" (click)="navigateToSection($event, item.id)">
+                            {{ item.labelKey | tr }}
                         </a>
                     </li>
-                    <li class="mb-2">
-                        <a routerLink="/about" routerLinkActive="active">{{ 'about' | tr }}</a>
-                    </li>
-                    <li class="mb-2">
-                        <a routerLink="/products" routerLinkActive="active">{{ 'products' | tr }}</a>
-                    </li>
-                    <li class="mb-2">
-                        <a routerLink="/contact" routerLinkActive="active">{{ 'contact' | tr }}</a>
-                    </li>
+                    }
                 </ul>
             </div>
 
@@ -37,18 +30,16 @@
                 <h6 class="mb-3 fw-semibold footer-title">{{ 'contactInfo' | tr }}</h6>
                 <ul class="list-unstyled footer-contact">
                     <li class="mb-2 d-flex align-items-start justify-content-center justify-content-lg-start gap-2">
-                        <i class="bi bi-geo-alt-fill mt-1 icon-accent"></i>
+                        <i class="bi bi-geo-alt-fill mt-1 icon-accent" aria-hidden="true"></i>
                         <span>{{ address || ('address' | tr) }}</span>
                     </li>
                     <li class="mb-2 d-flex align-items-center justify-content-center justify-content-lg-start gap-2">
-                        <i class="bi bi-telephone-fill icon-accent"></i>
-                        <span dir="ltr">{{ phone }}</span>
+                        <i class="bi bi-telephone-fill icon-accent" aria-hidden="true"></i>
+                        <a [href]="'tel:' + phone" dir="ltr">{{ phone }}</a>
                     </li>
                     <li class="mb-2 d-flex align-items-center justify-content-center justify-content-lg-start gap-2">
-                        <i class="bi bi-envelope-fill icon-accent"></i>
-                        <a [href]="'mailto:' + (info?.email || 'zaytona@zaytona.info')">
-                            {{ info?.email || 'zaytona@zaytona.info' }}
-                        </a>
+                        <i class="bi bi-envelope-fill icon-accent" aria-hidden="true"></i>
+                        <a [href]="'mailto:' + email" dir="ltr">{{ email }}</a>
                     </li>
                 </ul>
             </div>
@@ -57,14 +48,20 @@
                 <div>
                     <h6 class="mb-3 fw-semibold footer-title">{{ 'followUs' | tr }}</h6>
                     <div class="d-flex gap-3 social-icons justify-content-center justify-content-lg-start">
-                        <a [href]="info?.instagramUrl || 'https://www.instagram.com/zaytona.fert/'" class="social-icon">
-                            <i class="bi bi-instagram"></i>
+                        <a [href]="info?.instagramUrl || 'https://www.instagram.com/zaytona.fert/'"
+                            target="_blank" rel="noopener noreferrer"
+                            [attr.aria-label]="'instagram' | tr" class="social-icon">
+                            <i class="bi bi-instagram" aria-hidden="true"></i>
                         </a>
-                        <a [href]="info?.facebookUrl || 'https://www.facebook.com/zaytonafert'" class="social-icon">
-                            <i class="bi bi-facebook"></i>
+                        <a [href]="info?.facebookUrl || 'https://www.facebook.com/zaytonafert'"
+                            target="_blank" rel="noopener noreferrer"
+                            [attr.aria-label]="'facebook' | tr" class="social-icon">
+                            <i class="bi bi-facebook" aria-hidden="true"></i>
                         </a>
-                        <a *ngIf="info?.linkedInUrl" [href]="info?.linkedInUrl" class="social-icon">
-                            <i class="bi bi-linkedin"></i>
+                        <a *ngIf="info?.linkedInUrl" [href]="info?.linkedInUrl"
+                            target="_blank" rel="noopener noreferrer"
+                            [attr.aria-label]="'linkedIn' | tr" class="social-icon">
+                            <i class="bi bi-linkedin" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>

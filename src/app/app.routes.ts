@@ -1,9 +1,4 @@
 import { Routes } from '@angular/router';
-import { HomeComponentComponent } from './Feature/home-component/home-component.component';
-import { AboutComponentComponent } from './Feature/about-component/about-component.component';
-import { ProductsComponentComponent } from './Feature/products-component/products-component.component';
-import { NewsComponentComponent } from './Feature/news-component/news-component.component';
-import { ContactComponentComponent } from './Feature/contact-component/contact-component.component';
 import { adminGuard } from './shared/guards/admin.guard';
 import { permissionGuard } from './shared/guards/permission.guard';
 import { PublicLayoutComponent } from './layouts/public-layout/public-layout.component';
@@ -178,27 +173,47 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        component: HomeComponentComponent,
+        loadComponent: () =>
+          import('./Feature/public-landing/public-landing.component').then(
+            (m) => m.PublicLandingComponent,
+          ),
+        data: { section: 'home' },
         title: 'Zytonaa | Home',
       },
       {
         path: 'about',
-        component: AboutComponentComponent,
+        loadComponent: () =>
+          import('./Feature/public-landing/public-landing.component').then(
+            (m) => m.PublicLandingComponent,
+          ),
+        data: { section: 'about' },
         title: 'Zytonaa | About',
       },
       {
         path: 'products',
-        component: ProductsComponentComponent,
+        loadComponent: () =>
+          import('./Feature/public-landing/public-landing.component').then(
+            (m) => m.PublicLandingComponent,
+          ),
+        data: { section: 'products' },
         title: 'Zytonaa | Products',
       },
       {
         path: 'news',
-        component: NewsComponentComponent,
+        loadComponent: () =>
+          import('./Feature/public-landing/public-landing.component').then(
+            (m) => m.PublicLandingComponent,
+          ),
+        data: { section: 'news' },
         title: 'Zytonaa | News',
       },
       {
         path: 'contact',
-        component: ContactComponentComponent,
+        loadComponent: () =>
+          import('./Feature/public-landing/public-landing.component').then(
+            (m) => m.PublicLandingComponent,
+          ),
+        data: { section: 'contact' },
         title: 'Zytonaa | Contact',
       },
     ],

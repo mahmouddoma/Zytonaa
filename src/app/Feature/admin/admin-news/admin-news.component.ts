@@ -1,6 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { AdminListControlsComponent } from '../shared/admin-list-controls/admin-list-controls.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { NewsService } from '../../../shared/services/news/news.service';
 import { StorageService } from '../../../shared/services/storage/storage.service';
 import { NewsArticle } from '../../../shared/models/admin/admin.models';
@@ -12,12 +15,29 @@ import { logError } from '../../../shared/utils/logger';
 @Component({
   selector: 'app-admin-news',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, TranslatePipe, AdminListControlsComponent],
   templateUrl: './admin-news.component.html',
   styleUrl: './admin-news.component.css',
 })
-export class AdminNewsComponent implements OnInit {
+export class AdminNewsComponent implements OnInit, OnDestroy {
+  private listRequest?: Subscription;
+  search = '';
+  page = 1;
+  readonly pageSize = 50;
+  totalCount = 0;
+  isListLoading = false;
+  listError = false;
+
+  get totalPages(): number { return Math.max(1, Math.ceil(this.totalCount / this.pageSize)); }
+  goToPage(page: number): void {
+    if (page < 1 || page > this.totalPages || page === this.page) return;
+    this.page = page;
+    this.loadNews();
+  }
+
   newsArticles: NewsArticle[] = [];
+  operationError = '';
+  operationSuccess = '';
   showModal = false;
   editMode = false;
   selectedArticle: NewsArticle | null = null;
@@ -40,6 +60,7 @@ export class AdminNewsComponent implements OnInit {
 
   constructor(
     private newsService: NewsService,
+    private route: ActivatedRoute,
     private storageService: StorageService,
     private languageService: LanguageService
   ) {}
@@ -50,11 +71,22 @@ export class AdminNewsComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadNews();
+    if (this.route.snapshot.queryParamMap.get('action') === 'create') this.openAddModal();
   }
 
+  ngOnDestroy(): void { this.listRequest?.unsubscribe(); }
+
+  applySearch(value: string): void { this.search = value; this.page = 1; this.loadNews(); }
+
   loadNews(): void {
-    this.newsService.getAdminNews().subscribe({
+    this.listRequest?.unsubscribe();
+    this.isListLoading = true;
+    this.listError = false;
+    this.listRequest = this.newsService.getAdminNews(this.page, this.pageSize, this.search).subscribe({
       next: (result) => {
+        this.isListLoading = false;
+        this.totalCount = result.totalCount;
+        if (this.page > this.totalPages) { this.page = this.totalPages; this.loadNews(); return; }
         this.newsArticles = result.items.sort(
           (a, b) =>
             new Date(b.publishDate).getTime() -
@@ -62,12 +94,16 @@ export class AdminNewsComponent implements OnInit {
         );
       },
       error: (err) => {
+        this.isListLoading = false;
+        this.listError = true;
         logError('Error fetching news:', err);
       },
     });
   }
 
   openAddModal(): void {
+    this.operationError = '';
+    this.operationSuccess = '';
     this.editMode = false;
     this.formData = {
       title: '',
@@ -87,6 +123,8 @@ export class AdminNewsComponent implements OnInit {
   }
 
   openEditModal(article: NewsArticle): void {
+    this.operationError = '';
+    this.operationSuccess = '';
     this.editMode = true;
     this.selectedArticle = article;
     this.formData = {
@@ -117,7 +155,7 @@ export class AdminNewsComponent implements OnInit {
     if (file) {
       if (!isAllowedImageFile(file)) {
         this.selectedFile = null;
-        alert(this.t('adminImageUploadError'));
+        this.operationError = this.t('adminImageUploadError');
         return;
       }
 
@@ -126,12 +164,13 @@ export class AdminNewsComponent implements OnInit {
         this.formData.image = await this.storageService.imageToBase64(file);
       } catch (error) {
         logError('Error converting image:', error);
-        alert(this.t('adminImageUploadError'));
+        this.operationError = this.t('adminImageUploadError');
       }
     }
   }
 
   saveArticle(): void {
+    this.operationError = '';
     const titleAr = (this.formData.titleAr || this.formData.title || '').trim();
     const titleEn = (this.formData.titleEn || '').trim();
     const contentAr = (
@@ -146,7 +185,7 @@ export class AdminNewsComponent implements OnInit {
       !contentAr ||
       (!this.selectedFile && !this.editMode)
     ) {
-      alert(this.t('adminRequiredImage'));
+      this.operationError = this.t('adminRequiredImage');
       return;
     }
 
@@ -176,10 +215,11 @@ export class AdminNewsComponent implements OnInit {
         next: () => {
           this.loadNews();
           this.closeModal();
+          this.operationSuccess = this.t('adminSaved');
         },
         error: (err) => {
           logError('Error updating news', err);
-          alert(this.t('adminNewsUpdateError'));
+          this.operationError = this.t('adminNewsUpdateError');
         },
       });
     } else {
@@ -187,25 +227,29 @@ export class AdminNewsComponent implements OnInit {
         next: () => {
           this.loadNews();
           this.closeModal();
+          this.operationSuccess = this.t('adminSaved');
         },
         error: (err) => {
           logError('Error creating news', err);
-          alert(this.t('adminNewsCreateError'));
+          this.operationError = this.t('adminNewsCreateError');
         },
       });
     }
   }
 
   deleteArticle(article: NewsArticle): void {
+    this.operationError = '';
+    this.operationSuccess = '';
     if (confirm(this.t('adminDeleteArticleConfirm').replace('{name}', article.title))) {
       if (article.id) {
         this.newsService.deleteNews(article.id).subscribe({
           next: () => {
             this.loadNews();
+            this.operationSuccess = this.t('adminDeleted');
           },
           error: (err) => {
             logError('Error deleting news', err);
-            alert(this.t('adminNewsDeleteError'));
+            this.operationError = this.t('adminNewsDeleteError');
           },
         });
       }

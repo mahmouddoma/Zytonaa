@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { Observable, catchError, map, of, shareReplay, tap, throwError } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import {
   MainInfoAdminDto,
@@ -15,6 +15,7 @@ import { toBackendAssetUrl } from '../../utils/api-url';
 export class MainInfoService {
   private adminApiUrl = `${environment.apiUrl}/admin/main-info`;
   private publicApiUrl = `${environment.apiUrl}/main-info`;
+  private readonly publicCache = new Map<string, Observable<MainInfoPublicDto | null>>();
 
   constructor(private http: HttpClient) {}
 
@@ -28,10 +29,14 @@ export class MainInfoService {
   }
 
   getPublicInfo(lang = 'ar'): Observable<MainInfoPublicDto | null> {
-    return this.http
+    const cached = this.publicCache.get(lang);
+    if (cached) return cached;
+
+    const request$ = this.http
       .get<MainInfoPublicDto>(this.publicApiUrl, { params: { lang } })
       .pipe(
         catchError((err) => {
+          this.publicCache.delete(lang);
           if (err?.status === 404) return of(null);
           return throwError(() => err);
         }),
@@ -42,8 +47,12 @@ export class MainInfoService {
                 logoUrl: toBackendAssetUrl(info.logoUrl),
               }
             : null
-        )
+        ),
+        shareReplay(1)
       );
+
+    this.publicCache.set(lang, request$);
+    return request$;
   }
 
   submitInfo(info: MainInfoUpdatePayload): Observable<MainInfoAdminDto> {
@@ -94,7 +103,9 @@ export class MainInfoService {
       formData.append('Logo', info.logo);
     }
 
-    return this.http.put<MainInfoAdminDto>(this.adminApiUrl, formData);
+    return this.http.put<MainInfoAdminDto>(this.adminApiUrl, formData).pipe(
+      tap(() => this.publicCache.clear())
+    );
   }
 
   private appendIfPresent(

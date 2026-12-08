@@ -1,0 +1,524 @@
+- generic [ref=e3]:
+  - link "Skip to content" [ref=e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation [ref=e5]:
+    - generic [ref=e6]:
+      - link [ref=e7] [cursor=pointer]:
+        - /url: /
+        - img "Zytonaa" [ref=e8]
+        - strong [ref=e9]: Zytonaa
+      - button "Open menu" [ref=e10] [cursor=pointer]
+      - text:    
+  - main [ref=e12]:
+    - generic [ref=e14]:
+      - region "Home" [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e17]:
+            - generic [ref=e19]:
+              - generic [ref=e20]: Better farming with Zytonaa
+              - heading "Smart fertilizer solutions for soil health and crop quality" [level=1] [ref=e21]
+              - paragraph [ref=e22]: We provide sustainable plant nutrition products and programs backed by field experience and specialist technical support.
+              - generic [ref=e23]:
+                - link "Browse products" [ref=e24] [cursor=pointer]:
+                  - /url: "#products"
+                  - generic [aria-hidden] [ref=e25]: 
+                  - text: Browse products
+                - link "Contact" [ref=e26] [cursor=pointer]:
+                  - /url: "#contact"
+                  - generic [aria-hidden] [ref=e27]: 
+                  - text: Contact
+              - list [ref=e28]:
+                - listitem [ref=e29]:
+                  - generic [aria-hidden] [ref=e30]: 
+                  - text: Certified products
+                - listitem [ref=e31]:
+                  - generic [aria-hidden] [ref=e32]: 
+                  - text: Fast and continuous supply
+                - listitem [ref=e33]:
+                  - generic [aria-hidden] [ref=e34]: 
+                  - text: Competitive prices
+            - generic [ref=e36]:
+              - generic [ref=e37]: Omega K
+              - generic [ref=e41]: True P-K
+              - generic [ref=e45]: Zayto Zinc
+              - generic [ref=e49]: Zayto Cal
+              - generic [ref=e53]: Vita Max
+          - generic [ref=e57]:
+            - generic [ref=e59]:
+              - generic [ref=e60]:
+                - heading "Zytonaa for chemicals and agricultural solutions" [level=2] [ref=e61]
+                - paragraph [ref=e62]: We offer a wide range of agricultural products including insecticides, fungicides, herbicides, nematicides, fertilizers, and public health solutions.
+                - paragraph [ref=e63]: We work with leading global companies to bring reliable agricultural technology to the Egyptian market.
+              - generic [ref=e65]:
+                - button [ref=e66] [cursor=pointer]:
+                  - heading "Plant Nutrition" [level=3] [ref=e69]
+                - button [ref=e70] [cursor=pointer]:
+                  - heading "Liquid Fertilizers" [level=3] [ref=e73]
+                - button [ref=e74] [cursor=pointer]:
+                  - heading "Growth Stimulants" [level=3] [ref=e77]
+                - button [ref=e78] [cursor=pointer]:
+                  - heading "Soil Solutions" [level=3] [ref=e81]
+            - text: 
+            - generic [ref=e82]:
+              - heading "Services for farmers and distributors" [level=2] [ref=e83]
+              - paragraph [ref=e84]: Integrated solutions to improve agricultural production through high-quality fertilizer formulas and specialist technical support.
+              - generic [ref=e85]:
+                - button [ref=e87] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=e89]: 
+                  - generic [ref=e90]:
+                    - heading "Fertilizer and biostimulant supply" [level=3] [ref=e91]
+                    - paragraph [ref=e92]: A wide range of high-quality organic and chemical fertilizers with fast and consistent supply.
+                    - generic [ref=e94]: 
+                    - generic:
+                      - list:
+                        - listitem [ref=e95]:
+                          - generic [aria-hidden] [ref=e96]: 
+                          - text: Certified products
+                        - listitem [ref=e97]:
+                          - generic [aria-hidden] [ref=e98]: 
+                          - text: Fast and continuous supply
+                        - listitem [ref=e99]:
+                          - generic [aria-hidden] [ref=e100]: 
+                          - text: Competitive prices
+                - button [ref=e102] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=e104]: 
+                  - generic [ref=e105]:
+                    - heading "Integrated plant nutrition plans" [level=3] [ref=e106]
+                    - paragraph [ref=e107]: Custom fertilization programs based on soil, crop type, and climate conditions.
+                    - generic [ref=e109]: 
+                    - generic:
+                      - list:
+                        - listitem [ref=e110]:
+                          - generic [aria-hidden] [ref=e111]: 
+                          - text: Complete soil analysis
+                        - listitem [ref=e112]:
+                          - generic [aria-hidden] [ref=e113]: 
+                          - text: Crop-specific programs
+                        - listitem [ref=e114]:
+                          - generic [aria-hidden] [ref=e115]: 
+                          - text: Regular follow-up
+                - button [ref=e117] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=e119]: 
+                  - generic [ref=e120]:
+                    - heading "Technical support and consulting" [level=3] [ref=e121]
+                    - paragraph [ref=e122]: Specialists ready to provide field and remote advice for crop problems and production strategies.
+                    - generic [ref=e124]: 
+                    - generic:
+                      - list:
+                        - listitem [ref=e125]:
+                          - generic [aria-hidden] [ref=e126]: 
+                          - text: Free consultations
+                        - listitem [ref=e127]:
+                          - generic [aria-hidden] [ref=e128]: 
+                          - text: Field visits
+                        - listitem [ref=e129]:
+                          - generic [aria-hidden] [ref=e130]: 
+                          - text: 24/7 technical support
+                - button [ref=e132] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=e134]: 
+                  - generic [ref=e135]:
+                    - heading "Sustainable recommendations" [level=3] [ref=e136]
+                    - paragraph [ref=e137]: Environment-friendly agricultural solutions that protect soil health and natural resources.
+                    - generic [ref=e139]: 
+                    - generic:
+                      - list:
+                        - listitem [ref=e140]:
+                          - generic [aria-hidden] [ref=e141]: 
+                          - text: Eco-friendly solutions
+                        - listitem [ref=e142]:
+                          - generic [aria-hidden] [ref=e143]: 
+                          - text: Sustainable resource management
+                        - listitem [ref=e144]:
+                          - generic [aria-hidden] [ref=e145]: 
+                          - text: Organic certificates
+            - generic [ref=e147]:
+              - generic [ref=e150]:
+                - generic [aria-hidden] [ref=e152]: 
+                - heading "Start your season strong" [level=3] [ref=e153]
+                - paragraph [ref=e154]: Explore a wide range of specialized fertilizers and crop protection products for better productivity.
+                - link "Browse products" [ref=e155] [cursor=pointer]:
+                  - /url: "#products"
+                  - text: Browse products
+                  - generic [aria-hidden] [ref=e156]: 
+              - generic [ref=e159]:
+                - generic [aria-hidden] [ref=e161]: 
+                - heading "Specialized technical support" [level=3] [ref=e162]
+                - paragraph [ref=e163]: Agricultural engineers are ready to answer your questions and provide tailored fertilization schedules.
+                - link "Contact" [ref=e164] [cursor=pointer]:
+                  - /url: "#contact"
+                  - text: Contact
+                  - generic [aria-hidden] [ref=e165]: 
+      - region "About" [ref=e166]:
+        - generic [ref=e169]:
+          - generic [ref=e170]:
+            - heading "Zytonaa Fertilizers and Agricultural Biostimulants" [level=2] [ref=e171]
+            - paragraph [ref=e172]: Helping growers improve crop quality with reliable nutrition programs.
+            - generic [ref=e173]:
+              - generic [aria-hidden] [ref=e174]: 
+              - generic [ref=e175]: Cairo, Egypt
+          - generic [ref=e176]:
+            - generic [ref=e178]:
+              - generic [ref=e179]:
+                - img "Zytonaa" [ref=e180]
+                - generic [ref=e181]:
+                  - generic [ref=e182]: Who we are
+                  - heading "Zytonaa" [level=3] [ref=e183]
+              - paragraph [ref=e184]: Agricultural fertilizers and crop nutrition solutions.
+            - generic [ref=e186]:
+              - generic [ref=e188]:
+                - generic [aria-hidden] [ref=e190]: 
+                - heading "Our Vision" [level=3] [ref=e191]
+                - paragraph [ref=e192]: To become one of the leading fertilizer and biostimulant companies in the Egyptian market.
+              - generic [ref=e194]:
+                - generic [aria-hidden] [ref=e196]: 
+                - heading "Our Mission" [level=3] [ref=e197]
+                - list [ref=e198]:
+                  - listitem [ref=e199]:
+                    - generic [aria-hidden] [ref=e200]: 
+                    - text: Improve vegetative and root growth
+                  - listitem [ref=e201]:
+                    - generic [aria-hidden] [ref=e202]: 
+                    - text: Increase nutrient absorption efficiency
+                  - listitem [ref=e203]:
+                    - generic [aria-hidden] [ref=e204]: 
+                    - text: Improve stress tolerance
+          - generic [ref=e207]:
+            - heading "Why Zytonaa?" [level=2] [ref=e208]
+            - generic [ref=e209]:
+              - generic [ref=e211]:
+                - generic [aria-hidden] [ref=e212]: 
+                - heading "Fast absorption" [level=3] [ref=e213]
+              - generic [ref=e215]:
+                - generic [aria-hidden] [ref=e216]: 
+                - heading "Accurate scientific recommendations" [level=3] [ref=e217]
+              - generic [ref=e219]:
+                - generic [aria-hidden] [ref=e220]: 
+                - heading "Clear field results" [level=3] [ref=e221]
+              - generic [ref=e223]:
+                - generic [aria-hidden] [ref=e224]: 
+                - heading "Suitable for different crops" [level=3] [ref=e225]
+              - generic [ref=e227]:
+                - generic [aria-hidden] [ref=e228]: 
+                - heading "Specialized technical support" [level=3] [ref=e229]
+              - generic [ref=e231]:
+                - generic [aria-hidden] [ref=e232]: 
+                - heading "Guaranteed quality" [level=3] [ref=e233]
+            - generic [aria-hidden]: 
+          - generic [ref=e234]:
+            - generic [ref=e235]:
+              - generic [ref=e236]:
+                - generic [ref=e237]: Product Catalog PDF
+                - heading "Product Brochures" [level=2] [ref=e238]
+                - paragraph [ref=e239]: Download technical catalogs for our products
+              - generic [ref=e240]:
+                - strong [ref=e241]: "4"
+                - text: files
+            - list [ref=e242]:
+              - listitem [ref=e243]:
+                - button "Omega K PDF Omega K Preview and download View catalog Download PDF" [ref=e244] [cursor=pointer]:
+                  - generic [ref=e245]:
+                    - img "Omega K" [ref=e246]
+                    - generic [ref=e247]:
+                      - generic [aria-hidden] [ref=e248]: 
+                      - text: PDF
+                  - generic [ref=e249]:
+                    - generic [ref=e250]:
+                      - generic [ref=e251]: Omega K
+                      - generic [aria-hidden] [ref=e252]: 
+                    - generic [ref=e253]: Preview and download
+                    - generic [ref=e254]:
+                      - generic [ref=e255]:
+                        - generic [aria-hidden] [ref=e256]: 
+                        - text: View catalog
+                      - generic [ref=e257]:
+                        - generic [aria-hidden] [ref=e258]: 
+                        - text: Download PDF
+              - listitem [ref=e259]:
+                - button "True P-K PDF True P-K Preview and download View catalog Download PDF" [ref=e260] [cursor=pointer]:
+                  - generic [ref=e261]:
+                    - img "True P-K" [ref=e262]
+                    - generic [ref=e263]:
+                      - generic [aria-hidden] [ref=e264]: 
+                      - text: PDF
+                  - generic [ref=e265]:
+                    - generic [ref=e266]:
+                      - generic [ref=e267]: True P-K
+                      - generic [aria-hidden] [ref=e268]: 
+                    - generic [ref=e269]: Preview and download
+                    - generic [ref=e270]:
+                      - generic [ref=e271]:
+                        - generic [aria-hidden] [ref=e272]: 
+                        - text: View catalog
+                      - generic [ref=e273]:
+                        - generic [aria-hidden] [ref=e274]: 
+                        - text: Download PDF
+              - listitem [ref=e275]:
+                - button "Zayto Cal PDF Zayto Cal Preview and download View catalog Download PDF" [ref=e276] [cursor=pointer]:
+                  - generic [ref=e277]:
+                    - img "Zayto Cal" [ref=e278]
+                    - generic [ref=e279]:
+                      - generic [aria-hidden] [ref=e280]: 
+                      - text: PDF
+                  - generic [ref=e281]:
+                    - generic [ref=e282]:
+                      - generic [ref=e283]: Zayto Cal
+                      - generic [aria-hidden] [ref=e284]: 
+                    - generic [ref=e285]: Preview and download
+                    - generic [ref=e286]:
+                      - generic [ref=e287]:
+                        - generic [aria-hidden] [ref=e288]: 
+                        - text: View catalog
+                      - generic [ref=e289]:
+                        - generic [aria-hidden] [ref=e290]: 
+                        - text: Download PDF
+              - listitem [ref=e291]:
+                - button "Vita Max PDF Vita Max Preview and download View catalog Download PDF" [ref=e292] [cursor=pointer]:
+                  - generic [ref=e293]:
+                    - img "Vita Max" [ref=e294]
+                    - generic [ref=e295]:
+                      - generic [aria-hidden] [ref=e296]: 
+                      - text: PDF
+                  - generic [ref=e297]:
+                    - generic [ref=e298]:
+                      - generic [ref=e299]: Vita Max
+                      - generic [aria-hidden] [ref=e300]: 
+                    - generic [ref=e301]: Preview and download
+                    - generic [ref=e302]:
+                      - generic [ref=e303]:
+                        - generic [aria-hidden] [ref=e304]: 
+                        - text: View catalog
+                      - generic [ref=e305]:
+                        - generic [aria-hidden] [ref=e306]: 
+                        - text: Download PDF
+          - generic [ref=e307]:
+            - generic [ref=e308]:
+              - heading "Usage Areas" [level=2] [ref=e309]
+              - generic [ref=e310]:
+                - generic [ref=e312]:
+                  - generic [aria-hidden] [ref=e313]: 
+                  - generic [ref=e314]: Field crops
+                - generic [ref=e316]:
+                  - generic [aria-hidden] [ref=e317]: 
+                  - generic [ref=e318]: Vegetable crops
+                - generic [ref=e320]:
+                  - generic [aria-hidden] [ref=e321]: 
+                  - generic [ref=e322]: Fruit crops
+                - generic [ref=e324]:
+                  - generic [aria-hidden] [ref=e325]: 
+                  - generic [ref=e326]: Medicinal plants
+            - generic [ref=e328]:
+              - heading "Our Quality Commitment" [level=2] [ref=e329]
+              - list [ref=e330]:
+                - listitem [ref=e331]:
+                  - generic [aria-hidden] [ref=e332]: 
+                  - generic [ref=e333]: Selecting high-efficiency raw materials
+                - listitem [ref=e334]:
+                  - generic [aria-hidden] [ref=e335]: 
+                  - generic [ref=e336]: Following safe manufacturing standards
+                - listitem [ref=e337]:
+                  - generic [aria-hidden] [ref=e338]: 
+                  - generic [ref=e339]: Testing product effectiveness
+                - listitem [ref=e340]:
+                  - generic [aria-hidden] [ref=e341]: 
+                  - generic [ref=e342]: Technical follow-up after use
+          - generic [ref=e343]:
+            - heading "Contact us" [level=3] [ref=e344]
+            - generic [ref=e345]:
+              - generic [ref=e346]:
+                - generic [aria-hidden] [ref=e348]: 
+                - generic [ref=e349]: Cairo, Egypt
+              - link "+201000000000" [ref=e350] [cursor=pointer]:
+                - /url: tel:+201000000000
+                - generic [aria-hidden] [ref=e352]: 
+              - link "info@zytonaa.com" [ref=e354] [cursor=pointer]:
+                - /url: mailto:info@zytonaa.com
+                - generic [aria-hidden] [ref=e356]: 
+      - region "Products" [ref=e358]:
+        - generic [ref=e359]:
+          - generic [ref=e360]:
+            - generic [ref=e361]:
+              - heading "Our Featured Products" [level=2] [ref=e362]
+              - paragraph [ref=e363]: Explore our selected range of fertilizers and agricultural biostimulants.
+            - generic [ref=e364]:
+              - generic [aria-hidden]: 
+              - searchbox "Search products..." [ref=e365]
+            - list [ref=e366]:
+              - listitem [ref=e367]:
+                - button "Omega K Omega K High potassium formula for fruit sizing, color, and crop quality. View details" [ref=e368] [cursor=pointer]:
+                  - generic [ref=e369]:
+                    - img "Omega K" [ref=e370]
+                    - generic [aria-hidden]:
+                      - generic: View details
+                  - generic [ref=e371]:
+                    - generic [ref=e372]: Omega K
+                    - generic [ref=e373]: High potassium formula for fruit sizing, color, and crop quality.
+                    - generic [ref=e374]:
+                      - text: View details
+                      - generic [aria-hidden] [ref=e375]: 
+              - listitem [ref=e376]:
+                - button "True P-K True P-K Liquid phosphorus and potassium for flowering, setting, and sizing stages. View details" [ref=e377] [cursor=pointer]:
+                  - generic [ref=e378]:
+                    - img "True P-K" [ref=e379]
+                    - generic [aria-hidden]:
+                      - generic: View details
+                  - generic [ref=e380]:
+                    - generic [ref=e381]: True P-K
+                    - generic [ref=e382]: Liquid phosphorus and potassium for flowering, setting, and sizing stages.
+                    - generic [ref=e383]:
+                      - text: View details
+                      - generic [aria-hidden] [ref=e384]: 
+              - listitem [ref=e385]:
+                - button "Zayto Zinc Zayto Zinc Fast absorbed zinc support for healthy growth and balanced plant hormones. View details" [ref=e386] [cursor=pointer]:
+                  - generic [ref=e387]:
+                    - img "Zayto Zinc" [ref=e388]
+                    - generic [aria-hidden]:
+                      - generic: View details
+                  - generic [ref=e389]:
+                    - generic [ref=e390]: Zayto Zinc
+                    - generic [ref=e391]: Fast absorbed zinc support for healthy growth and balanced plant hormones.
+                    - generic [ref=e392]:
+                      - text: View details
+                      - generic [aria-hidden] [ref=e393]: 
+              - listitem [ref=e394]:
+                - button "Zayto Cal Zayto Cal Calcium with boron to strengthen cell walls and improve fruit firmness. View details" [ref=e395] [cursor=pointer]:
+                  - generic [ref=e396]:
+                    - img "Zayto Cal" [ref=e397]
+                    - generic [aria-hidden]:
+                      - generic: View details
+                  - generic [ref=e398]:
+                    - generic [ref=e399]: Zayto Cal
+                    - generic [ref=e400]: Calcium with boron to strengthen cell walls and improve fruit firmness.
+                    - generic [ref=e401]:
+                      - text: View details
+                      - generic [aria-hidden] [ref=e402]: 
+              - listitem [ref=e403]:
+                - button "Vita Max Vita Max Seaweed and amino support for stress tolerance and active vegetative growth. View details" [ref=e404] [cursor=pointer]:
+                  - generic [ref=e405]:
+                    - img "Vita Max" [ref=e406]
+                    - generic [aria-hidden]:
+                      - generic: View details
+                  - generic [ref=e407]:
+                    - generic [ref=e408]: Vita Max
+                    - generic [ref=e409]: Seaweed and amino support for stress tolerance and active vegetative growth.
+                    - generic [ref=e410]:
+                      - text: View details
+                      - generic [aria-hidden] [ref=e411]: 
+              - listitem [ref=e412]:
+                - button "White Roots White Roots Root activation product that supports absorption and early establishment. View details" [ref=e413] [cursor=pointer]:
+                  - generic [ref=e414]:
+                    - img "White Roots" [ref=e415]
+                    - generic [aria-hidden]:
+                      - generic: View details
+                  - generic [ref=e416]:
+                    - generic [ref=e417]: White Roots
+                    - generic [ref=e418]: Root activation product that supports absorption and early establishment.
+                    - generic [ref=e419]:
+                      - text: View details
+                      - generic [aria-hidden] [ref=e420]: 
+          - text: 
+      - region "News" [ref=e421]:
+        - generic [ref=e424]:
+          - generic [ref=e425]:
+            - generic [ref=e426]: Latest plant nutrition news
+            - heading "Updates from smart fertilizers and soil fertility" [level=2] [ref=e427]
+            - paragraph [ref=e428]: Follow the latest innovations, field trials, and expert tips to increase crop productivity with sustainable Zytonaa solutions.
+          - article [ref=e429] [cursor=pointer]:
+            - generic [ref=e430]:
+              - generic [ref=e431]:
+                - generic [aria-hidden] [ref=e432]: 
+                - generic [ref=e433]: Featured report
+              - heading "Seasonal nutrition programs are ready" [level=3] [ref=e434]
+              - paragraph [ref=e435]: Prepare your crop plan with balanced fertilization programs and follow-up recommendations for each growth stage.
+              - generic [ref=e436]:
+                - generic [ref=e437]: Admin
+                - time [ref=e438]: December 5, 2026
+              - button "Read article" [ref=e439]:
+                - generic [aria-hidden] [ref=e441]: 
+      - region "Contact" [ref=e443]:
+        - generic [ref=e447]:
+          - generic [ref=e449]:
+            - heading "Contact us" [level=2] [ref=e450]
+            - paragraph [ref=e451]: We are happy to hear from you for any product inquiry or special farm and distribution offers.
+            - generic [ref=e452]:
+              - generic [ref=e453]:
+                - generic [ref=e454]: Name
+                - textbox "Name" [ref=e455]:
+                  - /placeholder: Full name
+              - generic [ref=e456]:
+                - generic [ref=e457]: Email
+                - textbox "Email" [ref=e458]:
+                  - /placeholder: name@example.com
+              - generic [ref=e459]:
+                - generic [ref=e460]: Message
+                - textbox "Message" [ref=e461]:
+                  - /placeholder: Write your message here...
+              - generic [ref=e462]:
+                - button "Send by email" [disabled]:
+                  - generic [aria-hidden]: 
+                  - text: Send by email
+                - button "Send by WhatsApp" [disabled]:
+                  - generic [aria-hidden]: 
+                  - text: Send by WhatsApp
+          - generic [ref=e464]:
+            - heading "Contact Info" [level=3] [ref=e465]
+            - list [ref=e466]:
+              - listitem [ref=e467]:
+                - generic [aria-hidden] [ref=e468]: 
+                - generic [ref=e469]: Cairo, Egypt
+              - listitem [ref=e470]:
+                - generic [aria-hidden] [ref=e471]: 
+                - link "+201000000000" [ref=e472] [cursor=pointer]:
+                  - /url: tel:+201000000000
+              - listitem [ref=e473]:
+                - generic [aria-hidden] [ref=e474]: 
+                - link "info@zytonaa.com" [ref=e475] [cursor=pointer]:
+                  - /url: mailto:info@zytonaa.com
+  - contentinfo [ref=e477]:
+    - generic [ref=e479]:
+      - generic [ref=e480]:
+        - heading "Zytonaa" [level=5] [ref=e481]
+        - paragraph [ref=e482]: Helping growers improve crop quality with reliable nutrition programs.
+        - generic [ref=e483]: © 2026 All rights reserved.
+      - generic [ref=e484]:
+        - heading "Quick Links" [level=6] [ref=e485]
+        - list [ref=e486]:
+          - listitem [ref=e487]:
+            - link "Home" [ref=e488] [cursor=pointer]:
+              - /url: "#home"
+          - listitem [ref=e489]:
+            - link "About" [ref=e490] [cursor=pointer]:
+              - /url: "#about"
+          - listitem [ref=e491]:
+            - link "Products" [ref=e492] [cursor=pointer]:
+              - /url: "#products"
+          - listitem [ref=e493]:
+            - link "News" [ref=e494] [cursor=pointer]:
+              - /url: "#news"
+          - listitem [ref=e495]:
+            - link "Contact" [ref=e496] [cursor=pointer]:
+              - /url: "#contact"
+      - generic [ref=e497]:
+        - heading "Contact Info" [level=6] [ref=e498]
+        - list [ref=e499]:
+          - listitem [ref=e500]:
+            - generic [aria-hidden] [ref=e501] [cursor=pointer]: 
+            - generic [ref=e502]: Cairo, Egypt
+          - listitem [ref=e503]:
+            - generic [aria-hidden] [ref=e504] [cursor=pointer]: 
+            - link "+201000000000" [ref=e505] [cursor=pointer]:
+              - /url: tel:+201000000000
+          - listitem [ref=e506]:
+            - generic [aria-hidden] [ref=e507] [cursor=pointer]: 
+            - link "info@zytonaa.com" [ref=e508] [cursor=pointer]:
+              - /url: mailto:info@zytonaa.com
+      - generic [ref=e510]:
+        - heading "Follow us" [level=6] [ref=e511]
+        - generic [ref=e512]:
+          - link "Instagram" [ref=e513] [cursor=pointer]:
+            - /url: https://www.instagram.com/zaytona.fert/
+            - generic [aria-hidden] [ref=e514]: 
+          - link "Facebook" [ref=e515] [cursor=pointer]:
+            - /url: https://www.facebook.com/zaytonafert
+            - generic [aria-hidden] [ref=e516]: 
+  - button "Share" [ref=e518] [cursor=pointer]:
+    - generic [aria-hidden] [ref=e519]: 

@@ -1,0 +1,33 @@
+.landing-flow {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.landing-section {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  scroll-margin-top: calc(var(--public-nav-offset, 80px) + 8px);
+}
+
+.landing-section--alt {
+  background: linear-gradient(
+    180deg,
+    rgba(46, 163, 95, 0.04) 0%,
+    rgba(46, 163, 95, 0.015) 60%,
+    transparent 100%
+  );
+  border-top: 1px solid var(--zy-border);
+  border-bottom: 1px solid var(--zy-border);
+}
+
+:host-context(body.theme-light) .landing-section--alt {
+  background: linear-gradient(
+    180deg,
+    rgba(35, 136, 79, 0.05) 0%,
+    rgba(35, 136, 79, 0.015) 70%,
+    transparent 100%
+  );
+}

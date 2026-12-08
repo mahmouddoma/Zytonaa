@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { EMPTY, Observable, expand, map, reduce } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { Category, CategoryAdminDto, PagedResult } from '../../models/admin/admin.models';
 import { toBackendAssetUrl } from '../../utils/api-url';
@@ -56,6 +56,14 @@ export class CategoryService {
           items: result.items.map((item) => this.normalizeCategory(item)),
         }))
       );
+  }
+
+  getAllAdminCategories(): Observable<Category[]> {
+    return this.getAdminCategories(1, 200).pipe(
+      expand(result => result.page * result.pageSize < result.totalCount
+        ? this.getAdminCategories(result.page + 1, 200) : EMPTY),
+      reduce((items, result) => items.concat(result.items), [] as Category[])
+    );
   }
 
   createCategory(formData: FormData): Observable<Category> {

@@ -1,50 +1,50 @@
-<section class="about-section py-5">
-    <div class="container px-3 px-sm-4">
-        <div class="text-center mb-5 fade-in-up">
-            <h1 class="display-4 fw-bold text-success mb-2">{{ 'aboutTitle' | tr }}</h1>
-            <p class="lead text-muted fst-italic">{{ companyPurpose }}</p>
-            <div class="d-flex justify-content-center align-items-center gap-2 text-secondary">
-                <i class="bi bi-geo-alt-fill"></i>
+<div class="about-section py-5">
+    <div class="container container-narrow px-3 px-sm-4">
+        <header class="text-center mb-5 gsap-reveal">
+            <h2 class="section-title about-main-title mb-2">{{ 'aboutTitle' | tr }}</h2>
+            <p class="lead lead-muted fst-italic">{{ companyPurpose }}</p>
+            <div class="d-flex justify-content-center align-items-center gap-2 lead-muted">
+                <i class="bi bi-geo-alt-fill text-success" aria-hidden="true"></i>
                 <span>{{ address || ('address' | tr) }}</span>
             </div>
-        </div>
+        </header>
 
         <div class="row g-4 mb-5 align-items-center">
-            <div class="col-12 col-lg-6 fade-in-right">
+            <div class="col-12 col-lg-6 gsap-reveal">
                 <div class="card card-custom-dark border-0 p-4 h-100">
                     <div class="company-card-head mb-4">
                         <img [src]="companyLogoUrl" [alt]="companyName" loading="lazy" (error)="useFallbackLogo($event)" />
                         <div>
                             <span>{{ 'aboutWhoTitle' | tr }}</span>
-                            <h2>{{ companyName }}</h2>
+                            <h3>{{ companyName }}</h3>
                         </div>
                     </div>
-                    <p class="about-text">{{ companyWhoWeAre }}</p>
+                    <p class="about-text mb-0">{{ companyWhoWeAre }}</p>
                 </div>
             </div>
 
-            <div class="col-12 col-lg-6 fade-in-left">
+            <div class="col-12 col-lg-6 gsap-reveal">
                 <div class="row g-3">
                     <div class="col-12 col-md-6">
                         <div class="mission-vision-card vision-card h-100 p-4 rounded-3 text-center">
                             <div class="icon-wrapper mx-auto mb-3">
-                                <i class="bi bi-eye icon-main"></i>
+                                <i class="bi bi-eye icon-main" aria-hidden="true"></i>
                             </div>
-                            <h5 class="fw-bold mb-3">{{ 'visionTitle' | tr }}</h5>
-                            <p class="small text-muted mb-0">{{ 'visionText' | tr }}</p>
+                            <h3 class="h5 fw-bold mb-3">{{ 'visionTitle' | tr }}</h3>
+                            <p class="small mb-0">{{ 'visionText' | tr }}</p>
                         </div>
                     </div>
 
                     <div class="col-12 col-md-6">
                         <div class="mission-vision-card mission-card h-100 p-4 rounded-3 text-center">
                             <div class="icon-wrapper mx-auto mb-3">
-                                <i class="bi bi-bullseye icon-alt"></i>
+                                <i class="bi bi-bullseye icon-alt" aria-hidden="true"></i>
                             </div>
-                            <h5 class="fw-bold mb-3">{{ 'missionTitle' | tr }}</h5>
-                            <ul class="list-unstyled text-start small text-muted mb-0 message-list">
-                                <li><i class="bi bi-check2 text-success me-1"></i>{{ 'mission1' | tr }}</li>
-                                <li><i class="bi bi-check2 text-success me-1"></i>{{ 'mission2' | tr }}</li>
-                                <li><i class="bi bi-check2 text-success me-1"></i>{{ 'mission3' | tr }}</li>
+                            <h3 class="h5 fw-bold mb-3">{{ 'missionTitle' | tr }}</h3>
+                            <ul class="list-unstyled text-start small mb-0 message-list">
+                                <li><i class="bi bi-check2 text-success me-1" aria-hidden="true"></i>{{ 'mission1' | tr }}</li>
+                                <li><i class="bi bi-check2 text-success me-1" aria-hidden="true"></i>{{ 'mission2' | tr }}</li>
+                                <li><i class="bi bi-check2 text-success me-1" aria-hidden="true"></i>{{ 'mission3' | tr }}</li>
                             </ul>
                         </div>
                     </div>
@@ -52,60 +52,59 @@
             </div>
         </div>
 
-        <div class="row mb-5 fade-in-up">
+        <div class="row mb-5 gsap-reveal">
             <div class="col-12">
-                <div class="rounded-4 p-5 text-center position-relative overflow-hidden why-section">
-                    <h2 class="section-title mb-5 position-relative z-1">{{ 'whyTitle' | tr }}</h2>
-                    <div class="row g-4 position-relative z-1">
-                        <div class="col-12 col-sm-6 col-md-4">
+                <div class="rounded-4 p-4 p-md-5 text-center position-relative overflow-hidden why-section">
+                    <h2 class="section-title mb-4 mb-md-5 position-relative z-1">{{ 'whyTitle' | tr }}</h2>
+                    <div class="row g-3 g-md-4 position-relative z-1">
+                        <div class="col-6 col-md-4">
                             <div class="feature-item">
-                                <i class="bi bi-lightning-charge-fill text-warning fs-3 mb-2"></i>
-                                <h6 class="fw-bold">{{ 'why1' | tr }}</h6>
+                                <i class="bi bi-lightning-charge-fill text-warning fs-3 mb-2" aria-hidden="true"></i>
+                                <h3 class="h6 fw-bold">{{ 'why1' | tr }}</h3>
                             </div>
                         </div>
-                        <div class="col-12 col-sm-6 col-md-4">
+                        <div class="col-6 col-md-4">
                             <div class="feature-item">
-                                <i class="bi bi-journal-check text-primary fs-3 mb-2"></i>
-                                <h6 class="fw-bold">{{ 'why2' | tr }}</h6>
+                                <i class="bi bi-journal-check text-primary fs-3 mb-2" aria-hidden="true"></i>
+                                <h3 class="h6 fw-bold">{{ 'why2' | tr }}</h3>
                             </div>
                         </div>
-                        <div class="col-12 col-sm-6 col-md-4">
+                        <div class="col-6 col-md-4">
                             <div class="feature-item">
-                                <i class="bi bi-flower1 text-success fs-3 mb-2"></i>
-                                <h6 class="fw-bold">{{ 'why3' | tr }}</h6>
+                                <i class="bi bi-flower1 text-success fs-3 mb-2" aria-hidden="true"></i>
+                                <h3 class="h6 fw-bold">{{ 'why3' | tr }}</h3>
                             </div>
                         </div>
-                        <div class="col-12 col-sm-6 col-md-4">
+                        <div class="col-6 col-md-4">
                             <div class="feature-item">
-                                <i class="bi bi-grid-3x3-gap-fill text-info fs-3 mb-2"></i>
-                                <h6 class="fw-bold">{{ 'why4' | tr }}</h6>
+                                <i class="bi bi-grid-3x3-gap-fill text-info fs-3 mb-2" aria-hidden="true"></i>
+                                <h3 class="h6 fw-bold">{{ 'why4' | tr }}</h3>
                             </div>
                         </div>
-                        <div class="col-12 col-sm-6 col-md-4">
+                        <div class="col-6 col-md-4">
                             <div class="feature-item">
-                                <i class="bi bi-headset text-danger fs-3 mb-2"></i>
-                                <h6 class="fw-bold">{{ 'why5' | tr }}</h6>
+                                <i class="bi bi-headset text-danger fs-3 mb-2" aria-hidden="true"></i>
+                                <h3 class="h6 fw-bold">{{ 'why5' | tr }}</h3>
                             </div>
                         </div>
-                        <div class="col-12 col-sm-6 col-md-4">
+                        <div class="col-6 col-md-4">
                             <div class="feature-item">
-                                <i class="bi bi-shield-check text-success fs-3 mb-2"></i>
-                                <h6 class="fw-bold">{{ 'why6' | tr }}</h6>
+                                <i class="bi bi-shield-check text-success fs-3 mb-2" aria-hidden="true"></i>
+                                <h3 class="h6 fw-bold">{{ 'why6' | tr }}</h3>
                             </div>
                         </div>
                     </div>
-                    <i class="bi bi-tree-fill position-absolute text-success opacity-10"
-                        style="font-size: 15rem; bottom: -50px; left: -50px; z-index: 0"></i>
+                    <i class="bi bi-tree-fill position-absolute text-success opacity-10 why-watermark" aria-hidden="true"></i>
                 </div>
             </div>
         </div>
 
-        <div class="brochures-section fade-in-up" id="brochures">
+        <div class="brochures-section gsap-reveal" id="brochures">
             <div class="brochures-heading">
                 <div>
                     <span class="brochures-kicker">{{ 'productCatalogPdf' | tr }}</span>
                     <h2 class="section-title">{{ 'brochuresTitle' | tr }}</h2>
-                    <p class="text-muted mb-0">{{ 'brochuresSubtitle' | tr }}</p>
+                    <p class="lead-muted mb-0">{{ 'brochuresSubtitle' | tr }}</p>
                 </div>
                 <div class="brochures-count" *ngIf="products.length">
                     <strong>{{ products.length }}</strong>
@@ -113,67 +112,80 @@
                 </div>
             </div>
 
-            <div class="brochure-empty" *ngIf="products.length === 0">
-                <i class="bi bi-file-earmark-pdf"></i>
+            <div class="brochure-empty" *ngIf="pdfsLoading" role="status">
+                <span class="spinner-border spinner-border-sm text-success" aria-hidden="true"></span>
+                <p>{{ 'loading' | tr }}</p>
+            </div>
+
+            <div class="brochure-empty" *ngIf="!pdfsLoading && pdfsError" role="alert">
+                <i class="bi bi-wifi-off" aria-hidden="true"></i>
+                <p>{{ 'loadErrorText' | tr }}</p>
+                <button type="button" class="btn btn-outline-success btn-sm" (click)="reloadPdfs()">{{ 'retry' | tr }}</button>
+            </div>
+
+            <div class="brochure-empty" *ngIf="!pdfsLoading && !pdfsError && products.length === 0">
+                <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
                 <h3>{{ 'brochureEmptyTitle' | tr }}</h3>
                 <p>{{ 'brochureEmptyText' | tr }}</p>
             </div>
 
-            <div class="brochures-grid" *ngIf="products.length > 0">
-                <article class="brochure-card" *ngFor="let product of products; trackBy: trackByBrochure"
-                    data-bs-toggle="modal" data-bs-target="#pdfModal" (click)="openPdf(product)">
-                    <div class="brochure-media">
-                        <img [src]="product.image" [alt]="product.name" loading="lazy">
-                        <span class="pdf-corner">
-                            <i class="bi bi-file-earmark-pdf"></i>
-                            {{ fileSizeLabel(product.sizeBytes) }}
+            <ul class="brochures-grid list-unstyled" *ngIf="!pdfsLoading && !pdfsError && products.length > 0">
+                <li *ngFor="let product of products; trackBy: trackByBrochure">
+                    <button type="button" class="brochure-card"
+                        data-bs-toggle="modal" data-bs-target="#pdfModal" (click)="openPdf(product)">
+                        <span class="brochure-media">
+                            <img [src]="product.image" [alt]="product.name" loading="lazy">
+                            <span class="pdf-corner">
+                                <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+                                {{ fileSizeLabel(product.sizeBytes) }}
+                            </span>
                         </span>
-                    </div>
-                    <div class="brochure-body">
-                        <div class="brochure-title-row">
-                            <h3>{{ product.name }}</h3>
-                            <i class="bi bi-arrow-up-left-circle"></i>
-                        </div>
-                        <p>{{ 'previewDownload' | tr }}</p>
-                        <div class="brochure-actions">
-                            <span>
-                                <i class="bi bi-eye"></i>
-                                {{ 'viewCatalog' | tr }}
+                        <span class="brochure-body">
+                            <span class="brochure-title-row">
+                                <span class="brochure-title">{{ product.name }}</span>
+                                <i class="bi" [ngClass]="brochureArrowIcon" aria-hidden="true"></i>
                             </span>
-                            <span>
-                                <i class="bi bi-download"></i>
-                                {{ 'downloadPdf' | tr }}
+                            <span class="brochure-subtitle">{{ 'previewDownload' | tr }}</span>
+                            <span class="brochure-actions">
+                                <span>
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
+                                    {{ 'viewCatalog' | tr }}
+                                </span>
+                                <span>
+                                    <i class="bi bi-download" aria-hidden="true"></i>
+                                    {{ 'downloadPdf' | tr }}
+                                </span>
                             </span>
-                        </div>
-                    </div>
-                </article>
-            </div>
+                        </span>
+                    </button>
+                </li>
+            </ul>
         </div>
 
         <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered pdf-modal-dialog">
-                <div class="modal-content pdf-modal">
-                    <div class="modal-header pdf-modal-header">
-                        <div>
+            <div class="modal-dialog modal-dialog-centered pdf-modal-dialog modal-fullscreen-sm-down">
+                <div class="modal-content pdf-modal zy-modal-content">
+                    <div class="modal-header pdf-modal-header zy-modal-header">
+                        <div class="min-w-0">
                             <span>{{ 'catalogPreview' | tr }}</span>
                             <h5 class="modal-title" id="pdfModalLabel">{{ currentPdfName || ('productCatalogPdf' | tr) }}</h5>
                         </div>
-                        <button type="button" class="btn-close btn-close-white m-0" data-bs-dismiss="modal"
+                        <button type="button" class="btn-close zy-modal-close m-0" data-bs-dismiss="modal"
                             [attr.aria-label]="'closeAria' | tr"></button>
                     </div>
                     <div class="modal-body pdf-modal-body">
-                        <div class="loading-state py-5" *ngIf="currentPdfLoading">{{ 'loading' | tr }}</div>
-                        <div class="pdf-error-state" *ngIf="!currentPdfLoading && currentPdfError">
-                            <i class="bi bi-exclamation-triangle"></i>
+                        <div class="loading-state py-5" *ngIf="currentPdfLoading" role="status">{{ 'loading' | tr }}</div>
+                        <div class="pdf-error-state" *ngIf="!currentPdfLoading && currentPdfError" role="alert">
+                            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
                             <h3>{{ 'brochurePreviewErrorTitle' | tr }}</h3>
                             <p>{{ 'brochurePreviewErrorText' | tr }}</p>
                         </div>
-                        <iframe *ngIf="currentPdfUrl" [src]="currentPdfUrl" [attr.title]="'productCatalogPdf' | tr"
+                        <iframe *ngIf="currentPdfUrl" [src]="currentPdfUrl" [attr.title]="currentPdfName || ('productCatalogPdf' | tr)"
                             class="pdf-frame"></iframe>
                     </div>
-                    <div class="modal-footer pdf-modal-footer">
+                    <div class="modal-footer pdf-modal-footer zy-modal-footer">
                         <a *ngIf="currentPdfPath" [href]="currentPdfPath" download class="btn btn-success px-4 fw-bold">
-                            <i class="bi bi-download me-2"></i>{{ 'downloadPdf' | tr }}
+                            <i class="bi bi-download me-2" aria-hidden="true"></i>{{ 'downloadPdf' | tr }}
                         </a>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ 'close' | tr }}</button>
                     </div>
@@ -182,54 +194,54 @@
         </div>
 
         <div class="row g-4 mb-5">
-            <div class="col-12 col-lg-6 order-lg-2">
+            <div class="col-12 col-lg-6 order-lg-2 gsap-reveal">
                 <h2 class="section-title mb-4">{{ 'usageTitle' | tr }}</h2>
                 <div class="row g-3">
-                    <div class="col-sm-6">
+                    <div class="col-6">
                         <div class="usage-item h-100">
-                            <i class="bi bi-flower2 text-white"></i>
+                            <i class="bi bi-flower2" aria-hidden="true"></i>
                             <span>{{ 'fieldCrops' | tr }}</span>
                         </div>
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-6">
                         <div class="usage-item h-100">
-                            <i class="bi bi-basket text-white"></i>
+                            <i class="bi bi-basket" aria-hidden="true"></i>
                             <span>{{ 'vegetableCrops' | tr }}</span>
                         </div>
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-6">
                         <div class="usage-item h-100">
-                            <i class="bi bi-tree-fill text-white"></i>
+                            <i class="bi bi-tree-fill" aria-hidden="true"></i>
                             <span>{{ 'fruitCrops' | tr }}</span>
                         </div>
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-6">
                         <div class="usage-item h-100">
-                            <i class="bi bi-droplet-half text-white"></i>
+                            <i class="bi bi-droplet-half" aria-hidden="true"></i>
                             <span>{{ 'medicinalPlants' | tr }}</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-12 col-lg-6 order-lg-1">
-                <div class="quality-box p-4 rounded-4 text-white h-100 position-relative overflow-hidden">
-                    <h2 class="section-title text-white mb-4">{{ 'qualityTitle' | tr }}</h2>
-                    <ul class="list-unstyled quality-list">
+            <div class="col-12 col-lg-6 order-lg-1 gsap-reveal">
+                <div class="quality-box p-4 rounded-4 h-100 position-relative overflow-hidden">
+                    <h2 class="section-title mb-4">{{ 'qualityTitle' | tr }}</h2>
+                    <ul class="list-unstyled quality-list mb-0">
                         <li class="mb-3 d-flex align-items-center">
-                            <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                            <i class="bi bi-check-circle-fill text-success me-3 fs-5" aria-hidden="true"></i>
                             <span>{{ 'quality1' | tr }}</span>
                         </li>
                         <li class="mb-3 d-flex align-items-center">
-                            <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                            <i class="bi bi-check-circle-fill text-success me-3 fs-5" aria-hidden="true"></i>
                             <span>{{ 'quality2' | tr }}</span>
                         </li>
                         <li class="mb-3 d-flex align-items-center">
-                            <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                            <i class="bi bi-check-circle-fill text-success me-3 fs-5" aria-hidden="true"></i>
                             <span>{{ 'quality3' | tr }}</span>
                         </li>
-                        <li class="mb-3 d-flex align-items-center">
-                            <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                        <li class="mb-0 d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-success me-3 fs-5" aria-hidden="true"></i>
                             <span>{{ 'quality4' | tr }}</span>
                         </li>
                     </ul>
@@ -237,34 +249,34 @@
             </div>
         </div>
 
-        <div class="contact-strip text-white fade-in-up">
+        <div class="contact-strip gsap-reveal">
             <h3 class="contact-strip__title">{{ 'contactTitle' | tr }}</h3>
             <div class="contact-strip__grid">
                 <div class="contact-method contact-method--address">
                     <span class="contact-method__icon">
-                        <i class="bi bi-geo-alt"></i>
+                        <i class="bi bi-geo-alt" aria-hidden="true"></i>
                     </span>
                     <span class="contact-method__value">{{ address || ('address' | tr) }}</span>
                 </div>
                 <a class="contact-method" [href]="'tel:' + primaryPhone">
                     <span class="contact-method__icon">
-                        <i class="bi bi-telephone"></i>
+                        <i class="bi bi-telephone" aria-hidden="true"></i>
                     </span>
                     <span class="contact-method__value" dir="ltr">{{ primaryPhone }}</span>
                 </a>
                 <div class="contact-method" *ngIf="secondaryPhones">
                     <span class="contact-method__icon">
-                        <i class="bi bi-telephone-plus"></i>
+                        <i class="bi bi-telephone-plus" aria-hidden="true"></i>
                     </span>
                     <span class="contact-method__value" dir="ltr">{{ secondaryPhones }}</span>
                 </div>
                 <a class="contact-method" [href]="'mailto:' + email">
                     <span class="contact-method__icon">
-                        <i class="bi bi-envelope"></i>
+                        <i class="bi bi-envelope" aria-hidden="true"></i>
                     </span>
                     <span class="contact-method__value" dir="ltr">{{ email }}</span>
                 </a>
             </div>
         </div>
     </div>
-</section>
+</div>

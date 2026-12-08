@@ -4,6 +4,7 @@ import { RouterOutlet } from '@angular/router';
 
 import { AdminSidebarComponent } from '../admin-sidebar/admin-sidebar.component';
 import { AdminTopbarComponent } from '../admin-topbar/admin-topbar.component';
+import { TranslatePipe } from '../../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-admin-layout',
@@ -13,6 +14,7 @@ import { AdminTopbarComponent } from '../admin-topbar/admin-topbar.component';
     RouterOutlet,
     AdminSidebarComponent,
     AdminTopbarComponent,
+    TranslatePipe,
   ],
   templateUrl: './admin-layout.component.html',
   styleUrl: './admin-layout.component.css',

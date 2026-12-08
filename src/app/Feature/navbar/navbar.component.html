@@ -1,49 +1,43 @@
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar"
+<nav class="navbar navbar-expand-xl navbar-dark fixed-top custom-navbar"
+    [class.scrolled]="isScrolled"
     [attr.dir]="languageService.language === 'ar' ? 'rtl' : 'ltr'"
     [class.nav-rtl]="languageService.language === 'ar'"
     [class.nav-ltr]="languageService.language === 'en'">
     <div class="container container-narrow nav-inner">
-        <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/" (click)="closeMenu()">
+        <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/"
+            (click)="navigateToSection($event, 'home', '/')">
             <img [src]="logoUrl" width="34" height="34" [alt]="companyName" (error)="useFallbackLogo()">
             <strong>{{ companyName }}</strong>
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navZy"
-            aria-controls="navZy" aria-expanded="false">
+            aria-controls="navZy" aria-expanded="false" [attr.aria-label]="t('openMenu')">
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navZy">
             <ul class="navbar-nav main-nav gap-lg-2">
+                @for (item of navItems; track item.id) {
                 <li class="nav-item">
-                    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"
-                        (click)="closeMenu()"
-                        class="nav-link">{{ t('home') }}</a>
+                    <a [href]="'#' + item.id"
+                        class="nav-link"
+                        [class.active]="activeSection === item.id"
+                        [attr.aria-current]="activeSection === item.id ? 'page' : null"
+                        (click)="navigateToSection($event, item.id, item.route)">{{ t(item.labelKey) }}</a>
                 </li>
-                <li class="nav-item">
-                    <a routerLink="/about" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('about') }}</a>
-                </li>
-                <li class="nav-item">
-                    <a routerLink="/products" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('products') }}</a>
-                </li>
-                <li class="nav-item">
-                    <a routerLink="/news" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('news') }}</a>
-                </li>
-                <li class="nav-item">
-                    <a routerLink="/contact" routerLinkActive="active" class="nav-link" (click)="closeMenu()">{{ t('contact') }}</a>
-                </li>
+                }
             </ul>
 
             <div class="navbar-actions">
                 <div class="header-tools">
                     <button type="button" class="tool-btn" (click)="toggleLanguage()">
-                        <i class="bi bi-translate"></i>
+                        <i class="bi bi-translate" aria-hidden="true"></i>
                         {{ t('language') }}
                     </button>
 
                     <button type="button" class="tool-btn icon-only" (click)="toggleTheme()"
                         [attr.aria-label]="themeService.mode === 'dark' ? t('light') : t('dark')">
-                        <i class="bi" [class.bi-sun-fill]="themeService.mode === 'dark'"
+                        <i class="bi" aria-hidden="true" [class.bi-sun-fill]="themeService.mode === 'dark'"
                             [class.bi-moon-stars-fill]="themeService.mode === 'light'"></i>
                     </button>
                 </div>
@@ -51,13 +45,13 @@
                 <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"
                     class="btn btn-sm btn-whatsapp d-flex align-items-center gap-2">
                     {{ t('orderNow') }}
-                    <i class="bi bi-whatsapp"></i>
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i>
                 </a>
 
                 <a routerLink="/admin/login" routerLinkActive="active-admin"
                     class="btn btn-sm btn-admin-login d-flex align-items-center gap-2" (click)="closeMenu()">
                     {{ t('login') }}
-                    <i class="bi bi-person-lock"></i>
+                    <i class="bi bi-person-lock" aria-hidden="true"></i>
                 </a>
             </div>
         </div>
