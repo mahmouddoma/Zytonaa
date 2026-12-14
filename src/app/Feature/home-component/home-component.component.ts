@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { Subject, catchError, of, switchMap, takeUntil } from 'rxjs';
 import { CategoryService } from '../../shared/services/category/category.service';
 import { Category, Product } from '../../shared/models/admin/admin.models';
@@ -30,7 +30,10 @@ export class HomeComponentComponent implements OnInit, OnDestroy {
   categoriesError = false;
   private readonly destroy$ = new Subject<void>();
   private readonly categoriesTrigger$ = new Subject<void>();
+  private readonly heroRefresh$ = new Subject<void>();
   private readonly categoryDetailsTrigger$ = new Subject<string>();
+  private readonly categoryDetailsCancel$ = new Subject<void>();
+  private closeCategoryAfterOpening = false;
 
   constructor(
     private categoryService: CategoryService,
@@ -65,6 +68,7 @@ export class HomeComponentComponent implements OnInit, OnDestroy {
       .pipe(
         switchMap((id) =>
           this.categoryService.getCategoryDetails(id).pipe(
+            takeUntil(this.categoryDetailsCancel$),
             catchError((err) => {
               logError('Error fetching category details:', err);
               return of(null);
@@ -81,8 +85,16 @@ export class HomeComponentComponent implements OnInit, OnDestroy {
     this.languageService.languageChanges$
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => {
+        const hadSelection = !!this.selectedCategory;
+        this.cancelCategoryDetails();
+        this.selectedCategory = null;
+        if (hadSelection) {
+          this.closeCategoryAfterOpening = true;
+          this.closeCategoryModal();
+        }
         this.categoriesTrigger$.next();
-        this.productService.getProductsPage(1, 8).pipe(takeUntil(this.destroy$)).subscribe({
+        this.heroRefresh$.next();
+        this.productService.getProductsPage(1, 8).pipe(takeUntil(this.heroRefresh$), takeUntil(this.destroy$)).subscribe({
           next: result => this.stageProducts = result.items.filter(product => !!product.img).slice(0, 5),
           error: err => logError('Error fetching hero products:', err),
         });
@@ -117,7 +129,30 @@ export class HomeComponentComponent implements OnInit, OnDestroy {
     this.sectionNav.scrollToSection(sectionId);
   }
 
+  @HostListener('document:hide.bs.modal', ['$event'])
+  onCategoryModalHide(event: Event): void {
+    if ((event.target as HTMLElement | null)?.id !== 'categoryDetailsModal') return;
+    this.closeCategoryAfterOpening = false;
+    this.cancelCategoryDetails();
+  }
+
+  @HostListener('document:shown.bs.modal', ['$event'])
+  onCategoryModalShown(event: Event): void {
+    if ((event.target as HTMLElement | null)?.id === 'categoryDetailsModal' && this.closeCategoryAfterOpening) this.closeCategoryModal();
+  }
+
+  private closeCategoryModal(): void {
+    if (typeof document !== 'undefined') document.querySelector<HTMLButtonElement>('#categoryDetailsModal .btn-close')?.click();
+  }
+
+  private cancelCategoryDetails(): void {
+    this.categoryDetailsCancel$.next();
+    this.categoryDetailsLoading = false;
+  }
+
   openCategoryDetails(category: Category): void {
+    this.closeCategoryAfterOpening = false;
+    this.cancelCategoryDetails();
     this.selectedCategory = category;
     if (!category.id) return;
 

@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Subject, finalize, takeUntil } from 'rxjs';
 import {
   AdminUserManagementDto,
   AdminUserUpsertRequest,
@@ -18,13 +19,23 @@ import { logError } from '../../../shared/utils/logger';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-users.component.css',
 })
-export class AdminUsersComponent implements OnInit {
+export class AdminUsersComponent implements OnInit, OnDestroy {
   users: AdminUserManagementDto[] = [];
   showModal = false;
   editMode = false;
   selectedUser: AdminUserManagementDto | null = null;
   isLoading = false;
   errorMessage = '';
+  detachedError = '';
+  modalError = '';
+  rowErrors: Record<string, string> = {};
+  private readonly destroyed$ = new Subject<void>();
+  private readonly pendingAccounts = new Set<string>();
+  private readonly staleAccounts = new Set<string>();
+  private readonly pendingDialogs = new Set<number>();
+  private dialogId = 0;
+  private listId = 0;
+  private hasLoadedList = false;
 
   form: AdminUserUpsertRequest = {
     displayName: '',
@@ -45,16 +56,36 @@ export class AdminUsersComponent implements OnInit {
     this.loadUsers();
   }
 
+  ngOnDestroy(): void {
+    this.form.temporaryPassword = undefined;
+    this.destroyed$.next();
+    this.destroyed$.complete();
+  }
+
+  isAccountBlocked(id: string): boolean {
+    return this.pendingAccounts.has(id) || this.staleAccounts.has(id);
+  }
+
+  get isSaving(): boolean {
+    return this.pendingDialogs.has(this.dialogId) || !!(this.selectedUser && this.isAccountBlocked(this.selectedUser.id));
+  }
+
   loadUsers(): void {
+    const requestId = ++this.listId;
+    const staleAtStart = [...this.staleAccounts];
     this.isLoading = true;
     this.errorMessage = '';
 
-    this.adminUsersService.getUsers().subscribe({
+    this.adminUsersService.getUsers().pipe(takeUntil(this.destroyed$)).subscribe({
       next: (users) => {
+        if (requestId !== this.listId) return;
         this.users = users;
+        this.hasLoadedList = true;
+        staleAtStart.forEach((id) => this.staleAccounts.delete(id));
         this.isLoading = false;
       },
       error: (err) => {
+        if (requestId !== this.listId) return;
         logError('Could not load admin users', err);
         this.errorMessage = this.t('adminCouldNotLoadUsers');
         this.isLoading = false;
@@ -63,6 +94,9 @@ export class AdminUsersComponent implements OnInit {
   }
 
   openAddModal(): void {
+    this.form.temporaryPassword = undefined;
+    this.dialogId++;
+    this.modalError = '';
     this.editMode = false;
     this.selectedUser = null;
     this.form = { displayName: '', email: '', isActive: true };
@@ -70,6 +104,10 @@ export class AdminUsersComponent implements OnInit {
   }
 
   openEditModal(user: AdminUserManagementDto): void {
+    if (this.isAccountBlocked(user.id)) return;
+    this.form.temporaryPassword = undefined;
+    this.dialogId++;
+    this.modalError = '';
     this.editMode = true;
     this.selectedUser = user;
     this.form = {
@@ -82,21 +120,34 @@ export class AdminUsersComponent implements OnInit {
   }
 
   closeModal(): void {
+    this.form.temporaryPassword = undefined;
+    this.dialogId++;
+    this.modalError = '';
     this.showModal = false;
     this.editMode = false;
     this.selectedUser = null;
   }
 
   saveUser(): void {
+    if (!this.showModal || this.isSaving) return;
     if (!this.form.displayName.trim() || !this.form.email.trim() || !this.form.username?.trim()) {
-      this.errorMessage = this.t('adminNameEmailRequired');
+      this.modalError = this.t('adminNameEmailRequired');
       return;
     }
 
     if ((!this.editMode && !this.form.temporaryPassword) || (this.form.temporaryPassword && (this.form.temporaryPassword.length < 12 || this.form.temporaryPassword.length > 128))) {
-      this.errorMessage = this.languageService.language === 'ar' ? 'كلمة المرور المؤقتة يجب أن تكون من 12 إلى 128 حرفًا.' : 'The temporary password must contain 12 to 128 characters.';
+      this.modalError = this.languageService.language === 'ar' ? 'كلمة المرور المؤقتة يجب أن تكون من 12 إلى 128 حرفًا.' : 'The temporary password must contain 12 to 128 characters.';
       return;
     }
+    const selected = this.editMode ? this.selectedUser : null;
+    const current = selected && this.users.find((user) => user.id === selected.id);
+    if (selected && this.hasLoadedList && (!current || !this.sameAccount(selected, current))) {
+      this.modalError = this.languageService.language === 'ar' ? 'تغيرت بيانات الحساب. احتفظ بتعديلاتك ثم أعد فتح الحساب من القائمة.' : 'This account has changed. Keep your edits, then reopen the account from the list.';
+      return;
+    }
+    const origin = this.dialogId;
+    const accountId = selected?.id;
+    const submittedForm = { ...this.form };
     const payload = {
       displayName: this.form.displayName.trim(),
       email: this.form.email.trim().toLowerCase(),
@@ -105,51 +156,86 @@ export class AdminUsersComponent implements OnInit {
       ...(this.form.temporaryPassword ? { temporaryPassword: this.form.temporaryPassword } : {}),
     };
 
+    this.modalError = '';
+    this.pendingDialogs.add(origin);
+    if (accountId) this.pendingAccounts.add(accountId);
     const request =
-      this.editMode && this.selectedUser
-        ? this.adminUsersService.updateUser(this.selectedUser.id, payload)
+      accountId
+        ? this.adminUsersService.updateUser(accountId, payload)
         : this.adminUsersService.createUser(payload);
 
-    request.subscribe({
-      next: () => {
-        this.closeModal();
+    request.pipe(takeUntil(this.destroyed$), finalize(() => {
+      this.pendingDialogs.delete(origin);
+      if (accountId) this.pendingAccounts.delete(accountId);
+    })).subscribe({
+      next: (saved) => {
+        this.staleAccounts.add(saved.id);
+        if (this.showModal && this.dialogId === origin) {
+          const unchanged = this.sameForm(this.form, submittedForm);
+          if (this.form.temporaryPassword === submittedForm.temporaryPassword) this.form.temporaryPassword = undefined;
+          if (unchanged) this.closeModal();
+          else { this.editMode = true; this.selectedUser = saved; }
+        }
         this.loadUsers();
       },
       error: (err) => {
         logError('Could not save admin user', err);
-        this.errorMessage =
-          err?.error?.message || err?.error || this.t('adminCouldNotSaveUser');
+        const message = err?.error?.message || err?.error || this.t('adminCouldNotSaveUser');
+        if (this.showModal && this.dialogId === origin) this.modalError = message;
+        else if (accountId) this.rowErrors[accountId] = message;
+        else this.detachedError = message;
       },
     });
   }
 
   toggleActive(user: AdminUserManagementDto): void {
+    if (this.isAccountBlocked(user.id) || !this.isCurrentUserSnapshot(user)) return;
+    const id = user.id;
+    this.pendingAccounts.add(id);
+    delete this.rowErrors[id];
     this.adminUsersService
-      .updateUser(user.id, {
+      .updateUser(id, {
         displayName: user.displayName,
         email: user.email,
         isActive: !user.isActive,
       })
-      .subscribe({
-        next: () => this.loadUsers(),
+      .pipe(takeUntil(this.destroyed$), finalize(() => this.pendingAccounts.delete(id))).subscribe({
+        next: () => { this.staleAccounts.add(id); this.loadUsers(); },
         error: (err) => {
           logError('Could not update admin user status', err);
-          this.errorMessage =
+          this.rowErrors[id] =
             err?.error?.message || err?.error || this.t('adminCouldNotUpdateStatus');
         },
       });
   }
 
   deleteUser(user: AdminUserManagementDto): void {
+    if (this.isAccountBlocked(user.id) || !this.isCurrentUserSnapshot(user)) return;
     if (!confirm(this.t('adminDeleteUserConfirm').replace('{name}', user.email))) return;
-
-    this.adminUsersService.deleteUser(user.id).subscribe({
-      next: () => this.loadUsers(),
+    const id = user.id;
+    this.pendingAccounts.add(id);
+    delete this.rowErrors[id];
+    this.adminUsersService.deleteUser(id).pipe(takeUntil(this.destroyed$), finalize(() => this.pendingAccounts.delete(id))).subscribe({
+      next: () => { this.staleAccounts.add(id); this.loadUsers(); },
       error: (err) => {
         logError('Could not delete admin user', err);
-        this.errorMessage =
+        this.rowErrors[id] =
           err?.error?.message || err?.error || this.t('adminCouldNotDeleteUser');
       },
     });
+  }
+
+  private isCurrentUserSnapshot(user: AdminUserManagementDto): boolean {
+    if (!this.hasLoadedList) return true;
+    const current = this.users.find((entry) => entry.id === user.id);
+    return !!current && this.sameAccount(user, current);
+  }
+
+  private sameAccount(a: AdminUserManagementDto, b: AdminUserManagementDto): boolean {
+    return a.id === b.id && a.displayName === b.displayName && a.email === b.email && a.username === b.username && a.isActive === b.isActive && a.updatedAtUtc === b.updatedAtUtc;
+  }
+
+  private sameForm(a: AdminUserUpsertRequest, b: AdminUserUpsertRequest): boolean {
+    return a.displayName === b.displayName && a.email === b.email && a.username === b.username && a.isActive === b.isActive && a.temporaryPassword === b.temporaryPassword;
   }
 }

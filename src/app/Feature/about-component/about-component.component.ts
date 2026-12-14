@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Subject, catchError, of, switchMap, takeUntil } from 'rxjs';
@@ -60,8 +60,11 @@ export class AboutComponentComponent implements OnInit, OnDestroy {
 
   products: BrochureItem[] = [];
   private readonly destroy$ = new Subject<void>();
+  private readonly mainInfoRefresh$ = new Subject<void>();
   private readonly pdfLoadTrigger$ = new Subject<void>();
   private readonly pdfDetailsTrigger$ = new Subject<BrochureItem>();
+  private readonly pdfDetailsCancel$ = new Subject<void>();
+  private closePdfAfterOpening = false;
 
   constructor(
     private sanitizer: DomSanitizer,
@@ -107,6 +110,7 @@ export class AboutComponentComponent implements OnInit, OnDestroy {
         switchMap((product) => {
           if (!product.id) return of(product.pdfPath);
           return this.pdfService.getPdfDetails(product.id).pipe(
+            takeUntil(this.pdfDetailsCancel$),
             switchMap((pdf) => of(pdf.path)),
             catchError((err) => {
               logError('Error fetching PDF details:', err);
@@ -121,6 +125,16 @@ export class AboutComponentComponent implements OnInit, OnDestroy {
     this.languageService.languageChanges$
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => {
+        const hadSelection = !!this.currentPdfName || this.currentPdfLoading || !!this.currentPdfPath;
+        this.cancelPdfDetails();
+        this.currentPdfName = '';
+        this.currentPdfPath = '';
+        this.currentPdfUrl = null;
+        this.currentPdfError = false;
+        if (hadSelection) {
+          this.closePdfAfterOpening = true;
+          this.closePdfModal();
+        }
         this.pdfLoadTrigger$.next();
         this.loadMainInfo();
       });
@@ -136,9 +150,11 @@ export class AboutComponentComponent implements OnInit, OnDestroy {
   }
 
   private loadMainInfo(): void {
+    this.mainInfoRefresh$.next();
+    this.info = null;
     this.mainInfoService
       .getPublicInfo(this.languageService.language)
-      .pipe(takeUntil(this.destroy$))
+      .pipe(takeUntil(this.mainInfoRefresh$), takeUntil(this.destroy$))
       .subscribe({
         next: (info) => (this.info = info),
         error: (err) => logError('Error fetching company info:', err),
@@ -191,7 +207,30 @@ export class AboutComponentComponent implements OnInit, OnDestroy {
     applyImageFallback(event, DEFAULT_LOGO_PATH);
   }
 
+  @HostListener('document:hide.bs.modal', ['$event'])
+  onPdfModalHide(event: Event): void {
+    if ((event.target as HTMLElement | null)?.id !== 'pdfModal') return;
+    this.closePdfAfterOpening = false;
+    this.cancelPdfDetails();
+  }
+
+  @HostListener('document:shown.bs.modal', ['$event'])
+  onPdfModalShown(event: Event): void {
+    if ((event.target as HTMLElement | null)?.id === 'pdfModal' && this.closePdfAfterOpening) this.closePdfModal();
+  }
+
+  private closePdfModal(): void {
+    if (typeof document !== 'undefined') document.querySelector<HTMLButtonElement>('#pdfModal .btn-close')?.click();
+  }
+
+  private cancelPdfDetails(): void {
+    this.pdfDetailsCancel$.next();
+    this.currentPdfLoading = false;
+  }
+
   openPdf(product: BrochureItem): void {
+    this.closePdfAfterOpening = false;
+    this.cancelPdfDetails();
     this.currentPdfLoading = true;
     this.currentPdfPath = '';
     this.currentPdfUrl = null;

@@ -1,5 +1,5 @@
 
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subject, catchError, debounceTime, of, switchMap, takeUntil } from 'rxjs';
 import { ProductService } from '../../shared/services/product/product.service';
@@ -38,8 +38,12 @@ export class ProductsComponentComponent implements OnInit, OnDestroy {
   private whatsappPhone: string | null = null;
   private readonly destroy$ = new Subject<void>();
   private readonly pageTrigger$ = new Subject<number>();
+  private readonly listCancel$ = new Subject<void>();
   private readonly searchTrigger$ = new Subject<void>();
   private readonly detailsTrigger$ = new Subject<string>();
+  private readonly detailsCancel$ = new Subject<void>();
+  private effectiveSearchQuery = '';
+  private searchPending = false;
 
   constructor(
     private productService: ProductService,
@@ -54,7 +58,8 @@ export class ProductsComponentComponent implements OnInit, OnDestroy {
         switchMap((page) => {
           this.loading = true;
           this.loadError = false;
-          return this.productService.getProductsPage(page, this.pageSize, this.searchQuery).pipe(
+          return this.productService.getProductsPage(page, this.pageSize, this.effectiveSearchQuery).pipe(
+            takeUntil(this.listCancel$),
             catchError((err) => {
               logError('Error fetching products:', err);
               return of(null);
@@ -74,7 +79,7 @@ export class ProductsComponentComponent implements OnInit, OnDestroy {
       });
 
     this.searchTrigger$.pipe(debounceTime(300), takeUntil(this.destroy$)).subscribe(() => {
-      this.page = 1;
+      if (!this.searchPending) return;
       this.loadProducts();
     });
 
@@ -82,6 +87,7 @@ export class ProductsComponentComponent implements OnInit, OnDestroy {
       .pipe(
         switchMap((id) =>
           this.productService.getProductDetails(id).pipe(
+            takeUntil(this.detailsCancel$),
             catchError((err) => {
               logError('Error fetching product details:', err);
               return of(null);
@@ -98,6 +104,7 @@ export class ProductsComponentComponent implements OnInit, OnDestroy {
     this.languageService.languageChanges$
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => {
+        this.cancelDetails();
         this.selectedProduct = null;
         this.loadProducts();
         this.loadMainInfo();
@@ -118,6 +125,13 @@ export class ProductsComponentComponent implements OnInit, OnDestroy {
   }
 
   onSearchChange(): void {
+    const query = this.searchQuery.trim();
+    if (query === this.effectiveSearchQuery) return;
+    this.effectiveSearchQuery = query;
+    this.page = 1;
+    this.listCancel$.next();
+    this.loading = false;
+    this.searchPending = true;
     this.searchTrigger$.next();
   }
 
@@ -135,6 +149,7 @@ export class ProductsComponentComponent implements OnInit, OnDestroy {
   }
 
   loadProducts(): void {
+    this.searchPending = false;
     this.pageTrigger$.next(this.page);
   }
 
@@ -158,7 +173,18 @@ export class ProductsComponentComponent implements OnInit, OnDestroy {
       });
   }
 
+  @HostListener('document:hide.bs.modal', ['$event'])
+  onModalHide(event: Event): void {
+    if ((event.target as HTMLElement | null)?.id === 'productDetailsModal') this.cancelDetails();
+  }
+
+  private cancelDetails(): void {
+    this.detailsCancel$.next();
+    this.detailsLoading = false;
+  }
+
   openDetails(product: Product): void {
+    this.cancelDetails();
     this.selectedProduct = product;
     if (!product.id) return;
 

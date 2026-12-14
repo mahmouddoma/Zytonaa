@@ -33,6 +33,7 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
   private liveEditTimers: number[] = [];
   private readonly destroy$ = new Subject<void>();
   private readonly liveEditRefresh$ = new Subject<void>();
+  private readonly mainInfoRefresh$ = new Subject<void>();
   private viewReady = false;
   private liveEditKey: string | null = null;
 
@@ -68,6 +69,8 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+    this.mainInfoRefresh$.next();
+    this.mainInfoRefresh$.complete();
     this.liveEditRefresh$.next();
     this.liveEditRefresh$.complete();
     this.clearLiveEditTimers();
@@ -145,9 +148,11 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadMainInfo(): void {
+    this.mainInfoRefresh$.next();
+    this.info = null;
     this.mainInfoService
       .getPublicInfo(this.languageService.language)
-      .pipe(takeUntil(this.destroy$))
+      .pipe(takeUntil(this.mainInfoRefresh$), takeUntil(this.destroy$))
       .subscribe({
         next: (info) => (this.info = info),
         error: (err) => logWarning('Could not load floating social links.', err),

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Subject, catchError, of, switchMap, takeUntil } from 'rxjs';
 import { NewsService } from '../../shared/services/news/news.service';
@@ -31,6 +31,8 @@ export class NewsComponentComponent implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
   private readonly pageTrigger$ = new Subject<number>();
   private readonly detailsTrigger$ = new Subject<string>();
+  private readonly detailsCancel$ = new Subject<void>();
+  private closeAfterOpening = false;
 
   constructor(
     private newsService: NewsService,
@@ -69,6 +71,7 @@ export class NewsComponentComponent implements OnInit, OnDestroy {
       .pipe(
         switchMap((id) =>
           this.newsService.getNewsDetails(id).pipe(
+            takeUntil(this.detailsCancel$),
             catchError((err) => {
               logError('Error fetching news details:', err);
               return of(null);
@@ -84,7 +87,16 @@ export class NewsComponentComponent implements OnInit, OnDestroy {
 
     this.languageService.languageChanges$
       .pipe(takeUntil(this.destroy$))
-      .subscribe(() => this.loadNews());
+      .subscribe(() => {
+        const hadSelection = !!this.selectedArticle;
+        this.cancelDetails();
+        this.selectedArticle = null;
+        if (hadSelection) {
+          this.closeAfterOpening = true;
+          this.closeModal();
+        }
+        this.loadNews();
+      });
   }
 
   ngOnDestroy(): void {
@@ -119,7 +131,34 @@ export class NewsComponentComponent implements OnInit, OnDestroy {
     this.sectionNav.scrollToSection('news');
   }
 
+  @HostListener('document:hide.bs.modal', ['$event'])
+  onModalHide(event: Event): void {
+    if ((event.target as HTMLElement | null)?.id !== 'newsDetailsModal') return;
+    this.closeAfterOpening = false;
+    this.cancelDetails();
+  }
+
+  @HostListener('document:shown.bs.modal', ['$event'])
+  onModalShown(event: Event): void {
+    if ((event.target as HTMLElement | null)?.id === 'newsDetailsModal' && this.closeAfterOpening) {
+      this.closeModal();
+    }
+  }
+
+  private closeModal(): void {
+    if (typeof document !== 'undefined') {
+      document.querySelector<HTMLButtonElement>('#newsDetailsModal .btn-close')?.click();
+    }
+  }
+
+  private cancelDetails(): void {
+    this.detailsCancel$.next();
+    this.detailsLoading = false;
+  }
+
   openDetails(article: NewsArticle): void {
+    this.closeAfterOpening = false;
+    this.cancelDetails();
     this.selectedArticle = article;
     if (!article.id) return;
 

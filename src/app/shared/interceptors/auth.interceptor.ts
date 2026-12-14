@@ -1,11 +1,7 @@
-import { inject } from '@angular/core';
-import { HttpErrorResponse, HttpEvent, HttpInterceptorFn } from '@angular/common/http';
-import { Observable, catchError, switchMap, throwError } from 'rxjs';
+import { HttpInterceptorFn } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
-import { AuthService } from '../services/auth/auth.service';
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
-  const authService = inject(AuthService);
   const token = readToken();
 
   const isApiRequest = isBackendApiRequest(request.url);
@@ -19,64 +15,10 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
       },
     });
 
-  return next(authorizedRequest).pipe(
-    catchError((error) =>
-      handleUnauthorized(error, request.url, authService, () => {
-        // A late 401 can belong to the token replaced by a completed refresh.
-        const rotatedToken = readToken();
-        if (rotatedToken && rotatedToken !== token) {
-          return next(request.clone({ setHeaders: { Authorization: `Bearer ${rotatedToken}` } }));
-        }
-        return authService.refreshToken(token).pipe(
-          switchMap((response) =>
-            next(
-              request.clone({
-                setHeaders: {
-                  Authorization: `Bearer ${response.accessToken}`,
-                },
-              })
-            )
-          )
-        );
-      })
-    )
-  );
+  // The server exposes no refresh successor relationship. Never retry an old
+  // request under credentials whose session continuity cannot be established.
+  return next(authorizedRequest);
 };
-
-function handleUnauthorized(
-  error: unknown,
-  url: string,
-  authService: AuthService,
-  retry: () => Observable<HttpEvent<unknown>>
-) {
-  if (
-    error instanceof HttpErrorResponse &&
-    error.status === 401 &&
-    shouldRefresh(url)
-  ) {
-    return retry().pipe(
-      catchError((refreshError) => {
-        authService.clearAuthState(true);
-        return throwError(() => refreshError);
-      })
-    );
-  }
-
-  return throwError(() => error);
-}
-
-function shouldRefresh(url: string): boolean {
-  return (
-    isBackendApiRequest(url) &&
-    !url.includes('/auth/login') &&
-    !url.includes('/auth/change-initial-password') &&
-    !url.includes('/auth/change-password') &&
-    !url.includes('/auth/request-otp') &&
-    !url.includes('/auth/verify-otp') &&
-    !url.includes('/auth/refresh-token') &&
-    !url.includes('/auth/logout')
-  );
-}
 
 function isBackendApiRequest(value: string): boolean {
   try {

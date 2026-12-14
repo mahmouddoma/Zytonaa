@@ -13,7 +13,9 @@
 
   @if (errorMessage) {
     <div class="alert error">{{ errorMessage }}</div>
+    <button type="button" (click)="loadUsers()">{{ languageService.language === 'ar' ? 'إعادة المحاولة' : 'Retry' }}</button>
   }
+  @if (detachedError) { <div class="alert error" role="alert">{{ detachedError }}</div> }
 
   <div class="users-panel">
     @if (isLoading) {
@@ -45,12 +47,13 @@
                 <td>{{ user.lastLoginAtUtc ? (user.lastLoginAtUtc | date : "medium") : "-" }}</td>
                 <td>
                   <div class="actions">
-                    <button type="button" class="edit-btn" (click)="openEditModal(user)">{{ 'edit' | tr }}</button>
-                    <button type="button" class="toggle-btn" (click)="toggleActive(user)">
+                    <button type="button" class="edit-btn" [disabled]="isAccountBlocked(user.id)" (click)="openEditModal(user)">{{ 'edit' | tr }}</button>
+                    <button type="button" class="toggle-btn" [disabled]="isAccountBlocked(user.id)" (click)="toggleActive(user)">
                       {{ user.isActive ? ('adminDisable' | tr) : ('adminEnable' | tr) }}
                     </button>
-                    <button type="button" class="delete-btn" (click)="deleteUser(user)">{{ 'delete' | tr }}</button>
+                    <button type="button" class="delete-btn" [disabled]="isAccountBlocked(user.id)" (click)="deleteUser(user)">{{ 'delete' | tr }}</button>
                   </div>
+                  @if (rowErrors[user.id]) { <div class="alert error" role="alert">{{ rowErrors[user.id] }}</div> }
                 </td>
               </tr>
             }
@@ -68,6 +71,7 @@
           <button class="close-modal-btn" type="button" (click)="closeModal()" [attr.aria-label]="'closeAria' | tr">x</button>
         </div>
         <form class="modal-form" (ngSubmit)="saveUser()">
+          @if (modalError) { <div class="alert error" role="alert">{{ modalError }}</div> }
           <div class="form-group">
             <label>{{ 'adminDisplayName' | tr }}</label>
             <input type="text" name="displayName" [(ngModel)]="form.displayName" required />
@@ -90,7 +94,7 @@
           </label>
           <div class="modal-actions">
             <button type="button" class="cancel-btn" (click)="closeModal()">{{ 'cancel' | tr }}</button>
-            <button type="submit" class="save-btn">{{ editMode ? ('update' | tr) : ('save' | tr) }}</button>
+            <button type="submit" class="save-btn" [disabled]="isSaving">{{ editMode ? ('update' | tr) : ('save' | tr) }}</button>
           </div>
         </form>
       </div>

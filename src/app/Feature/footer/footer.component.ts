@@ -35,6 +35,7 @@ export class FooterComponent implements OnInit, OnDestroy {
     { id: 'contact', labelKey: 'contact' },
   ];
   private readonly destroy$ = new Subject<void>();
+  private readonly mainInfoRefresh$ = new Subject<void>();
 
   constructor(
     private mainInfoService: MainInfoService,
@@ -54,9 +55,11 @@ export class FooterComponent implements OnInit, OnDestroy {
   }
 
   private loadMainInfo(): void {
+    this.mainInfoRefresh$.next();
+    this.info = null;
     this.mainInfoService
       .getPublicInfo(this.languageService.language)
-      .pipe(takeUntil(this.destroy$))
+      .pipe(takeUntil(this.mainInfoRefresh$), takeUntil(this.destroy$))
       .subscribe({
         next: (info) => (this.info = info),
         error: (err) => logWarning('Could not load footer main info.', err),

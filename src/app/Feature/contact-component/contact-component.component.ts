@@ -45,6 +45,7 @@ export class ContactComponentComponent implements OnInit, OnDestroy {
   isSending = false;
   submitStatus: 'idle' | 'success' | 'error' = 'idle';
   private readonly destroy$ = new Subject<void>();
+  private readonly mainInfoRefresh$ = new Subject<void>();
 
   constructor(
     private mailService: ContactMailService,
@@ -69,9 +70,11 @@ export class ContactComponentComponent implements OnInit, OnDestroy {
   }
 
   private loadMainInfo(): void {
+    this.mainInfoRefresh$.next();
+    this.info = { ...this.info, address: '' };
     this.mainInfoService
       .getPublicInfo(this.languageService.language)
-      .pipe(takeUntil(this.destroy$))
+      .pipe(takeUntil(this.mainInfoRefresh$), takeUntil(this.destroy$))
       .subscribe({
         next: (info) => {
           if (!info) return;

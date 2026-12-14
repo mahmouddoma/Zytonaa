@@ -23,6 +23,11 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'overview', pathMatch: 'full' },
       {
+        path: 'access-denied',
+        loadComponent: () => import('./Feature/admin/access-denied.component').then((m) => m.AccessDeniedComponent),
+        title: 'Admin | Access Denied',
+      },
+      {
         path: 'overview',
         canActivate: [permissionGuard],
         data: {

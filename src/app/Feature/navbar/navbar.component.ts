@@ -43,6 +43,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   isScrolled = false;
   activeSection: PublicSectionId = 'home';
   private readonly destroy$ = new Subject<void>();
+  private readonly mainInfoRefresh$ = new Subject<void>();
 
   constructor(
     private mainInfoService: MainInfoService,
@@ -92,9 +93,11 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   private loadMainInfo(): void {
+    this.mainInfoRefresh$.next();
+    this.info = null;
     this.mainInfoService
       .getPublicInfo(this.languageService.language)
-      .pipe(takeUntil(this.destroy$))
+      .pipe(takeUntil(this.mainInfoRefresh$), takeUntil(this.destroy$))
       .subscribe({
         next: (info) => {
           this.info = info;
