@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+
+import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { AdminSidebarComponent } from '../admin-sidebar/admin-sidebar.component';
@@ -10,13 +10,13 @@ import { TranslatePipe } from '../../../../shared/pipes/translate.pipe';
   selector: 'app-admin-layout',
   standalone: true,
   imports: [
-    CommonModule,
     RouterOutlet,
     AdminSidebarComponent,
     AdminTopbarComponent,
-    TranslatePipe,
-  ],
+    TranslatePipe
+],
   templateUrl: './admin-layout.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-layout.component.css',
 })
 export class AdminLayoutComponent implements OnInit, OnDestroy {

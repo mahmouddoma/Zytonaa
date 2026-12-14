@@ -1,85 +1,107 @@
 <div class="container container-narrow products-section py-5 px-3 px-sm-4">
-    <header class="text-center mb-5 gsap-reveal">
-        <h2 class="section-title">{{ 'productsTitle' | tr }}</h2>
-        <p class="lead-muted mb-0 section-lead">{{ 'productsSubtitle' | tr }}</p>
-    </header>
+  <header class="text-center mb-5 gsap-reveal">
+    <h2 class="section-title">{{ 'productsTitle' | tr }}</h2>
+    <p class="lead-muted mb-0 section-lead">{{ 'productsSubtitle' | tr }}</p>
+  </header>
 
-    <div class="products-grid" *ngIf="loading" role="status" aria-live="polite" aria-busy="true" [attr.aria-label]="'loading' | tr">
-        <div class="skeleton-card" *ngFor="let item of skeletons" aria-hidden="true"><div class="skeleton-image"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+  @if (loading) {
+    <div class="products-grid" role="status" aria-live="polite" aria-busy="true" [attr.aria-label]="'loading' | tr">
+      @for (item of skeletons; track $index) {
+        <div class="skeleton-card" aria-hidden="true"><div class="skeleton-image"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+      }
     </div>
+  }
 
-    <div class="state-card" *ngIf="!loading && loadError" role="alert">
-        <i class="bi bi-wifi-off" aria-hidden="true"></i>
-        <p>{{ 'loadErrorText' | tr }}</p>
-        <button type="button" class="btn btn-outline-success btn-sm" (click)="retry()">{{ 'retry' | tr }}</button>
+  @if (!loading && loadError) {
+    <div class="state-card" role="alert">
+      <i class="bi bi-wifi-off" aria-hidden="true"></i>
+      <p>{{ 'loadErrorText' | tr }}</p>
+      <button type="button" class="btn btn-outline-success btn-sm" (click)="retry()">{{ 'retry' | tr }}</button>
     </div>
+  }
 
-    <label class="product-search" *ngIf="!loadError && (products.length > 0 || searchQuery)">
-        <i class="bi bi-search" aria-hidden="true"></i><input type="search" [(ngModel)]="searchQuery" (ngModelChange)="onSearchChange()" [placeholder]="'productSearch' | tr" [attr.aria-label]="'productSearch' | tr">
+  @if (!loadError && (products.length > 0 || searchQuery)) {
+    <label class="product-search">
+      <i class="bi bi-search" aria-hidden="true"></i><input type="search" [(ngModel)]="searchQuery" (ngModelChange)="onSearchChange()" [placeholder]="'productSearch' | tr" [attr.aria-label]="'productSearch' | tr">
     </label>
-    <p class="text-center lead-muted" *ngIf="!loading && !loadError && products.length > 0 && filtered.length === 0">{{ 'productNoResults' | tr }}</p>
-    <ul class="products-grid list-unstyled" *ngIf="!loading && !loadError && filtered.length > 0">
-        <li class="pcard-in" *ngFor="let p of filtered; let i = index; trackBy: trackByProduct" [style.--i]="i">
-            <button type="button" class="card-zy product-card" data-bs-toggle="modal"
-                data-bs-target="#productDetailsModal" (click)="openDetails(p)">
-                <span class="product-image-wrapper">
-                    <img [src]="p.img" class="img-cover" [alt]="p.name" loading="lazy" (load)="onImgLoad($event)" (error)="useFallbackImage($event)" />
-                    <span class="product-image-overlay" aria-hidden="true"><span>{{ 'viewDetails' | tr }}</span></span>
-                </span>
-                <span class="product-body">
-                    <span class="product-title">{{ p.name }}</span>
-                    <span class="product-desc">{{ p.desc }}</span>
-                    <span class="product-cta">
-                        {{ 'viewDetails' | tr }}
-                        <i class="bi bi-arrow-up-right-square dir-icon" aria-hidden="true"></i>
-                    </span>
-                </span>
-            </button>
+  }
+  @if (!loading && !loadError && products.length > 0 && filtered.length === 0) {
+    <p class="text-center lead-muted">{{ 'productNoResults' | tr }}</p>
+  }
+  @if (!loading && !loadError && filtered.length > 0) {
+    <ul class="products-grid list-unstyled">
+      @for (p of filtered; track trackByProduct(i, p); let i = $index) {
+        <li class="pcard-in" [style.--i]="i">
+          <button type="button" class="card-zy product-card" data-bs-toggle="modal"
+            data-bs-target="#productDetailsModal" (click)="openDetails(p)">
+            <span class="product-image-wrapper">
+              <img [src]="p.img" class="img-cover" [alt]="p.name" loading="lazy" (load)="onImgLoad($event)" (error)="useFallbackImage($event)" />
+              <span class="product-image-overlay" aria-hidden="true"><span>{{ 'viewDetails' | tr }}</span></span>
+            </span>
+            <span class="product-body">
+              <span class="product-title">{{ p.name }}</span>
+              <span class="product-desc">{{ p.desc }}</span>
+              <span class="product-cta">
+                {{ 'viewDetails' | tr }}
+                <i class="bi bi-arrow-up-right-square dir-icon" aria-hidden="true"></i>
+              </span>
+            </span>
+          </button>
         </li>
+      }
     </ul>
+  }
 
-    <div class="state-card" *ngIf="!loading && !loadError && products.length === 0">
-        <i class="bi bi-box-seam" aria-hidden="true"></i>
-        <p>{{ (searchQuery ? 'productNoResults' : 'productsEmpty') | tr }}</p>
+  @if (!loading && !loadError && products.length === 0) {
+    <div class="state-card">
+      <i class="bi bi-box-seam" aria-hidden="true"></i>
+      <p>{{ (searchQuery ? 'productNoResults' : 'productsEmpty') | tr }}</p>
     </div>
+  }
 
-    <nav class="public-pagination" *ngIf="!loading && totalCount > pageSize" [attr.aria-label]="'products' | tr">
-        <button type="button" (click)="goToPage(page - 1)" [disabled]="page === 1">{{ 'previous' | tr }}</button>
-        <span aria-live="polite">{{ page }} / {{ totalPages }}</span>
-        <button type="button" (click)="goToPage(page + 1)" [disabled]="page === totalPages">{{ 'next' | tr }}</button>
+  @if (!loading && totalCount > pageSize) {
+    <nav class="public-pagination" [attr.aria-label]="'products' | tr">
+      <button type="button" (click)="goToPage(page - 1)" [disabled]="page === 1">{{ 'previous' | tr }}</button>
+      <span aria-live="polite">{{ page }} / {{ totalPages }}</span>
+      <button type="button" (click)="goToPage(page + 1)" [disabled]="page === totalPages">{{ 'next' | tr }}</button>
     </nav>
+  }
 </div>
 
 <div class="modal fade" id="productDetailsModal" tabindex="-1" aria-labelledby="productDetailsModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
-        <div class="modal-content zy-modal-content">
-            <div class="modal-header zy-modal-header">
-                <h5 class="modal-title fw-bold m-0" id="productDetailsModalLabel">{{ selectedProduct?.name }}</h5>
-                <button type="button" class="btn-close zy-modal-close" data-bs-dismiss="modal"
-                    [attr.aria-label]="'closeAria' | tr"></button>
-            </div>
-            <div class="modal-body">
-                <div class="loading-state" *ngIf="detailsLoading" role="status">{{ 'loading' | tr }}</div>
-                <div class="row g-4 align-items-center" *ngIf="!detailsLoading">
-                    <div class="col-12 col-md-6">
-                        <div class="modal-img-wrapper">
-                            <img [src]="selectedProduct?.img" [alt]="selectedProduct?.name"
-                                class="img-fluid w-100 product-modal-img" (error)="useFallbackImage($event)">
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 text-center text-md-start">
-                        <h4 class="text-success mb-3 fw-bold">{{ selectedProduct?.name }}</h4>
-                        <p class="lead-muted mb-4 product-modal-desc">{{ selectedProduct?.desc }}</p>
-                    </div>
+  aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+    <div class="modal-content zy-modal-content">
+      <div class="modal-header zy-modal-header">
+        <h5 class="modal-title fw-bold m-0" id="productDetailsModalLabel">{{ selectedProduct?.name }}</h5>
+        <button type="button" class="btn-close zy-modal-close" data-bs-dismiss="modal"
+        [attr.aria-label]="'closeAria' | tr"></button>
+      </div>
+      <div class="modal-body">
+        @if (detailsLoading) {
+          <div class="loading-state" role="status">{{ 'loading' | tr }}</div>
+        }
+        @if (!detailsLoading) {
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-md-6">
+              <div class="modal-img-wrapper">
+                <img [src]="$safeNavigationMigration(selectedProduct?.img)" [alt]="$safeNavigationMigration(selectedProduct?.name)"
+                  class="img-fluid w-100 product-modal-img" (error)="useFallbackImage($event)">
                 </div>
+              </div>
+              <div class="col-12 col-md-6 text-center text-md-start">
+                <h4 class="text-success mb-3 fw-bold">{{ selectedProduct?.name }}</h4>
+                <p class="lead-muted mb-4 product-modal-desc">{{ selectedProduct?.desc }}</p>
+              </div>
             </div>
-            <div class="modal-footer zy-modal-footer">
-                <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-success rounded-pill fw-bold w-100">
-                    <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>{{ 'orderWhatsapp' | tr }}
-                </a>
-            </div>
+          }
         </div>
+        <div class="modal-footer zy-modal-footer">
+          <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"
+            class="btn btn-success rounded-pill fw-bold w-100">
+            <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>{{ 'orderWhatsapp' | tr }}
+          </a>
+        </div>
+      </div>
     </div>
-</div>
+  </div>

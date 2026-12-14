@@ -1,5 +1,5 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, finalize, map, shareReplay } from 'rxjs';
+import { Injectable, OnDestroy } from '@angular/core';
+import { BehaviorSubject, Observable, defer, firstValueFrom, from, finalize, map, shareReplay } from 'rxjs';
 import { StorageService } from '../storage/storage.service';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -14,7 +14,7 @@ import {
 @Injectable({
   providedIn: 'root',
 })
-export class AuthService {
+export class AuthService implements OnDestroy {
   private readonly AUTH_KEY = 'auth_token';
   private readonly REFRESH_TOKEN_KEY = 'auth_refresh_token';
   private readonly USER_KEY = 'auth_user';
@@ -22,6 +22,14 @@ export class AuthService {
   private readonly PERMISSIONS_KEY = 'auth_permissions';
   private readonly REQUIRES_PASSWORD_CHANGE_KEY = 'requires_password_change';
   private refreshInFlight?: Observable<OtpAuthResponse>;
+  private sessionEpoch = 0;
+  private readonly onStorage = (event: StorageEvent) => {
+    if (event.key === this.AUTH_KEY || event.key === null) {
+      if (!this.checkAuth()) this.sessionEpoch++;
+      this.isAuthenticatedSubject.next(this.checkAuth());
+      if (!this.checkAuth()) this.router.navigate(['/admin/login']);
+    }
+  };
 
   private isAuthenticatedSubject = new BehaviorSubject<boolean>(false);
   public isAuthenticated$ = this.isAuthenticatedSubject.asObservable();
@@ -32,6 +40,11 @@ export class AuthService {
     private router: Router
   ) {
     this.isAuthenticatedSubject.next(this.checkAuth());
+    if (typeof window !== 'undefined') window.addEventListener('storage', this.onStorage);
+  }
+
+  ngOnDestroy(): void {
+    if (typeof window !== 'undefined') window.removeEventListener('storage', this.onStorage);
   }
 
   private checkAuth(): boolean {
@@ -69,6 +82,12 @@ export class AuthService {
     }).pipe(map(response => this.storeAuthResponse(response)));
   }
 
+  changePassword(currentPassword: string, newPassword: string): Observable<OtpAuthResponse> {
+    return this.http.post<OtpAuthResponse>(`${environment.apiUrl}/auth/change-password`, { currentPassword, newPassword }, {
+      withCredentials: true,
+    }).pipe(map(response => this.storeAuthResponse(response)));
+  }
+
   verifyOtp(email: string, code: string): Observable<OtpAuthResponse> {
     return this.http
       .post<OtpAuthResponse>(`${environment.apiUrl}/auth/verify-otp`, {
@@ -78,15 +97,31 @@ export class AuthService {
       .pipe(map((response) => this.storeAuthResponse(response)));
   }
 
-  refreshToken(): Observable<OtpAuthResponse> {
+  refreshToken(failedAccessToken?: string): Observable<OtpAuthResponse> {
     if (this.refreshInFlight) return this.refreshInFlight;
-    this.refreshInFlight = this.http
+    const epoch = this.sessionEpoch;
+    const originalToken = failedAccessToken ?? this.getToken();
+    const publish = (response: OtpAuthResponse): OtpAuthResponse => {
+      if (epoch !== this.sessionEpoch || (originalToken && !this.getToken())) throw new Error('Session ended.');
+      return this.storeAuthResponse(response);
+    };
+    const request = () => this.http
       .post<OtpAuthResponse>(`${environment.apiUrl}/auth/refresh-token`, {}, {
         withCredentials: true,
         headers: { 'X-Zytonaa-Request': '1' },
-      })
+      });
+    this.refreshInFlight = defer(() => {
+      if (typeof navigator === 'undefined' || !navigator.locks) return request().pipe(map(publish));
+      return from(navigator.locks.request('zytonaa-auth-refresh', async () => {
+        const token = this.getToken();
+        const user = this.getStoredUser();
+        if (!token && originalToken) throw new Error('Session ended.');
+        if (token && token !== originalToken && user) return publish({ accessToken: token, user, expiresInSeconds: 0 });
+        // Waiting tabs must observe the published result before ownership is released.
+        return publish(await firstValueFrom(request()));
+      }));
+    })
       .pipe(
-        map((response) => this.storeAuthResponse(response)),
         finalize(() => { this.refreshInFlight = undefined; }),
         shareReplay({ bufferSize: 1, refCount: false })
       );
@@ -103,6 +138,7 @@ export class AuthService {
   }
 
   logout(): void {
+    this.clearAuthState(true);
     this.http
       .post(`${environment.apiUrl}/auth/logout`, {}, { withCredentials: true, headers: { 'X-Zytonaa-Request': '1' } })
       .subscribe({
@@ -127,6 +163,7 @@ export class AuthService {
   }
 
   clearAuthState(navigate = false): void {
+    this.sessionEpoch++;
     this.storageService.removeItem(this.AUTH_KEY);
     this.storageService.removeItem(this.REFRESH_TOKEN_KEY);
     this.storageService.removeItem(this.USER_KEY);

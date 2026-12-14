@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subject, catchError, debounceTime, of, switchMap, takeUntil } from 'rxjs';
 import { ProductService } from '../../shared/services/product/product.service';
@@ -17,8 +17,9 @@ import { logError } from '../../shared/utils/logger';
 @Component({
   selector: 'app-products-component',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [FormsModule, TranslatePipe],
   templateUrl: './products-component.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './products-component.component.css',
 })
 export class ProductsComponentComponent implements OnInit, OnDestroy {

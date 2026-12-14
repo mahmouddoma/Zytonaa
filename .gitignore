@@ -41,3 +41,19 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Local browser evidence can contain session or user data.
+/.playwright-mcp/
+/.step6-evidence/
+/.step7-evidence/
+/.step8-evidence/
+/.step8b-evidence/
+.env
+.env.*
+!.env.example
+/.vs/
+**/bin/
+**/obj/
+**/secrets.json
+*.pfx
+*.p12

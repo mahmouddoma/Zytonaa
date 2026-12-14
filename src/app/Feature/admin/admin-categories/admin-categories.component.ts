@@ -1,7 +1,7 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AdminListControlsComponent } from '../shared/admin-list-controls/admin-list-controls.component';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { StorageService } from '../../../shared/services/storage/storage.service';
 import { Category } from '../../../shared/models/admin/admin.models';
@@ -15,8 +15,9 @@ import { logError } from '../../../shared/utils/logger';
 @Component({
   selector: 'app-admin-categories',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe, AdminListControlsComponent],
+  imports: [FormsModule, TranslatePipe, AdminListControlsComponent],
   templateUrl: './admin-categories.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-categories.component.css',
 })
 export class AdminCategoriesComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-﻿import { Component } from '@angular/core';
+﻿import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -6,7 +6,8 @@ import { AuthService } from '../../../shared/services/auth/auth.service';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
-@Component({ selector: 'app-admin-login', standalone: true, imports: [CommonModule, FormsModule, TranslatePipe], templateUrl: './admin-login.component.html', styleUrl: './admin-login.component.css' })
+@Component({ selector: 'app-admin-login', standalone: true, imports: [CommonModule, FormsModule, TranslatePipe], templateUrl: './admin-login.component.html', changeDetection: ChangeDetectionStrategy.Eager,
+ styleUrl: './admin-login.component.css' })
 export class AdminLoginComponent {
   username = '';
   password = '';

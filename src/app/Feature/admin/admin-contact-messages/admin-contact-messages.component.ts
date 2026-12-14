@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import {
@@ -16,6 +16,7 @@ import { logError } from '../../../shared/utils/logger';
   standalone: true,
   imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-contact-messages.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-contact-messages.component.css',
 })
 export class AdminContactMessagesComponent implements OnInit {

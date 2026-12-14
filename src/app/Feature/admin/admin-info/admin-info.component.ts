@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+
 import {
   FormArray,
   FormBuilder,
@@ -23,8 +23,9 @@ import { logError } from '../../../shared/utils/logger';
 @Component({
   selector: 'app-admin-info',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, TranslatePipe],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: './admin-info.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-info.component.css'],
 })
 export class AdminInfoComponent implements OnInit {

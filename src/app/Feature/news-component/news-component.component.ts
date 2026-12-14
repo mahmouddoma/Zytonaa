@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Subject, catchError, of, switchMap, takeUntil } from 'rxjs';
 import { NewsService } from '../../shared/services/news/news.service';
@@ -14,6 +14,7 @@ import { logError } from '../../shared/utils/logger';
   standalone: true,
   imports: [CommonModule, TranslatePipe],
   templateUrl: './news-component.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './news-component.component.css',
 })
 export class NewsComponentComponent implements OnInit, OnDestroy {

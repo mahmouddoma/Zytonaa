@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { adminGuard } from './shared/guards/admin.guard';
 import { permissionGuard } from './shared/guards/permission.guard';
-import { PublicLayoutComponent } from './layouts/public-layout/public-layout.component';
 
 export const routes: Routes = [
   {
@@ -169,7 +168,10 @@ export const routes: Routes = [
   },
   {
     path: '',
-    component: PublicLayoutComponent,
+    loadComponent: () =>
+      import('./layouts/public-layout/public-layout.component').then(
+        (m) => m.PublicLayoutComponent,
+      ),
     children: [
       {
         path: '',

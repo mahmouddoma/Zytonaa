@@ -21,6 +21,8 @@ describe('AdminOverviewComponent', () => {
     fixture.detectChanges();
   });
 
+  afterEach(() => { vi.restoreAllMocks(); });
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });
@@ -29,13 +31,13 @@ describe('AdminOverviewComponent', () => {
     const http = TestBed.inject(HttpTestingController);
     http.expectOne(`${environment.apiUrl}/admin/dashboard/overview`).flush({}, { status: 500, statusText: 'Server error' });
     fixture.detectChanges();
-    expect(component.loadError).toBeTrue();
+    expect(component.loadError).toBe(true);
     expect(fixture.nativeElement.querySelector('.overview-stats')).toBeNull();
     expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeTruthy();
   });
 
   it('shows API totals and permitted links without showing unauthorized actions', () => {
-    spyOn(TestBed.inject(AuthService), 'hasPermission').and.callFake(permission => permission === 'messages:manage');
+    vi.spyOn(TestBed.inject(AuthService), 'hasPermission').mockImplementation(permission => permission === 'messages:manage');
     TestBed.inject(HttpTestingController).expectOne(`${environment.apiUrl}/admin/dashboard/overview`).flush({
       categoriesCount: 4, productsCount: 6, newsCount: 1, pdfsCount: 2,
       contactMessagesCount: 5, newContactMessagesCount: 3, liveEditsCount: 0, translationsCount: 0, generatedAtUtc: ''

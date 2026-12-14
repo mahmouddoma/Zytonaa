@@ -24,21 +24,22 @@
       [attr.title]="'facebook' | tr"
       [attr.aria-label]="'facebook' | tr"
       [attr.tabindex]="showSocialMenu ? 0 : -1"
-    >
+      >
       <i class="bi bi-facebook" aria-hidden="true"></i>
     </a>
-    <a
-      *ngIf="info?.linkedInUrl"
-      [href]="info?.linkedInUrl"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="social-btn linkedin"
-      [attr.title]="'linkedIn' | tr"
-      [attr.aria-label]="'linkedIn' | tr"
-      [attr.tabindex]="showSocialMenu ? 0 : -1"
-    >
-      <i class="bi bi-linkedin" aria-hidden="true"></i>
-    </a>
+    @if (info?.linkedInUrl) {
+      <a
+        [href]="$safeNavigationMigration(info?.linkedInUrl)"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-btn linkedin"
+        [attr.title]="'linkedIn' | tr"
+        [attr.aria-label]="'linkedIn' | tr"
+        [attr.tabindex]="showSocialMenu ? 0 : -1"
+        >
+        <i class="bi bi-linkedin" aria-hidden="true"></i>
+      </a>
+    }
     <a
       [href]="info?.instagramUrl || 'https://www.instagram.com/zaytona.fert/'"
       target="_blank"
@@ -47,7 +48,7 @@
       [attr.title]="'instagram' | tr"
       [attr.aria-label]="'instagram' | tr"
       [attr.tabindex]="showSocialMenu ? 0 : -1"
-    >
+      >
       <i class="bi bi-instagram" aria-hidden="true"></i>
     </a>
   </div>
@@ -59,7 +60,7 @@
     aria-controls="floating-social-menu"
     [attr.aria-expanded]="showSocialMenu"
     [attr.aria-label]="'share' | tr"
-  >
+    >
     <i
       class="bi"
       aria-hidden="true"
@@ -75,7 +76,7 @@
     [attr.tabindex]="showBackToTop ? 0 : -1"
     (click)="scrollToTop()"
     [attr.aria-label]="'backToTop' | tr"
-  >
+    >
     <i class="bi bi-arrow-up" aria-hidden="true"></i>
   </button>
 </div>

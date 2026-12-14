@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AdminListControlsComponent } from '../shared/admin-list-controls/admin-list-controls.component';
 import { CommonModule } from '@angular/common';
@@ -15,6 +15,7 @@ import { logError } from '../../../shared/utils/logger';
   standalone: true,
   imports: [CommonModule, FormsModule, TranslatePipe, AdminListControlsComponent],
   templateUrl: './admin-pdfs.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-pdfs.component.css',
 })
 export class AdminPdfsComponent implements OnInit, OnDestroy {

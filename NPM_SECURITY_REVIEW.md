@@ -1,3 +1,7 @@
+# Historical audit ? superseded by Step 6 integration
+
+Current audit and remediation results are in [STEP6_READINESS_REPORT.md](STEP6_READINESS_REPORT.md). After the verified Vitest migration on 2026-12-11, both full and production audits report zero vulnerabilities. Karma, Jasmine, rimraf and glob are absent from the installed tree and lockfile. The older package versions and findings below describe historical baselines.
+
 # npm dependency security review
 
 Baseline and follow-up use npm audit --json and npm audit --omit=dev --json with Node 24.22.1 and npm 11.19.1. Counts represent npm-reported vulnerable packages, not unique advisories. The baseline had 81 total (6 critical, 34 high); the follow-up had 51 (3 critical, 15 high). Production dependency audit remained at 8 (0 critical, 4 high).

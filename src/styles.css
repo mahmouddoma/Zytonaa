@@ -1,5 +1,5 @@
 /* خط عربي لطيف */
-@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap");
+@import "./tajawal.css";
 
 :root {
   --public-nav-offset: 80px;

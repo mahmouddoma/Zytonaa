@@ -8,7 +8,7 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const authService = inject(AuthService);
   const token = readToken();
 
-  const isApiRequest = request.url.startsWith(environment.apiUrl);
+  const isApiRequest = isBackendApiRequest(request.url);
   if (!token || !isApiRequest || request.headers.has('Authorization')) {
     return next(request);
   }
@@ -21,8 +21,13 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
 
   return next(authorizedRequest).pipe(
     catchError((error) =>
-      handleUnauthorized(error, request.url, authService, () =>
-        authService.refreshToken().pipe(
+      handleUnauthorized(error, request.url, authService, () => {
+        // A late 401 can belong to the token replaced by a completed refresh.
+        const rotatedToken = readToken();
+        if (rotatedToken && rotatedToken !== token) {
+          return next(request.clone({ setHeaders: { Authorization: `Bearer ${rotatedToken}` } }));
+        }
+        return authService.refreshToken(token).pipe(
           switchMap((response) =>
             next(
               request.clone({
@@ -32,8 +37,8 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
               })
             )
           )
-        )
-      )
+        );
+      })
     )
   );
 };
@@ -62,12 +67,23 @@ function handleUnauthorized(
 
 function shouldRefresh(url: string): boolean {
   return (
-    url.startsWith(environment.apiUrl) &&
+    isBackendApiRequest(url) &&
+    !url.includes('/auth/login') &&
+    !url.includes('/auth/change-initial-password') &&
+    !url.includes('/auth/change-password') &&
     !url.includes('/auth/request-otp') &&
     !url.includes('/auth/verify-otp') &&
     !url.includes('/auth/refresh-token') &&
     !url.includes('/auth/logout')
   );
+}
+
+function isBackendApiRequest(value: string): boolean {
+  try {
+    const base = new URL(environment.apiUrl, window.location.origin);
+    const target = new URL(value, window.location.origin);
+    return target.origin === base.origin && (target.pathname === base.pathname || target.pathname.startsWith(base.pathname.replace(/\/$/, '') + '/'));
+  } catch { return false; }
 }
 
 function readToken(): string | null {

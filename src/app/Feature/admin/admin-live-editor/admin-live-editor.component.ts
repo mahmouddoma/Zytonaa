@@ -6,6 +6,7 @@ import {
   NgZone,
   OnInit,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -18,6 +19,7 @@ import { LanguageService } from '../../../shared/services/language/language.serv
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { isAllowedImageFile } from '../../../shared/utils/file-validation';
 import { logError } from '../../../shared/utils/logger';
+import { isLiveEditImageSource, isLiveEditTextTarget } from '../../../shared/utils/live-edit-security';
 
 interface SelectedEditable {
   selector: string;
@@ -31,6 +33,7 @@ interface SelectedEditable {
   standalone: true,
   imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-live-editor.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-live-editor.component.css',
 })
 export class AdminLiveEditorComponent implements OnInit {
@@ -74,6 +77,7 @@ export class AdminLiveEditorComponent implements OnInit {
   }
 
   changeRoute(): void {
+    if (!this.routes.some(route => route.path === this.selectedRoute)) return;
     this.previewUrl = this.selectedRoute;
     this.safePreviewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.previewUrl);
     this.selected = null;
@@ -236,9 +240,9 @@ export class AdminLiveEditorComponent implements OnInit {
     const element = this.querySelectorSafely(doc, this.selected.selector);
     if (!element) return;
 
-    if (this.selected.type === 'image' && this.isImageElement(element)) {
+    if (this.selected.type === 'image' && this.isImageElement(element) && isLiveEditImageSource(this.selected.value)) {
       element.setAttribute('src', this.selected.value);
-    } else {
+    } else if (this.selected.type === 'text' && isLiveEditTextTarget(element)) {
       element.textContent = this.selected.value;
     }
   }

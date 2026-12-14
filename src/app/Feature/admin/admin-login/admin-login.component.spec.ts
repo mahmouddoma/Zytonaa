@@ -49,7 +49,7 @@ describe('AdminLoginComponent', () => {
     component.password = 'temporary-password';
     component.onSubmit();
     http.expectOne(`${environment.apiUrl}/auth/login`).flush({ requiresPasswordChange: true, accessToken: 'limited-token' });
-    expect(component.changeRequired).toBeTrue();
+    expect(component.changeRequired).toBe(true);
     expect(localStorage.getItem('auth_token')).toBeNull();
     component.newPassword = 'new-password-123';
     component.confirmPassword = 'new-password-123';

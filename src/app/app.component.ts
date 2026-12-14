@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { LanguageService } from './shared/services/language/language.service';
 import { ThemeService } from './shared/services/theme/theme.service';
@@ -7,6 +7,7 @@ import { ThemeService } from './shared/services/theme/theme.service';
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './app.component.html',
 })
 export class AppComponent {

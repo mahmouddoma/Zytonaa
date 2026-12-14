@@ -6,192 +6,186 @@
     </div>
   </div>
 
-  <div class="alert error" *ngIf="submitError">{{ submitError }}</div>
-  <div class="alert success" *ngIf="submitSuccess">{{ 'adminInfoSaved' | tr }}</div>
-  <div class="loading" *ngIf="isLoading">{{ 'loading' | tr }}</div>
+  @if (submitError) {
+    <div class="alert error">{{ submitError }}</div>
+  }
+  @if (submitSuccess) {
+    <div class="alert success">{{ 'adminInfoSaved' | tr }}</div>
+  }
+  @if (isLoading) {
+    <div class="loading">{{ 'loading' | tr }}</div>
+  }
 
-  <form class="info-panel" [formGroup]="infoForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
-    <section class="form-section">
-      <div class="section-heading">
-        <h3>{{ 'adminBasicDetails' | tr }}</h3>
-        <span>{{ 'adminBasicDetailsHint' | tr }}</span>
-      </div>
-
-      <div class="form-grid">
-        <label class="form-field">
-          <span>{{ 'adminCompanyNameAr' | tr }}</span>
-          <input type="text" formControlName="companyNameAr" />
-          <small *ngIf="infoForm.get('companyNameAr')?.invalid && infoForm.get('companyNameAr')?.touched">
-            {{ 'required' | tr }}
-          </small>
-        </label>
-
-        <label class="form-field">
-          <span>{{ 'adminCompanyNameEn' | tr }}</span>
-          <input type="text" formControlName="companyNameEn" />
-        </label>
-
-        <label class="form-field wide">
-          <span>{{ 'adminWhoWeAreAr' | tr }}</span>
-          <textarea rows="4" formControlName="whoWeAreAr"></textarea>
-        </label>
-
-        <label class="form-field wide">
-          <span>{{ 'adminWhoWeAreEn' | tr }}</span>
-          <textarea rows="4" formControlName="whoWeAreEn"></textarea>
-        </label>
-
-        <label class="form-field wide">
-          <span>{{ 'adminPurposeAr' | tr }}</span>
-          <textarea rows="4" formControlName="purposeAr"></textarea>
-        </label>
-
-        <label class="form-field wide">
-          <span>{{ 'adminPurposeEn' | tr }}</span>
-          <textarea rows="4" formControlName="purposeEn"></textarea>
-        </label>
-      </div>
-    </section>
-
-    <section class="form-section">
-      <div class="section-heading">
-        <h3>{{ 'adminLogoLinks' | tr }}</h3>
-        <span>{{ 'adminLogoLinksHint' | tr }}</span>
-      </div>
-
-      <div class="logo-row">
-        <label class="logo-upload">
-          <input type="file" accept="image/*" (change)="onLogoSelect($event)" />
-          <img *ngIf="selectedLogoPreview" [src]="selectedLogoPreview" [alt]="'adminUploadLogo' | tr" />
-          <span *ngIf="!selectedLogoPreview">{{ 'adminUploadLogo' | tr }}</span>
-          <small>{{ 'adminImageHint' | tr }}</small>
-        </label>
-
-        <div class="form-grid logo-fields">
+  @if (!isLoading) {
+    <form class="info-panel" [formGroup]="infoForm" (ngSubmit)="onSubmit()">
+      <section class="form-section">
+        <div class="section-heading">
+          <h3>{{ 'adminBasicDetails' | tr }}</h3>
+          <span>{{ 'adminBasicDetailsHint' | tr }}</span>
+        </div>
+        <div class="form-grid">
           <label class="form-field">
-            <span>{{ 'adminExistingLogoUrl' | tr }}</span>
-            <input type="text" formControlName="logoUrl" />
+            <span>{{ 'adminCompanyNameAr' | tr }}</span>
+            <input type="text" formControlName="companyNameAr" />
+            @if (infoForm.get('companyNameAr')?.invalid && infoForm.get('companyNameAr')?.touched) {
+              <small>
+                {{ 'required' | tr }}
+              </small>
+            }
           </label>
-
           <label class="form-field">
-            <span>{{ 'email' | tr }}</span>
-            <input type="email" formControlName="email" />
+            <span>{{ 'adminCompanyNameEn' | tr }}</span>
+            <input type="text" formControlName="companyNameEn" />
           </label>
-
-          <label class="form-field">
-            <span>{{ 'adminWhatsappPhone' | tr }}</span>
-            <input type="text" formControlName="whatsAppPhone" />
+          <label class="form-field wide">
+            <span>{{ 'adminWhoWeAreAr' | tr }}</span>
+            <textarea rows="4" formControlName="whoWeAreAr"></textarea>
           </label>
-
-          <label class="form-field">
-            <span>{{ 'adminFacebookUrl' | tr }}</span>
-            <input type="url" formControlName="facebookUrl" />
+          <label class="form-field wide">
+            <span>{{ 'adminWhoWeAreEn' | tr }}</span>
+            <textarea rows="4" formControlName="whoWeAreEn"></textarea>
           </label>
-
-          <label class="form-field">
-            <span>{{ 'adminInstagramUrl' | tr }}</span>
-            <input type="url" formControlName="instagramUrl" />
+          <label class="form-field wide">
+            <span>{{ 'adminPurposeAr' | tr }}</span>
+            <textarea rows="4" formControlName="purposeAr"></textarea>
           </label>
-
-          <label class="form-field">
-            <span>{{ 'adminLinkedInUrl' | tr }}</span>
-            <input type="url" formControlName="linkedInUrl" />
-          </label>
-
-          <label class="form-field">
-            <span>{{ 'adminMapUrl' | tr }}</span>
-            <input type="url" formControlName="mapUrl" />
+          <label class="form-field wide">
+            <span>{{ 'adminPurposeEn' | tr }}</span>
+            <textarea rows="4" formControlName="purposeEn"></textarea>
           </label>
         </div>
-      </div>
-    </section>
-
-    <section class="form-section">
-      <div class="section-heading inline">
-        <div>
-          <h3>{{ 'adminAddresses' | tr }}</h3>
-          <span>{{ 'adminAddressesHint' | tr }}</span>
+      </section>
+      <section class="form-section">
+        <div class="section-heading">
+          <h3>{{ 'adminLogoLinks' | tr }}</h3>
+          <span>{{ 'adminLogoLinksHint' | tr }}</span>
         </div>
-        <button class="secondary-btn" type="button" (click)="addAddress()">{{ 'adminAddAddress' | tr }}</button>
-      </div>
-
-      <div formArrayName="addresses" class="stack-list">
-        <article
-          class="nested-card"
-          *ngFor="let address of addresses.controls; let i = index"
-          [formGroupName]="i"
-        >
-          <div class="nested-header">
-            <strong>{{ 'adminAddress' | tr }} {{ i + 1 }}</strong>
-            <button class="danger-link" type="button" (click)="removeAddress(i)">{{ 'adminRemove' | tr }}</button>
-          </div>
-
-          <div class="form-grid">
-            <label class="form-field address-field">
-              <span>{{ 'adminFullAddress' | tr }}</span>
-              <textarea rows="3" formControlName="line1Ar" [placeholder]="'adminFullAddressPlaceholder' | tr"></textarea>
-              <small *ngIf="address.get('line1Ar')?.invalid && address.get('line1Ar')?.touched">{{ 'required' | tr }}</small>
+        <div class="logo-row">
+          <label class="logo-upload">
+            <input type="file" accept="image/*" (change)="onLogoSelect($event)" />
+            @if (selectedLogoPreview) {
+              <img [src]="selectedLogoPreview" [alt]="'adminUploadLogo' | tr" />
+            }
+            @if (!selectedLogoPreview) {
+              <span>{{ 'adminUploadLogo' | tr }}</span>
+            }
+            <small>{{ 'adminImageHint' | tr }}</small>
+          </label>
+          <div class="form-grid logo-fields">
+            <label class="form-field">
+              <span>{{ 'adminExistingLogoUrl' | tr }}</span>
+              <input type="text" formControlName="logoUrl" />
+            </label>
+            <label class="form-field">
+              <span>{{ 'email' | tr }}</span>
+              <input type="email" formControlName="email" />
+            </label>
+            <label class="form-field">
+              <span>{{ 'adminWhatsappPhone' | tr }}</span>
+              <input type="text" formControlName="whatsAppPhone" />
+            </label>
+            <label class="form-field">
+              <span>{{ 'adminFacebookUrl' | tr }}</span>
+              <input type="url" formControlName="facebookUrl" />
+            </label>
+            <label class="form-field">
+              <span>{{ 'adminInstagramUrl' | tr }}</span>
+              <input type="url" formControlName="instagramUrl" />
+            </label>
+            <label class="form-field">
+              <span>{{ 'adminLinkedInUrl' | tr }}</span>
+              <input type="url" formControlName="linkedInUrl" />
+            </label>
+            <label class="form-field">
+              <span>{{ 'adminMapUrl' | tr }}</span>
+              <input type="url" formControlName="mapUrl" />
             </label>
           </div>
-
-          <label class="checkbox-row">
-            <input type="checkbox" formControlName="isPrimary" />
-            {{ 'adminPrimaryAddress' | tr }}
-          </label>
-        </article>
-      </div>
-    </section>
-
-    <section class="form-section">
-      <div class="section-heading inline">
-        <div>
-          <h3>{{ 'adminPhones' | tr }}</h3>
-          <span>{{ 'adminPhonesHint' | tr }}</span>
         </div>
-        <button class="secondary-btn" type="button" (click)="addPhone()">{{ 'adminAddPhone' | tr }}</button>
-      </div>
-
-      <div formArrayName="phones" class="stack-list">
-        <article
-          class="nested-card"
-          *ngFor="let phone of phones.controls; let i = index"
-          [formGroupName]="i"
-        >
-          <div class="nested-header">
-            <strong>{{ 'adminPhone' | tr }} {{ i + 1 }}</strong>
-            <button class="danger-link" type="button" (click)="removePhone(i)">{{ 'adminRemove' | tr }}</button>
+      </section>
+      <section class="form-section">
+        <div class="section-heading inline">
+          <div>
+            <h3>{{ 'adminAddresses' | tr }}</h3>
+            <span>{{ 'adminAddressesHint' | tr }}</span>
           </div>
-
-          <div class="form-grid">
-            <label class="form-field">
-              <span>{{ 'adminNumber' | tr }}</span>
-              <input type="text" formControlName="number" />
-              <small *ngIf="phone.get('number')?.invalid && phone.get('number')?.touched">{{ 'required' | tr }}</small>
-            </label>
-
-            <label class="form-field">
-              <span>{{ 'adminLabelAr' | tr }}</span>
-              <input type="text" formControlName="labelAr" />
-            </label>
-
-            <label class="form-field">
-              <span>{{ 'adminLabelEn' | tr }}</span>
-              <input type="text" formControlName="labelEn" />
-            </label>
+          <button class="secondary-btn" type="button" (click)="addAddress()">{{ 'adminAddAddress' | tr }}</button>
+        </div>
+        <div formArrayName="addresses" class="stack-list">
+          @for (address of addresses.controls; track address; let i = $index) {
+            <article
+              class="nested-card"
+              [formGroupName]="i"
+              >
+              <div class="nested-header">
+                <strong>{{ 'adminAddress' | tr }} {{ i + 1 }}</strong>
+                <button class="danger-link" type="button" (click)="removeAddress(i)">{{ 'adminRemove' | tr }}</button>
+              </div>
+              <div class="form-grid">
+                <label class="form-field address-field">
+                  <span>{{ 'adminFullAddress' | tr }}</span>
+                  <textarea rows="3" formControlName="line1Ar" [placeholder]="'adminFullAddressPlaceholder' | tr"></textarea>
+                  @if (address.get('line1Ar')?.invalid && address.get('line1Ar')?.touched) {
+                    <small>{{ 'required' | tr }}</small>
+                  }
+                </label>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" formControlName="isPrimary" />
+                {{ 'adminPrimaryAddress' | tr }}
+              </label>
+            </article>
+          }
+        </div>
+      </section>
+      <section class="form-section">
+        <div class="section-heading inline">
+          <div>
+            <h3>{{ 'adminPhones' | tr }}</h3>
+            <span>{{ 'adminPhonesHint' | tr }}</span>
           </div>
-
-          <label class="checkbox-row">
-            <input type="checkbox" formControlName="isPrimary" />
-            {{ 'adminPrimaryPhone' | tr }}
-          </label>
-        </article>
+          <button class="secondary-btn" type="button" (click)="addPhone()">{{ 'adminAddPhone' | tr }}</button>
+        </div>
+        <div formArrayName="phones" class="stack-list">
+          @for (phone of phones.controls; track phone; let i = $index) {
+            <article
+              class="nested-card"
+              [formGroupName]="i"
+              >
+              <div class="nested-header">
+                <strong>{{ 'adminPhone' | tr }} {{ i + 1 }}</strong>
+                <button class="danger-link" type="button" (click)="removePhone(i)">{{ 'adminRemove' | tr }}</button>
+              </div>
+              <div class="form-grid">
+                <label class="form-field">
+                  <span>{{ 'adminNumber' | tr }}</span>
+                  <input type="text" formControlName="number" />
+                  @if (phone.get('number')?.invalid && phone.get('number')?.touched) {
+                    <small>{{ 'required' | tr }}</small>
+                  }
+                </label>
+                <label class="form-field">
+                  <span>{{ 'adminLabelAr' | tr }}</span>
+                  <input type="text" formControlName="labelAr" />
+                </label>
+                <label class="form-field">
+                  <span>{{ 'adminLabelEn' | tr }}</span>
+                  <input type="text" formControlName="labelEn" />
+                </label>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" formControlName="isPrimary" />
+                {{ 'adminPrimaryPhone' | tr }}
+              </label>
+            </article>
+          }
+        </div>
+      </section>
+      <div class="form-actions">
+        <button class="save-btn" type="submit" [disabled]="infoForm.invalid || isSaving">
+          {{ isSaving ? ('saving' | tr) : ('adminSaveCompanyInfo' | tr) }}
+        </button>
       </div>
-    </section>
-
-    <div class="form-actions">
-      <button class="save-btn" type="submit" [disabled]="infoForm.invalid || isSaving">
-        {{ isSaving ? ('saving' | tr) : ('adminSaveCompanyInfo' | tr) }}
-      </button>
-    </div>
-  </form>
+    </form>
+  }
 </div>

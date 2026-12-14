@@ -11,84 +11,89 @@
     </button>
   </div>
 
-  <div class="alert error" *ngIf="errorMessage">{{ errorMessage }}</div>
+  @if (errorMessage) {
+    <div class="alert error">{{ errorMessage }}</div>
+  }
 
   <div class="users-panel">
-    <div class="loading" *ngIf="isLoading">{{ 'loading' | tr }}</div>
+    @if (isLoading) {
+      <div class="loading">{{ 'loading' | tr }}</div>
+    }
 
-    <div class="table-responsive users-table-wrapper" *ngIf="!isLoading">
-      <table class="users-table table table-hover align-middle mb-0">
-        <thead>
-          <tr>
-            <th>{{ 'name' | tr }}</th>
-            <th>{{ 'email' | tr }}</th>
-            <th>{{ 'status' | tr }}</th>
-            <th>{{ 'adminLastLogin' | tr }}</th>
-            <th>{{ 'actions' | tr }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let user of users">
-            <td>{{ user.displayName }}</td>
-            <td>{{ user.email }}</td>
-            <td>
-              <span class="status" [class.active]="user.isActive" [class.inactive]="!user.isActive">
-                {{ user.isActive ? ('adminActive' | tr) : ('adminDisabled' | tr) }}
-              </span>
-            </td>
-            <td>{{ user.lastLoginAtUtc ? (user.lastLoginAtUtc | date : "medium") : "-" }}</td>
-            <td>
-              <div class="actions">
-                <button type="button" class="edit-btn" (click)="openEditModal(user)">{{ 'edit' | tr }}</button>
-                <button type="button" class="toggle-btn" (click)="toggleActive(user)">
-                  {{ user.isActive ? ('adminDisable' | tr) : ('adminEnable' | tr) }}
-                </button>
-                <button type="button" class="delete-btn" (click)="deleteUser(user)">{{ 'delete' | tr }}</button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
-    <div class="modal-content" (click)="$event.stopPropagation()">
-      <div class="modal-header">
-        <h3>{{ editMode ? ('adminEditAdmin' | tr) : ('adminAddAdmin' | tr) }}</h3>
-        <button class="close-modal-btn" type="button" (click)="closeModal()" [attr.aria-label]="'closeAria' | tr">x</button>
+    @if (!isLoading) {
+      <div class="table-responsive users-table-wrapper">
+        <table class="users-table table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>{{ 'name' | tr }}</th>
+              <th>{{ 'email' | tr }}</th>
+              <th>{{ 'status' | tr }}</th>
+              <th>{{ 'adminLastLogin' | tr }}</th>
+              <th>{{ 'actions' | tr }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users; track user) {
+              <tr>
+                <td>{{ user.displayName }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                  <span class="status" [class.active]="user.isActive" [class.inactive]="!user.isActive">
+                    {{ user.isActive ? ('adminActive' | tr) : ('adminDisabled' | tr) }}
+                  </span>
+                </td>
+                <td>{{ user.lastLoginAtUtc ? (user.lastLoginAtUtc | date : "medium") : "-" }}</td>
+                <td>
+                  <div class="actions">
+                    <button type="button" class="edit-btn" (click)="openEditModal(user)">{{ 'edit' | tr }}</button>
+                    <button type="button" class="toggle-btn" (click)="toggleActive(user)">
+                      {{ user.isActive ? ('adminDisable' | tr) : ('adminEnable' | tr) }}
+                    </button>
+                    <button type="button" class="delete-btn" (click)="deleteUser(user)">{{ 'delete' | tr }}</button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
       </div>
-
-      <form class="modal-form" (ngSubmit)="saveUser()">
-        <div class="form-group">
-          <label>{{ 'adminDisplayName' | tr }}</label>
-          <input type="text" name="displayName" [(ngModel)]="form.displayName" required />
-        </div>
-
-        <div class="form-group">
-          <label>{{ 'email' | tr }}</label>
-          <input type="email" name="email" [(ngModel)]="form.email" required />
-        </div>
-        <div class="form-group">
-          <label for="adminUsername">{{ languageService.language === 'ar' ? 'اسم المستخدم' : 'Username' }}</label>
-          <input id="adminUsername" type="text" name="username" [(ngModel)]="form.username" maxlength="100" autocomplete="off" required />
-        </div>
-
-        <div class="form-group">
-          <label for="temporaryPassword">{{ languageService.language === 'ar' ? (editMode ? 'كلمة مرور مؤقتة جديدة (اختياري)' : 'كلمة المرور المؤقتة') : (editMode ? 'New temporary password (optional)' : 'Temporary password') }}</label>
-          <input id="temporaryPassword" type="password" name="temporaryPassword" [(ngModel)]="form.temporaryPassword" minlength="12" maxlength="128" autocomplete="new-password" [required]="!editMode" />
-        </div>
-
-        <label class="checkbox-row">
-          <input type="checkbox" name="isActive" [(ngModel)]="form.isActive" />
-          {{ 'adminActiveAdmin' | tr }}
-        </label>
-
-        <div class="modal-actions">
-          <button type="button" class="cancel-btn" (click)="closeModal()">{{ 'cancel' | tr }}</button>
-          <button type="submit" class="save-btn">{{ editMode ? ('update' | tr) : ('save' | tr) }}</button>
-        </div>
-      </form>
-    </div>
+    }
   </div>
+
+  @if (showModal) {
+    <div class="modal-overlay" (click)="closeModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>{{ editMode ? ('adminEditAdmin' | tr) : ('adminAddAdmin' | tr) }}</h3>
+          <button class="close-modal-btn" type="button" (click)="closeModal()" [attr.aria-label]="'closeAria' | tr">x</button>
+        </div>
+        <form class="modal-form" (ngSubmit)="saveUser()">
+          <div class="form-group">
+            <label>{{ 'adminDisplayName' | tr }}</label>
+            <input type="text" name="displayName" [(ngModel)]="form.displayName" required />
+          </div>
+          <div class="form-group">
+            <label>{{ 'email' | tr }}</label>
+            <input type="email" name="email" [(ngModel)]="form.email" required />
+          </div>
+          <div class="form-group">
+            <label for="adminUsername">{{ languageService.language === 'ar' ? 'اسم المستخدم' : 'Username' }}</label>
+            <input id="adminUsername" type="text" name="username" [(ngModel)]="form.username" maxlength="100" autocomplete="off" required />
+          </div>
+          <div class="form-group">
+            <label for="temporaryPassword">{{ languageService.language === 'ar' ? (editMode ? 'كلمة مرور مؤقتة جديدة (اختياري)' : 'كلمة المرور المؤقتة') : (editMode ? 'New temporary password (optional)' : 'Temporary password') }}</label>
+            <input id="temporaryPassword" type="password" name="temporaryPassword" [(ngModel)]="form.temporaryPassword" minlength="12" maxlength="128" autocomplete="new-password" [required]="!editMode" />
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" name="isActive" [(ngModel)]="form.isActive" />
+            {{ 'adminActiveAdmin' | tr }}
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="cancel-btn" (click)="closeModal()">{{ 'cancel' | tr }}</button>
+            <button type="submit" class="save-btn">{{ editMode ? ('update' | tr) : ('save' | tr) }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
 </div>

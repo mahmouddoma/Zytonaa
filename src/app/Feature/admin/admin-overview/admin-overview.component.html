@@ -1,37 +1,48 @@
 ﻿<div class="overview-container container-fluid px-0">
   <p class="overview-intro">{{ 'adminOverviewIntro' | tr }}</p>
-  <p *ngIf="loading" role="status" class="overview-state">{{ 'loading' | tr }}</p>
-  <div *ngIf="loadError" role="alert" class="overview-state">
-    <p>{{ 'loadErrorText' | tr }}</p>
-    <button type="button" class="btn btn-outline-success" (click)="loadStats()">{{ 'retry' | tr }}</button>
-  </div>
-  <ng-container *ngIf="!loading && overview as data">
+  @if (loading) {
+    <p role="status" class="overview-state">{{ 'loading' | tr }}</p>
+  }
+  @if (loadError) {
+    <div role="alert" class="overview-state">
+      <p>{{ 'loadErrorText' | tr }}</p>
+      <button type="button" class="btn btn-outline-success" (click)="loadStats()">{{ 'retry' | tr }}</button>
+    </div>
+  }
+  @if (!loading && overview; as data) {
     <section aria-labelledby="content-summary-title">
       <div class="section-heading"><h2 id="content-summary-title">{{ 'adminContentSummary' | tr }}</h2><p>{{ 'adminTotalsHint' | tr }}</p></div>
       <div class="overview-stats">
-        <ng-container *ngFor="let card of cards">
-          <a *ngIf="auth.hasPermission('content:write'); else readonlyCard" class="overview-stat" [routerLink]="card.route">
-            <span class="overview-stat-icon"><i class="bi" [ngClass]="card.icon" aria-hidden="true"></i></span>
-            <span class="overview-stat-copy"><span>{{ card.label | tr }}</span><strong>{{ data[card.key] }}</strong></span>
-            <i class="bi bi-arrow-up-left overview-stat-arrow" aria-hidden="true"></i>
-          </a>
-          <ng-template #readonlyCard><div class="overview-stat"><span class="overview-stat-icon"><i class="bi" [ngClass]="card.icon" aria-hidden="true"></i></span><span class="overview-stat-copy"><span>{{ card.label | tr }}</span><strong>{{ data[card.key] }}</strong></span></div></ng-template>
-        </ng-container>
+        @for (card of cards; track card) {
+          @if (auth.hasPermission('content:write')) {
+            <a class="overview-stat" [routerLink]="card.route">
+              <span class="overview-stat-icon"><i class="bi" [ngClass]="card.icon" aria-hidden="true"></i></span>
+              <span class="overview-stat-copy"><span>{{ card.label | tr }}</span><strong>{{ data[card.key] }}</strong></span>
+              <i class="bi bi-arrow-up-left overview-stat-arrow" aria-hidden="true"></i>
+            </a>
+          } @else {
+            <div class="overview-stat"><span class="overview-stat-icon"><i class="bi" [ngClass]="card.icon" aria-hidden="true"></i></span><span class="overview-stat-copy"><span>{{ card.label | tr }}</span><strong>{{ data[card.key] }}</strong></span></div>
+          }
+        }
       </div>
     </section>
     <div class="overview-workspace">
-      <section class="overview-panel" *ngIf="auth.hasPermission('messages:manage')" aria-labelledby="messages-title">
-        <div class="panel-heading"><span class="panel-icon"><i class="bi bi-chat-left-text" aria-hidden="true"></i></span><div><h2 id="messages-title">{{ 'adminMessages' | tr }}</h2><p>{{ 'adminMessagesSummary' | tr }}</p></div></div>
-        <div class="message-count"><strong>{{ data.newContactMessagesCount }}</strong><span>{{ 'adminNewMessages' | tr }}</span></div>
-        <a class="overview-link" routerLink="/admin/contact-messages" [queryParams]="{ status: 'New' }">{{ 'adminViewNewMessages' | tr }} <i class="bi bi-arrow-up-left" aria-hidden="true"></i></a>
-      </section>
-      <section class="overview-panel" *ngIf="auth.hasPermission('content:write')" aria-labelledby="quick-actions-title">
-        <div class="panel-heading"><span class="panel-icon"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span><div><h2 id="quick-actions-title">{{ 'adminQuickActions' | tr }}</h2><p>{{ 'adminQuickActionsHint' | tr }}</p></div></div>
-        <div class="quick-actions">
-          <a routerLink="/admin/products" [queryParams]="{ action: 'create' }"><i class="bi bi-plus-lg" aria-hidden="true"></i>{{ 'adminAddProduct' | tr }}</a>
-          <a routerLink="/admin/news" [queryParams]="{ action: 'create' }"><i class="bi bi-plus-lg" aria-hidden="true"></i>{{ 'adminAddArticle' | tr }}</a>
-        </div>
-      </section>
+      @if (auth.hasPermission('messages:manage')) {
+        <section class="overview-panel" aria-labelledby="messages-title">
+          <div class="panel-heading"><span class="panel-icon"><i class="bi bi-chat-left-text" aria-hidden="true"></i></span><div><h2 id="messages-title">{{ 'adminMessages' | tr }}</h2><p>{{ 'adminMessagesSummary' | tr }}</p></div></div>
+          <div class="message-count"><strong>{{ data.newContactMessagesCount }}</strong><span>{{ 'adminNewMessages' | tr }}</span></div>
+          <a class="overview-link" routerLink="/admin/contact-messages" [queryParams]="{ status: 'New' }">{{ 'adminViewNewMessages' | tr }} <i class="bi bi-arrow-up-left" aria-hidden="true"></i></a>
+        </section>
+      }
+      @if (auth.hasPermission('content:write')) {
+        <section class="overview-panel" aria-labelledby="quick-actions-title">
+          <div class="panel-heading"><span class="panel-icon"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span><div><h2 id="quick-actions-title">{{ 'adminQuickActions' | tr }}</h2><p>{{ 'adminQuickActionsHint' | tr }}</p></div></div>
+          <div class="quick-actions">
+            <a routerLink="/admin/products" [queryParams]="{ action: 'create' }"><i class="bi bi-plus-lg" aria-hidden="true"></i>{{ 'adminAddProduct' | tr }}</a>
+            <a routerLink="/admin/news" [queryParams]="{ action: 'create' }"><i class="bi bi-plus-lg" aria-hidden="true"></i>{{ 'adminAddArticle' | tr }}</a>
+          </div>
+        </section>
+      }
     </div>
-  </ng-container>
+  }
 </div>

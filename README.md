@@ -1,59 +1,28 @@
-# ZytonaaPortfolio
+# Zytonaa
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.6.
+Arabic/English Angular portfolio and admin console backed by the Zytonaa ASP.NET Core API and SQL Server. This working copy integrates the recovered Angular 22 migration with the pending Step 6 auth changes. It uses Angular 22.3.3, CLI/build tooling 22.3.1, RxJS 7.8 and TypeScript 6.0.3 on Node 24.22.1. The separate upgrade branch and its repaired worktree remain intact.
 
-## Development server
+## Local development
 
-To start a local development server, run:
+Use `npm ci` when dependencies need installing, then `npm start` and open `http://localhost:4200`. Start the actual local backend on `http://localhost:5002` with an isolated SQL Server database. Development configuration is `src/environments/environment.development.ts`. Production builds use `src/environments/environment.ts` (`https://zytonaa.com/api`); do not use that configuration for acceptance writes.
 
-```bash
-ng serve
+The backend's existing Development settings select SQLite. Explicitly disable it and configure dedicated SQL Server acceptance storage; SQLite and API mocks do not satisfy Step 6.
+
+## Authentication
+
+Login uses username/password. First login requires changing the temporary password using a restricted setup token. Normal access tokens are in localStorage; refresh tokens are HttpOnly cookies and are never stored in JavaScript storage. Refresh/logout send `X-Zytonaa-Request: 1` with credentials. `AuthService.changePassword` supports regular password changes; no dedicated settings form is currently provided. OTP routes are absent; old service methods and historic specifications are unsupported contracts.
+
+## Verification
+
+```powershell
+npm run build -- --configuration production
+npm test -- --watch=false
+npm audit
+npm audit --omit=dev
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Unit tests use Angular HTTP testing and are not real-backend acceptance evidence. No `ng e2e` target is configured. Browser CRUD, bilingual persistence and backend-restart acceptance require the actual API and SQL Server.
 
-## Code scaffolding
+See [API_CONTRACT.md](API_CONTRACT.md) for current integration details and [STEP6_READINESS_REPORT.md](STEP6_READINESS_REPORT.md) for checks, branch provenance and release blockers. Other backend specification/Jira documents are historical planning inputs whose OTP and readiness statements are obsolete.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+See [STEP7_SECURITY_REPORT.md](STEP7_SECURITY_REPORT.md) for security fixes and final local acceptance. Production builds generate Angular script CSP; the actual frontend host must also supply the reviewed response headers. The `production,security-acceptance` configuration builds an optimized bundle against the isolated localhost API for CSP verification with `scripts/serve-security-build.cjs`. This loopback test server is not a production hosting configuration. Authentication now synchronizes logout across tabs and guards stale refresh responses; logout revokes all account sessions on the backend.

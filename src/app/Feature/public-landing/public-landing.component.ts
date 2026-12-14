@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import {
   AfterViewInit,
   Component,
@@ -6,6 +6,7 @@ import {
   NgZone,
   OnDestroy,
   OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
@@ -24,30 +25,30 @@ import {
   SectionNavigationService,
 } from '../../shared/services/navigation/section-navigation.service';
 
-gsap.registerPlugin(ScrollTrigger);
-
 @Component({
   selector: 'app-public-landing',
   standalone: true,
   imports: [
-    CommonModule,
     HomeComponentComponent,
     AboutComponentComponent,
     ProductsComponentComponent,
     NewsComponentComponent,
     ContactComponentComponent,
-    TranslatePipe,
-  ],
+    TranslatePipe
+],
   templateUrl: './public-landing.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './public-landing.component.css',
 })
 export class PublicLandingComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
   private sectionObserver: IntersectionObserver | null = null;
   private resizeObserver: ResizeObserver | null = null;
+  private animationObserver: IntersectionObserver | null = null;
   private gsapContext: gsap.Context | null = null;
   private pendingSection: PublicSectionId | null = null;
   private scrollTimer: number | null = null;
+  private resizeTimer: number | null = null;
   private viewReady = false;
 
   constructor(
@@ -99,9 +100,13 @@ export class PublicLandingComponent implements OnInit, AfterViewInit, OnDestroy 
     this.destroy$.complete();
     this.sectionObserver?.disconnect();
     this.resizeObserver?.disconnect();
+    this.animationObserver?.disconnect();
     this.gsapContext?.revert();
     if (this.scrollTimer !== null && typeof window !== 'undefined') {
       window.clearTimeout(this.scrollTimer);
+    }
+    if (this.resizeTimer !== null && typeof window !== 'undefined') {
+      window.clearTimeout(this.resizeTimer);
     }
   }
 
@@ -171,6 +176,7 @@ export class PublicLandingComponent implements OnInit, AfterViewInit, OnDestroy 
     const prefersReducedMotion =
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     if (prefersReducedMotion) return;
+    gsap.registerPlugin(ScrollTrigger);
 
     const root = this.hostRef.nativeElement;
 
@@ -187,8 +193,10 @@ export class PublicLandingComponent implements OnInit, AfterViewInit, OnDestroy 
         });
       }
 
-      const revealSections = root.querySelectorAll('.landing-section');
-      revealSections.forEach((section) => {
+    }, root);
+
+    const animateSection = (section: Element) => {
+      this.gsapContext?.add(() => {
         const targets = section.querySelectorAll('.gsap-reveal');
         if (targets.length === 0) return;
 
@@ -206,16 +214,30 @@ export class PublicLandingComponent implements OnInit, AfterViewInit, OnDestroy 
           },
         });
       });
-    }, root);
+    };
+    const revealSections = root.querySelectorAll('.landing-section');
+    if (typeof IntersectionObserver === 'undefined') {
+      revealSections.forEach(animateSection);
+      return;
+    }
+    // Prepare each reveal before its existing 82% viewport trigger, avoiding computed
+    // style/layout work for distant sections during the initial render.
+    this.animationObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        this.animationObserver?.unobserve(entry.target);
+        animateSection(entry.target);
+      }
+    }, { rootMargin: '0px 0px 50% 0px' });
+    revealSections.forEach(section => this.animationObserver!.observe(section));
   }
 
   private setupResizeRefresh(): void {
     if (typeof ResizeObserver === 'undefined') return;
-    let timer: number | null = null;
-
     this.resizeObserver = new ResizeObserver(() => {
-      if (timer !== null) window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
+      if (this.resizeTimer !== null) window.clearTimeout(this.resizeTimer);
+      this.resizeTimer = window.setTimeout(() => {
+        this.resizeTimer = null;
         ScrollTrigger.refresh();
       }, 200);
     });

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AdminListControlsComponent } from '../shared/admin-list-controls/admin-list-controls.component';
 import { CommonModule } from '@angular/common';
@@ -18,6 +18,7 @@ import { CategoryService } from '../../../shared/services/category/category.serv
   standalone: true,
   imports: [CommonModule, FormsModule, TranslatePipe, AdminListControlsComponent],
   templateUrl: './admin-products.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-products.component.css',
 })
 export class AdminProductsComponent implements OnInit, OnDestroy {

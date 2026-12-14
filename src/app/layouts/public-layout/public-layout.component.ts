@@ -1,7 +1,7 @@
-import { AfterViewInit, Component, HostListener, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { AfterViewInit, Component, HostListener, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { Subject, filter, takeUntil } from 'rxjs';
+import { Subject, filter, retry, takeUntil } from 'rxjs';
 
 import { FooterComponent } from '../../Feature/footer/footer.component';
 import { NavbarComponent } from '../../Feature/navbar/navbar.component';
@@ -16,13 +16,13 @@ import { logWarning } from '../../shared/utils/logger';
   selector: 'app-public-layout',
   standalone: true,
   imports: [
-    CommonModule,
     RouterOutlet,
     NavbarComponent,
     FooterComponent,
-    TranslatePipe,
-  ],
+    TranslatePipe
+],
   templateUrl: './public-layout.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './public-layout.component.css',
 })
 export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
@@ -32,6 +32,9 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
   info: MainInfoPublicDto | null = null;
   private liveEditTimers: number[] = [];
   private readonly destroy$ = new Subject<void>();
+  private readonly liveEditRefresh$ = new Subject<void>();
+  private viewReady = false;
+  private liveEditKey: string | null = null;
 
   constructor(
     private languageService: LanguageService,
@@ -43,7 +46,7 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => {
         this.loadMainInfo();
-        this.scheduleLiveEdits(window.location.pathname);
+        if (this.viewReady) this.scheduleLiveEdits(window.location.pathname);
       });
 
     this.router.events
@@ -52,11 +55,12 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
         takeUntil(this.destroy$),
       )
       .subscribe((event) => {
-        this.scheduleLiveEdits(this.extractPath(event.urlAfterRedirects));
+        if (this.viewReady) this.scheduleLiveEdits(this.extractPath(event.urlAfterRedirects));
       });
   }
 
   ngAfterViewInit(): void {
+    this.viewReady = true;
     this.scheduleLiveEdits(window.location.pathname);
     this.updateScrollState();
   }
@@ -64,6 +68,8 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+    this.liveEditRefresh$.next();
+    this.liveEditRefresh$.complete();
     this.clearLiveEditTimers();
   }
 
@@ -109,16 +115,32 @@ export class PublicLayoutComponent implements AfterViewInit, OnDestroy {
 
   private scheduleLiveEdits(route: string): void {
     if (route.startsWith('/admin')) return;
+    const key = `${this.languageService.language}:${route}`;
+    if (this.liveEditKey === key) return;
+    this.liveEditKey = key;
 
     this.clearLiveEditTimers();
+    this.liveEditRefresh$.next();
+    // Coalesce constructor, view-init and NavigationEnd within the same turn.
+    this.liveEditTimers.push(window.setTimeout(() => this.loadLiveEdits(), 0));
+  }
+
+  private loadLiveEdits(): void {
     const routes = ['/', '/about', '/products', '/news', '/contact'];
-    for (const delay of [0, 250, 1000]) {
-      const timer = window.setTimeout(() => {
-        for (const routeToApply of routes) {
-          this.liveEditorService.applyToDocument(document, routeToApply);
-        }
-      }, delay);
-      this.liveEditTimers.push(timer);
+    for (const routeToApply of routes) {
+      this.liveEditorService.getPublicByRoute(routeToApply)
+        .pipe(retry({ count: 2, delay: 250 }), takeUntil(this.liveEditRefresh$), takeUntil(this.destroy$))
+        .subscribe({
+          next: (edits) => {
+            this.liveEditorService.applyRecords(edits, document, routeToApply);
+            for (const delay of [250, 1000]) {
+              this.liveEditTimers.push(window.setTimeout(() => {
+                this.liveEditorService.applyRecords(edits, document, routeToApply);
+              }, delay));
+            }
+          },
+          error: (err) => logWarning('Could not apply live edits.', err),
+        });
     }
   }
 

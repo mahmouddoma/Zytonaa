@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, map, retry } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { toBackendAssetUrl } from '../../utils/api-url';
 import { LanguageService } from '../language/language.service';
 import { logError } from '../../utils/logger';
+import { isLiveEditImageSource, isLiveEditTextTarget } from '../../utils/live-edit-security';
 
 export type LiveEditType = 'text' | 'image';
 
@@ -92,23 +93,30 @@ export class LiveEditorService {
   applyToDocument(doc: Document = document, route = window.location.pathname): void {
     if (!doc || this.normalizeRoute(route).startsWith('/admin')) return;
 
-    this.getPublicByRoute(route).subscribe({
+    this.getPublicByRoute(route).pipe(retry({ count: 2, delay: 250 })).subscribe({
       next: (edits) => {
-        for (const edit of edits) {
-          const element = this.querySelectorSafely(doc, edit.selector);
-          if (!element) continue;
-          const section = this.normalizeRoute(route).slice(1);
-          if (section && !doc.getElementById(section)?.contains(element)) continue;
-
-          if (edit.type === 'image' && element instanceof HTMLImageElement) {
-            element.src = edit.value;
-          } else {
-            element.textContent = edit.value;
-          }
-        }
+        this.applyRecords(edits, doc, route);
       },
       error: (err) => logError('Could not apply live edits', err),
     });
+  }
+
+  // Reuse a single response while asynchronously rendered targets become available.
+  // Callers fetch a fresh snapshot on each navigation/language change; nothing is cached.
+  applyRecords(edits: LiveEditRecord[], doc: Document, route: string): void {
+    if (!doc || this.normalizeRoute(route).startsWith('/admin')) return;
+    for (const edit of edits) {
+      const element = this.querySelectorSafely(doc, edit.selector);
+      if (!element) continue;
+      const section = this.normalizeRoute(route).slice(1);
+      if (section && !doc.getElementById(section)?.contains(element)) continue;
+
+      if (edit.type === 'image' && element.tagName === 'IMG' && isLiveEditImageSource(edit.value)) {
+        if (element.getAttribute('src') !== edit.value) (element as HTMLImageElement).src = edit.value;
+      } else if (edit.type === 'text' && isLiveEditTextTarget(element)) {
+        if (element.textContent !== edit.value) element.textContent = edit.value;
+      }
+    }
   }
 
   normalizeRoute(route: string): string {

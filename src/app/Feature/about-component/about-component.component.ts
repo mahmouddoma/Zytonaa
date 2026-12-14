@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Subject, catchError, of, switchMap, takeUntil } from 'rxjs';
@@ -32,6 +32,7 @@ interface BrochureItem {
   standalone: true,
   imports: [CommonModule, TranslatePipe],
   templateUrl: './about-component.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './about-component.component.css',
 })
 export class AboutComponentComponent implements OnInit, OnDestroy {

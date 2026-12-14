@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+
+import { Component, EventEmitter, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Subject, filter, takeUntil } from 'rxjs';
 
@@ -12,8 +12,9 @@ import { ThemeService } from '../../../../shared/services/theme/theme.service';
 @Component({
   selector: 'app-admin-topbar',
   standalone: true,
-  imports: [CommonModule, TranslatePipe],
+  imports: [TranslatePipe],
   templateUrl: './admin-topbar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-topbar.component.css',
 })
 export class AdminTopbarComponent implements OnInit, OnDestroy {

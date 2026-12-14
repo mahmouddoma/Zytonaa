@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuditLogDto } from '../../../shared/models/admin/admin.models';
 import { AdminAuditLogsService } from '../../../shared/services/audit-logs/admin-audit-logs.service';
@@ -16,6 +16,7 @@ import { logError } from '../../../shared/utils/logger';
   standalone: true,
   imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-audit-logs.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-audit-logs.component.css',
 })
 export class AdminAuditLogsComponent implements OnInit {

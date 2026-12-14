@@ -1,4 +1,6 @@
-# Backend / Frontend Review Gaps
+# Historical Backend / Frontend Review Gaps
+
+> Historical review. OTP/authentication and implementation-gap statements below are not a description of the current source. See [API_CONTRACT.md](API_CONTRACT.md) and STEP6_READINESS_REPORT.md for the current implementation and verified limitations.
 
 تاريخ المراجعة: 2026-05-16
 

@@ -1,4 +1,4 @@
-﻿import { Component, OnInit } from '@angular/core';
+﻿import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AdminDashboardService } from '../../../shared/services/dashboard/admin-dashboard.service';
@@ -14,6 +14,7 @@ interface OverviewStat { key: StatKey; label: string; icon: string; route: strin
   standalone: true,
   imports: [CommonModule, RouterLink, TranslatePipe],
   templateUrl: './admin-overview.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-overview.component.css',
 })
 export class AdminOverviewComponent implements OnInit {

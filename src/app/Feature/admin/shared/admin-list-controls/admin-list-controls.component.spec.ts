@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { appTestProviders } from '../../../../testing/test-providers';
 import { AdminListControlsComponent } from './admin-list-controls.component';
 
@@ -11,13 +11,16 @@ describe('AdminListControlsComponent', () => {
     fixture.detectChanges();
   });
 
-  it('debounces search and emits the final trimmed query', fakeAsync(() => {
+  afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); });
+
+  it('debounces search and emits the final trimmed query', () => {
+    vi.useFakeTimers();
     const component = fixture.componentInstance;
-    const emit = spyOn(component.searchChange, 'emit');
+    const emit = vi.spyOn(component.searchChange, 'emit').mockImplementation(() => {});
     component.onSearch('a');
-    tick(100);
+    vi.advanceTimersByTime(100);
     component.onSearch('  apple  ');
-    tick(300);
-    expect(emit).toHaveBeenCalledOnceWith('apple');
-  }));
+    vi.advanceTimersByTime(300);
+    expect(emit).toHaveBeenCalledExactlyOnceWith('apple');
+  });
 });

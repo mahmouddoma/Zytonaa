@@ -1,4 +1,6 @@
-# Zytonaa Frontend API Endpoints - Jira Contract
+# Historical frontend API planning contract
+
+> Superseded by [API_CONTRACT.md](API_CONTRACT.md), reviewed 2026-12-10. OTP routes, refresh-token JSON bodies, visibility flags, port 5123 and legacy login guidance below are obsolete. Current authentication uses username/password, mandatory initial password change and HttpOnly refresh cookies. Do not implement the historical auth design below. Production readiness remains BLOCKED; see STEP6_READINESS_REPORT.md.
 
 Generated for the Angular frontend from the current backend source code.
 

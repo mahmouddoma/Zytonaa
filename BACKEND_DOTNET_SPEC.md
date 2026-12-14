@@ -1,4 +1,6 @@
-# Zytonaa .NET Backend Specification
+# Historical Zytonaa .NET Backend Specification
+
+> Historical planning input. OTP/authentication and readiness statements below are obsolete. Current implementation: username/password, restricted initial password setup and HttpOnly refresh cookies. See [API_CONTRACT.md](API_CONTRACT.md) and STEP6_READINESS_REPORT.md.
 
 هذا الملف هو مواصفة تنفيذ الباك إند لموقع زيتونة الحالي: البورتفوليو العام + لوحة التحكم + Live Editor. الهدف أن الباك إند يكون مصدر البيانات الحقيقي بدل `localStorage`، ويدعم CRUD كامل لكل صفحات الموقع، مع تسجيل دخول للداشبورد عن طريق OTP على الإيميل.
 
@@ -1279,7 +1281,7 @@ environment.apiUrl = 'http://192.168.1.8:8011/api'
   "Jwt": {
     "Issuer": "Zytonaa",
     "Audience": "Zytonaa.Admin",
-    "SigningKey": "PUT_LONG_SECRET_KEY_HERE",
+    "SigningKey": "<set-in-secret-store>",
     "AccessTokenMinutes": 60,
     "RefreshTokenDays": 14
   },
@@ -1294,7 +1296,7 @@ environment.apiUrl = 'http://192.168.1.8:8011/api'
     "SmtpHost": "smtp.example.com",
     "SmtpPort": 587,
     "SmtpUsername": "username",
-    "SmtpPassword": "password",
+    "SmtpPassword": "<set-in-secret-store>",
     "UseSsl": true
   },
   "FileStorage": {

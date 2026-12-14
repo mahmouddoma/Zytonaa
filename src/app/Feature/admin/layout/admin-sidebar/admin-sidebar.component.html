@@ -17,16 +17,19 @@
   </div>
 
   <nav class="sidebar-nav" [attr.aria-label]="'adminDashboard' | tr">
-    <section class="nav-group" *ngFor="let group of visibleGroups; trackBy: trackGroup">
-      <p class="nav-group-title">{{ group.labelKey | tr }}</p>
-
-      <a class="nav-item" *ngFor="let item of group.items; trackBy: trackItem" [routerLink]="item.route"
-        routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.exact ?? false }" (click)="onNavItemClick()"
-        [attr.title]="item.labelKey | tr">
-        <i class="bi nav-icon" [ngClass]="item.icon"></i>
-        <span class="nav-label">{{ item.labelKey | tr }}</span>
-      </a>
-    </section>
+    @for (group of visibleGroups; track trackGroup($index, group)) {
+      <section class="nav-group">
+        <p class="nav-group-title">{{ group.labelKey | tr }}</p>
+        @for (item of group.items; track trackItem($index, item)) {
+          <a class="nav-item" [routerLink]="item.route"
+            routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.exact ?? false }" (click)="onNavItemClick()"
+            [attr.title]="item.labelKey | tr">
+            <i class="bi nav-icon" [ngClass]="item.icon"></i>
+            <span class="nav-label">{{ item.labelKey | tr }}</span>
+          </a>
+        }
+      </section>
+    }
   </nav>
 
   <div class="sidebar-tools">
@@ -34,7 +37,7 @@
         (isCollapsed ? 'adminExpandSidebar' : 'adminCollapseSidebar') | tr
       ">
       <i class="bi" [class.bi-layout-sidebar-inset]="!isCollapsed"
-        [class.bi-layout-sidebar-inset-reverse]="isCollapsed"></i>
+      [class.bi-layout-sidebar-inset-reverse]="isCollapsed"></i>
       <span>{{ isCollapsed ? ('adminExpandSidebar' | tr) : ('adminCollapseSidebar' | tr) }}</span>
     </button>
 

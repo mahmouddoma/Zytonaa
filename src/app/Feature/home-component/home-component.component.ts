@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subject, catchError, of, switchMap, takeUntil } from 'rxjs';
 import { CategoryService } from '../../shared/services/category/category.service';
 import { Category, Product } from '../../shared/models/admin/admin.models';
@@ -18,6 +18,7 @@ import { logError } from '../../shared/utils/logger';
   standalone: true,
   imports: [CommonModule, TranslatePipe, RevealDirective],
   templateUrl: './home-component.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home-component.component.css',
 })
 export class HomeComponentComponent implements OnInit, OnDestroy {

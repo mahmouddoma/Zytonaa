@@ -6,18 +6,22 @@
       <p>{{ changeRequired ? text('في أول دخول، اختر كلمة مرور جديدة قبل الدخول للوحة التحكم.', 'Choose a new password before entering the dashboard for the first time.') : text('سجّل الدخول باستخدام اسم المستخدم وكلمة المرور.', 'Sign in with your username and password.') }}</p>
     </div>
     <form (ngSubmit)="onSubmit()" class="login-form">
-      <div class="form-group" *ngIf="!changeRequired">
-        <label for="username">{{ text('اسم المستخدم', 'Username') }}</label>
-        <input id="username" name="username" type="text" [(ngModel)]="username" class="form-input" dir="ltr" autocomplete="username" required [disabled]="isLoading" />
-      </div>
-      <div class="form-group" *ngIf="!changeRequired">
-        <label for="password">{{ text('كلمة المرور', 'Password') }}</label>
-        <div class="password-input">
-          <input id="password" name="password" [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" class="form-input" dir="ltr" autocomplete="current-password" required [disabled]="isLoading" />
-          <button type="button" class="toggle-password" (click)="showPassword = !showPassword" [disabled]="isLoading" [attr.aria-label]="showPassword ? text('إخفاء كلمة المرور', 'Hide password') : text('إظهار كلمة المرور', 'Show password')" [attr.aria-pressed]="showPassword"><i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'" aria-hidden="true"></i></button>
+      @if (!changeRequired) {
+        <div class="form-group">
+          <label for="username">{{ text('اسم المستخدم', 'Username') }}</label>
+          <input id="username" name="username" type="text" [(ngModel)]="username" class="form-input" dir="ltr" autocomplete="username" required [disabled]="isLoading" />
         </div>
-      </div>
-      <ng-container *ngIf="changeRequired">
+      }
+      @if (!changeRequired) {
+        <div class="form-group">
+          <label for="password">{{ text('كلمة المرور', 'Password') }}</label>
+          <div class="password-input">
+            <input id="password" name="password" [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" class="form-input" dir="ltr" autocomplete="current-password" required [disabled]="isLoading" />
+            <button type="button" class="toggle-password" (click)="showPassword = !showPassword" [disabled]="isLoading" [attr.aria-label]="showPassword ? text('إخفاء كلمة المرور', 'Hide password') : text('إظهار كلمة المرور', 'Show password')" [attr.aria-pressed]="showPassword"><i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      }
+      @if (changeRequired) {
         <div class="form-group">
           <label for="newPassword">{{ text('كلمة المرور الجديدة', 'New password') }}</label>
           <div class="password-input">
@@ -32,8 +36,10 @@
             <button type="button" class="toggle-password" (click)="showConfirmPassword = !showConfirmPassword" [disabled]="isLoading" [attr.aria-label]="showConfirmPassword ? text('إخفاء تأكيد كلمة المرور', 'Hide password confirmation') : text('إظهار تأكيد كلمة المرور', 'Show password confirmation')" [attr.aria-pressed]="showConfirmPassword"><i class="bi" [ngClass]="showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'" aria-hidden="true"></i></button>
           </div>
         </div>
-      </ng-container>
-      <div class="error-message" role="alert" *ngIf="errorMessage">{{ errorMessage }}</div>
+      }
+      @if (errorMessage) {
+        <div class="error-message" role="alert">{{ errorMessage }}</div>
+      }
       <button type="submit" class="login-btn" [disabled]="isLoading">{{ isLoading ? ('adminPleaseWait' | tr) : (changeRequired ? text('حفظ ودخول', 'Save and sign in') : text('تسجيل الدخول', 'Sign in')) }}</button>
       <button type="button" class="portfolio-btn" (click)="goToPortfolio()">{{ 'adminBackToPortfolio' | tr }}</button>
     </form>
