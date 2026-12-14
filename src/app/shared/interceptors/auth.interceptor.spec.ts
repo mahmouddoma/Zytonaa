@@ -1,4 +1,5 @@
-﻿import { TestBed } from '@angular/core/testing';
+﻿import { provideRouter } from '@angular/router';
+import { TestBed } from '@angular/core/testing';
 import { HttpClient, HttpErrorResponse, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { environment } from '../../../environments/environment';
@@ -10,7 +11,7 @@ describe('Auth interceptor session isolation', () => {
   beforeEach(() => {
     localStorage.clear();
     localStorage.setItem('auth_token', JSON.stringify('account-a-session'));
-    TestBed.configureTestingModule({ providers: [provideHttpClient(withInterceptors([authInterceptor])), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({ providers: [provideHttpClient(withInterceptors([authInterceptor])), provideHttpClientTesting(), provideRouter([])] });
     http = TestBed.inject(HttpTestingController); client = TestBed.inject(HttpClient);
   });
   afterEach(() => { http.verify(); localStorage.clear(); });
@@ -39,7 +40,7 @@ describe('Auth interceptor session isolation', () => {
     requests.forEach(request => request.flush({}, { status: 401, statusText: 'Unauthorized' }));
     http.expectNone(url); http.expectNone(`${environment.apiUrl}/auth/refresh-token`);
     expect(errors).toBe(2);
-    expect(JSON.parse(localStorage.getItem('auth_token')!)).toBe('account-a-session');
+    expect(localStorage.getItem('auth_token')).toBeNull();
   });
   for (const status of [400, 403, 404, 409, 500]) {
     it(`propagates application error ${status} without clearing auth`, () => {

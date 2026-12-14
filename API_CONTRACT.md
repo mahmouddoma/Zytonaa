@@ -54,6 +54,14 @@ Multipart categories: `NameAr,NameEn,Size,DisplayOrder,IsActive,Image` (legacy `
 
 Success responses are raw DTOs, arrays, paged results, or 204. Model validation may return ProblemDetails; controller errors may be strings or `{ message }`; exception middleware returns `{ success:false,data:null,message,errors:null }`. Persistence errors are redacted. Invalid requests: 400; unsupported media: 415; rate limits: 429; missing resources: 404.
 
+### Admin account concurrency and session expiry
+
+Admin user list, detail, create and update responses include an opaque base64 `version`. Every management PUT and DELETE requires that value in `X-Account-Version`; missing values return 428 (`account_version_required`), and stale values return 409 (`account_version_conflict`). Clients must fetch current values and explicitly resolve conflicts; password resets must never be automatically retried. Apply the SQL Server migration and coordinate the client/API rollout: older clients cannot write after enforcement. SQLite development uses an application-generated concurrency token for tracked EF writes; direct SQL writers must not be relied on to advance it.
+
+Access-token expiry or an authenticated 401 clears local authentication and asks the user to sign in again in another tab, preserving the current page where feasible. Requests are not replayed. Secure automatic refresh requires a separate API contract that proves refresh-session continuity and coordinates logout, rotation and concurrent clients.
+
+OTP remains an owner decision; the current username/password flow remains in place. The owner must rotate any historically exposed signing key in every deployment, revoke existing refresh sessions, and require sign-in again before release.
+
 ## Uploads and persistence
 
 Images: JPG/JPEG/PNG/WebP extension/MIME/signature checks; default 5 MB. PDFs: `.pdf`, `application/pdf`, PDF signature; default 20 MB. PNG/JPEG dimensions are checked when readable in the first 4096 bytes, default maximum 4096×4096. This does not fully decode files, scan PDFs for malware, or enforce WebP dimensions; these remain security limitations.

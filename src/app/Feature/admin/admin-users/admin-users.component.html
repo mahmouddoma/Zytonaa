@@ -71,6 +71,11 @@
           <button class="close-modal-btn" type="button" (click)="closeModal()" [attr.aria-label]="'closeAria' | tr">x</button>
         </div>
         <form class="modal-form" (ngSubmit)="saveUser()">
+          @if (conflictUser) {
+            <div role="alert">Current account values: {{ conflictUser.displayName }} | {{ conflictUser.email }} | {{ conflictUser.username }} | {{ conflictUser.isActive ? "Active" : "Inactive" }}
+              <button type="button" (click)="acceptCurrentVersion()">Review my edits and retry</button>
+            </div>
+          }
           @if (modalError) { <div class="alert error" role="alert">{{ modalError }}</div> }
           <div class="form-group">
             <label>{{ 'adminDisplayName' | tr }}</label>

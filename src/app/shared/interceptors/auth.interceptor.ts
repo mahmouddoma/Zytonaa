@@ -1,4 +1,7 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { catchError, throwError } from 'rxjs';
+import { AuthService } from '../services/auth/auth.service';
 import { environment } from '../../../environments/environment';
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
@@ -17,7 +20,11 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
 
   // The server exposes no refresh successor relationship. Never retry an old
   // request under credentials whose session continuity cannot be established.
-  return next(authorizedRequest);
+  const auth = inject(AuthService);
+  return next(authorizedRequest).pipe(catchError((error: HttpErrorResponse) => {
+    if (error.status === 401 && !/\/auth\/(login|change-password|change-initial-password)(?:[?#]|$)/.test(request.url)) auth.expireSession(token);
+    return throwError(() => error);
+  }));
 };
 
 function isBackendApiRequest(value: string): boolean {

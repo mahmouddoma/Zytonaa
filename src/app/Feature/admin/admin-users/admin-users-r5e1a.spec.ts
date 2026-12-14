@@ -4,7 +4,7 @@ import { AdminUsersService } from '../../../shared/services/admin-users/admin-us
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { AdminUserManagementDto } from '../../../shared/models/admin/admin.models';
 
-const user = (id: string): AdminUserManagementDto => ({id, email: `${id}@example.invalid`, username: id, displayName: id, roleName: 'Admin', isActive: true, createdAtUtc: '2025-01-01T00:00:00Z'});
+const user = (id: string): AdminUserManagementDto => ({id, version: "version-1", email: `${id}@example.invalid`, username: id, displayName: id, roleName: 'Admin', isActive: true, createdAtUtc: '2025-01-01T00:00:00Z'});
 
 describe('admin user request and dialog identity', () => {
   let component: AdminUsersComponent;
@@ -72,6 +72,26 @@ describe('admin user request and dialog identity', () => {
     component.toggleActive(a); writes[0].next({...a,isActive:false}); writes[0].complete(); lists[0].error({});
     component.toggleActive(a); expect(service.updateUser).toHaveBeenCalledTimes(1);
     component.loadUsers(); lists[1].next([{...a,isActive:false}]); lists[1].complete(); expect(component.isAccountBlocked(a.id)).toBe(false);
+  });
+  it('preserves edits on conflict until the current version is reviewed', () => {
+    component.openEditModal(a); component.form.displayName = 'unsaved'; component.form.temporaryPassword = 'synthetic-placeholder'; component.saveUser();
+    writes[0].error({status:409}); const current = {...a, version:'version-2', displayName:'server'}; lists[0].next([current]); lists[0].complete();
+    expect(component.form.displayName).toBe('unsaved'); expect(component.conflictUser).toEqual(current);
+    component.acceptCurrentVersion(); expect(component.form.temporaryPassword).toBeUndefined(); component.saveUser();
+    expect(service.updateUser).toHaveBeenLastCalledWith(a.id, expect.objectContaining({displayName:'unsaved'}), 'version-2');
+  });
+  it('does not let an older conflict fetch overwrite a newer list', () => {
+    component.openEditModal(a); component.saveUser(); writes[0].error({status:409});
+    component.loadUsers(); const newer = {...a, version:'newer'};
+    lists[1].next([newer]); lists[1].complete();
+    lists[0].next([{...a, version:'older'}]); lists[0].complete();
+    expect(component.users[0].version).toBe('newer');
+  });
+  it('does not carry conflict details into a new add dialog', () => {
+    component.openEditModal(a); component.saveUser(); writes[0].error({status:409});
+    lists[0].next([{...a, version:'version-2'}]); lists[0].complete();
+    expect(component.conflictUser?.id).toBe('a');
+    component.closeModal(); component.openAddModal(); expect(component.conflictUser).toBeNull();
   });
   it('clears password and ignores pending work on destruction', () => {
     component.openEditModal(a); component.form.temporaryPassword = 'synthetic-placeholder'; component.saveUser();

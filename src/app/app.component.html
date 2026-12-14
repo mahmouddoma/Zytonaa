@@ -1,1 +1,7 @@
+@if (auth.sessionExpired) {
+  <div role="alert" style="padding: 1rem; background: #fff3cd; color: #332701">
+    Your session expired. Sign in as the same account in a new tab, then review your work and retry manually.
+    <a href="/admin/login" target="_blank" rel="noopener">Sign in</a>
+  </div>
+}
 <router-outlet></router-outlet>

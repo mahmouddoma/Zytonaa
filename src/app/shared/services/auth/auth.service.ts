@@ -16,17 +16,26 @@ import {
 })
 export class AuthService implements OnDestroy {
   private readonly AUTH_KEY = 'auth_token';
+  private readonly LOGOUT_EVENT_KEY = 'auth_logout_event';
   private readonly REFRESH_TOKEN_KEY = 'auth_refresh_token';
   private readonly USER_KEY = 'auth_user';
   private readonly ROLE_KEY = 'auth_role';
   private readonly PERMISSIONS_KEY = 'auth_permissions';
   private readonly REQUIRES_PASSWORD_CHANGE_KEY = 'requires_password_change';
   private sessionEpoch = 0;
+  sessionExpired = false;
+  private expiryTimer?: ReturnType<typeof setTimeout>;
   private readonly onStorage = (event: StorageEvent) => {
+    if (event.key === this.LOGOUT_EVENT_KEY && !this.checkAuth()) {
+      this.sessionExpired = false;
+      this.router.navigate(['/admin/login']);
+      return;
+    }
     if (event.key === this.AUTH_KEY || event.key === null) {
       if (!this.checkAuth()) this.sessionEpoch++;
       this.isAuthenticatedSubject.next(this.checkAuth());
-      if (!this.checkAuth()) this.router.navigate(['/admin/login']);
+      this.sessionExpired = !this.checkAuth();
+      this.scheduleExpiry();
     }
   };
 
@@ -39,11 +48,27 @@ export class AuthService implements OnDestroy {
     private router: Router
   ) {
     this.isAuthenticatedSubject.next(this.checkAuth());
+    this.scheduleExpiry();
     if (typeof window !== 'undefined') window.addEventListener('storage', this.onStorage);
   }
 
   ngOnDestroy(): void {
+    if (this.expiryTimer) clearTimeout(this.expiryTimer);
     if (typeof window !== 'undefined') window.removeEventListener('storage', this.onStorage);
+  }
+
+  private scheduleExpiry(): void {
+    if (this.expiryTimer) clearTimeout(this.expiryTimer);
+    const token = this.getToken();
+    if (!token || typeof window === 'undefined') return;
+    try {
+      const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const expiry = JSON.parse(atob(part)).exp;
+      if (typeof expiry !== 'number' || !Number.isFinite(expiry)) return;
+      const remaining = expiry * 1000 - Date.now();
+      if (remaining <= 0) { this.expireSession(token); return; }
+      this.expiryTimer = setTimeout(() => this.scheduleExpiry(), Math.min(remaining, 2147483647));
+    } catch { /* The server remains authoritative for malformed or opaque tokens. */ }
   }
 
   private checkAuth(): boolean {
@@ -122,6 +147,7 @@ export class AuthService implements OnDestroy {
   logout(): void {
     this.withAuthLock(() => {
       this.clearAuthState(true);
+      if (typeof window !== 'undefined') localStorage.setItem(this.LOGOUT_EVENT_KEY, crypto.randomUUID());
       return this.http.post(`${environment.apiUrl}/auth/logout`, {}, {
         withCredentials: true, headers: { 'X-Zytonaa-Request': '1' },
       });
@@ -133,7 +159,9 @@ export class AuthService implements OnDestroy {
     this.storageService.removeItem(this.REFRESH_TOKEN_KEY);
     this.storeUser(response.user);
     this.storageService.removeItem(this.REQUIRES_PASSWORD_CHANGE_KEY);
+    this.sessionExpired = false;
     this.isAuthenticatedSubject.next(true);
+    this.scheduleExpiry();
     return response;
   }
 
@@ -143,7 +171,14 @@ export class AuthService implements OnDestroy {
     this.storageService.setItem(this.PERMISSIONS_KEY, user.permissions);
   }
 
+  expireSession(token: string): void {
+    if (this.getToken() !== token) return;
+    this.clearAuthState();
+    this.sessionExpired = true;
+  }
+
   clearAuthState(navigate = false): void {
+    if (this.expiryTimer) clearTimeout(this.expiryTimer);
     this.sessionEpoch++;
     this.storageService.removeItem(this.AUTH_KEY);
     this.storageService.removeItem(this.REFRESH_TOKEN_KEY);

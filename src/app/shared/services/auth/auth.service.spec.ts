@@ -1,5 +1,7 @@
 ﻿import { TestBed } from '@angular/core/testing';
-import { provideHttpClient } from '@angular/common/http';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { StorageService } from '../storage/storage.service';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { environment } from '../../../../environments/environment';
@@ -28,6 +30,14 @@ describe('AuthService coordination', () => {
   const response = { accessToken: 'session', expiresInSeconds: 900,
     user: { id: '1', email: 'test@example.invalid', displayName: 'Test', roleName: 'Admin', permissions: [] } };
 
+  it('clears an expired stored JWT and signals re-authentication without navigating', () => {
+    service.ngOnDestroy();
+    const jwt = 'header.' + btoa(JSON.stringify({exp: Math.floor(Date.now() / 1000) - 1})) + '.signature';
+    localStorage.setItem('auth_token', JSON.stringify(jwt));
+    const expired = new AuthService(TestBed.inject(StorageService), TestBed.inject(HttpClient), TestBed.inject(Router));
+    expect(expired.isLoggedIn()).toBe(false); expect(expired.sessionExpired).toBe(true);
+    expired.ngOnDestroy();
+  });
   it('coordinates login and publishes the response before releasing the lock', async () => {
     let atRelease: string | null = null;
     Object.defineProperty(navigator, 'locks', { configurable: true, value: {
@@ -66,6 +76,14 @@ describe('AuthService coordination', () => {
     await Promise.resolve(); await Promise.resolve();
     http.expectOne(`${environment.apiUrl}/auth/logout`).flush(null);
     expect(service.getToken()).toBeNull();
+  });
+  it('navigates on explicit cross-tab logout but preserves a newer login', () => {
+    const router = TestBed.inject(Router); const navigate = vi.spyOn(router, 'navigate');
+    window.dispatchEvent(new StorageEvent('storage', {key:'auth_logout_event', newValue:'logout'}));
+    expect(navigate).toHaveBeenCalledWith(['/admin/login']);
+    navigate.mockClear(); localStorage.setItem('auth_token', JSON.stringify('new-login'));
+    window.dispatchEvent(new StorageEvent('storage', {key:'auth_logout_event', newValue:'old-logout'}));
+    expect(navigate).not.toHaveBeenCalled();
   });
   it('rejects refresh even when a cookie might belong to another session', () => {
     let failures = 0;

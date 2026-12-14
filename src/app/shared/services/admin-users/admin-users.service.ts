@@ -23,12 +23,13 @@ export class AdminUsersService {
 
   updateUser(
     id: string,
-    payload: AdminUserUpsertRequest
+    payload: AdminUserUpsertRequest,
+    version: string
   ): Observable<AdminUserManagementDto> {
-    return this.http.put<AdminUserManagementDto>(`${this.apiUrl}/${id}`, payload);
+    return this.http.put<AdminUserManagementDto>(`${this.apiUrl}/${id}`, payload, { headers: { "X-Account-Version": version } });
   }
 
-  deleteUser(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  deleteUser(id: string, version: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`, { headers: { "X-Account-Version": version } });
   }
 }

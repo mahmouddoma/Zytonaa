@@ -28,6 +28,7 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
   errorMessage = '';
   detachedError = '';
   modalError = '';
+  conflictUser: AdminUserManagementDto | null = null;
   rowErrors: Record<string, string> = {};
   private readonly destroyed$ = new Subject<void>();
   private readonly pendingAccounts = new Set<string>();
@@ -97,6 +98,7 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
     this.form.temporaryPassword = undefined;
     this.dialogId++;
     this.modalError = '';
+    this.conflictUser = null;
     this.editMode = false;
     this.selectedUser = null;
     this.form = { displayName: '', email: '', isActive: true };
@@ -108,6 +110,7 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
     this.form.temporaryPassword = undefined;
     this.dialogId++;
     this.modalError = '';
+    this.conflictUser = null;
     this.editMode = true;
     this.selectedUser = user;
     this.form = {
@@ -161,7 +164,7 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
     if (accountId) this.pendingAccounts.add(accountId);
     const request =
       accountId
-        ? this.adminUsersService.updateUser(accountId, payload)
+        ? this.adminUsersService.updateUser(accountId, payload, selected!.version)
         : this.adminUsersService.createUser(payload);
 
     request.pipe(takeUntil(this.destroyed$), finalize(() => {
@@ -180,7 +183,27 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         logError('Could not save admin user', err);
-        const message = err?.error?.message || err?.error || this.t('adminCouldNotSaveUser');
+        if (err.status === 409 && accountId && this.showModal && this.dialogId === origin) {
+          this.modalError = "This account changed. Review the current values before retrying.";
+          this.staleAccounts.add(accountId);
+          const conflictRequestId = ++this.listId;
+          this.adminUsersService.getUsers().pipe(takeUntil(this.destroyed$)).subscribe({
+            next: users => {
+              if (!this.showModal || this.dialogId !== origin) return;
+              if (conflictRequestId !== this.listId) {
+                this.modalError = 'The account list changed. Your edits are preserved; reopen the account from the current list.';
+                return;
+              }
+              this.users = users; this.hasLoadedList = true;
+              this.conflictUser = users.find(u => u.id === accountId) ?? null;
+              this.staleAccounts.delete(accountId);
+              if (!this.conflictUser) this.modalError = 'The account no longer exists. Your edits remain available to copy.';
+            },
+            error: () => { if (this.showModal && this.dialogId === origin && conflictRequestId === this.listId) this.modalError = 'Could not load current account values. Your edits are preserved; refresh the list and reopen the account.'; },
+          });
+          return;
+        }
+        const message = err?.error?.message || (typeof err?.error === "string" ? err.error : this.t('adminCouldNotSaveUser'));
         if (this.showModal && this.dialogId === origin) this.modalError = message;
         else if (accountId) this.rowErrors[accountId] = message;
         else this.detachedError = message;
@@ -198,13 +221,14 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
         displayName: user.displayName,
         email: user.email,
         isActive: !user.isActive,
-      })
+      }, user.version)
       .pipe(takeUntil(this.destroyed$), finalize(() => this.pendingAccounts.delete(id))).subscribe({
         next: () => { this.staleAccounts.add(id); this.loadUsers(); },
         error: (err) => {
           logError('Could not update admin user status', err);
+          if (err.status === 409) { this.rowErrors[id] = "Account changed. Refreshing the list; review before retrying."; this.staleAccounts.add(id); this.loadUsers(); return; }
           this.rowErrors[id] =
-            err?.error?.message || err?.error || this.t('adminCouldNotUpdateStatus');
+            err?.error?.message || (typeof err?.error === "string" ? err.error : null) || this.t('adminCouldNotUpdateStatus');
         },
       });
   }
@@ -215,14 +239,23 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
     const id = user.id;
     this.pendingAccounts.add(id);
     delete this.rowErrors[id];
-    this.adminUsersService.deleteUser(id).pipe(takeUntil(this.destroyed$), finalize(() => this.pendingAccounts.delete(id))).subscribe({
+    this.adminUsersService.deleteUser(id, user.version).pipe(takeUntil(this.destroyed$), finalize(() => this.pendingAccounts.delete(id))).subscribe({
       next: () => { this.staleAccounts.add(id); this.loadUsers(); },
       error: (err) => {
         logError('Could not delete admin user', err);
+        if (err.status === 409) { this.rowErrors[id] = "Account changed. Refreshing the list; review before retrying."; this.staleAccounts.add(id); this.loadUsers(); return; }
         this.rowErrors[id] =
-          err?.error?.message || err?.error || this.t('adminCouldNotDeleteUser');
+          err?.error?.message || (typeof err?.error === "string" ? err.error : null) || this.t('adminCouldNotDeleteUser');
       },
     });
+  }
+
+  acceptCurrentVersion(): void {
+    if (!this.conflictUser) return;
+    this.selectedUser = this.conflictUser;
+    this.conflictUser = null;
+    this.form.temporaryPassword = undefined;
+    this.modalError = "Review your edits and re-enter any temporary password before saving.";
   }
 
   private isCurrentUserSnapshot(user: AdminUserManagementDto): boolean {
@@ -232,7 +265,7 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
   }
 
   private sameAccount(a: AdminUserManagementDto, b: AdminUserManagementDto): boolean {
-    return a.id === b.id && a.displayName === b.displayName && a.email === b.email && a.username === b.username && a.isActive === b.isActive && a.updatedAtUtc === b.updatedAtUtc;
+    return a.version === b.version && a.id === b.id && a.displayName === b.displayName && a.email === b.email && a.username === b.username && a.isActive === b.isActive && a.updatedAtUtc === b.updatedAtUtc;
   }
 
   private sameForm(a: AdminUserUpsertRequest, b: AdminUserUpsertRequest): boolean {
