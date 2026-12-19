@@ -1,12 +1,13 @@
 <nav class="navbar navbar-expand-xl navbar-dark fixed-top custom-navbar"
     [class.scrolled]="isScrolled"
+    [attr.aria-label]="t('primaryNav')"
     [attr.dir]="languageService.language === 'ar' ? 'rtl' : 'ltr'"
     [class.nav-rtl]="languageService.language === 'ar'"
     [class.nav-ltr]="languageService.language === 'en'">
     <div class="container container-narrow nav-inner">
         <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/"
             (click)="navigateToSection($event, 'home', '/')">
-            <img [src]="logoUrl" width="34" height="34" [alt]="companyName" (error)="useFallbackLogo()">
+            <img [src]="logoUrl" width="34" height="34" alt="" aria-hidden="true" (error)="useFallbackLogo()">
             <strong>{{ companyName }}</strong>
         </a>
 
@@ -16,7 +17,7 @@
         </button>
 
         <div class="collapse navbar-collapse" id="navZy">
-            <ul class="navbar-nav main-nav gap-lg-2">
+            <ul class="navbar-nav main-nav">
                 @for (item of navItems; track item.id) {
                 <li class="nav-item">
                     <a [href]="'#' + item.id"
@@ -30,28 +31,31 @@
 
             <div class="navbar-actions">
                 <div class="header-tools">
-                    <button type="button" class="tool-btn" (click)="toggleLanguage()">
-                        <i class="bi bi-translate" aria-hidden="true"></i>
-                        {{ t('language') }}
+                    <button type="button" class="tool-btn" (click)="toggleLanguage()"
+                        [attr.aria-label]="t('switchLanguageAria')"
+                        [attr.title]="t('switchLanguageAria')">
+                        <i class="fa-solid fa-language" aria-hidden="true"></i>
+                        <span>{{ t('language') }}</span>
                     </button>
 
                     <button type="button" class="tool-btn icon-only" (click)="toggleTheme()"
-                        [attr.aria-label]="themeService.mode === 'dark' ? t('light') : t('dark')">
-                        <i class="bi" aria-hidden="true" [class.bi-sun-fill]="themeService.mode === 'dark'"
-                            [class.bi-moon-stars-fill]="themeService.mode === 'light'"></i>
+                        [attr.aria-label]="themeService.mode === 'dark' ? t('switchToLight') : t('switchToDark')"
+                        [attr.title]="themeService.mode === 'dark' ? t('switchToLight') : t('switchToDark')">
+                        <i class="fa-solid" aria-hidden="true" [class.fa-sun]="themeService.mode === 'dark'"
+                            [class.fa-moon]="themeService.mode === 'light'"></i>
                     </button>
                 </div>
 
                 <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-sm btn-whatsapp d-flex align-items-center gap-2">
-                    {{ t('orderNow') }}
-                    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                    class="btn btn-sm btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    <span>{{ t('orderNow') }}</span>
                 </a>
 
                 <a routerLink="/admin/login" routerLinkActive="active-admin"
-                    class="btn btn-sm btn-admin-login d-flex align-items-center gap-2" (click)="closeMenu()">
-                    {{ t('login') }}
-                    <i class="bi bi-person-lock" aria-hidden="true"></i>
+                    class="btn btn-sm btn-admin-login" (click)="closeMenu()">
+                    <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                    <span>{{ t('login') }}</span>
                 </a>
             </div>
         </div>

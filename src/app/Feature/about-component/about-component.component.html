@@ -1,20 +1,20 @@
-<div class="about-section py-5">
+<div class="about-section py-4 py-md-5" aria-labelledby="about-heading">
   <div class="container container-narrow px-3 px-sm-4">
-    <header class="text-center mb-5 gsap-reveal">
-      <h2 class="section-title about-main-title mb-2">{{ 'aboutTitle' | tr }}</h2>
-      <p class="lead lead-muted fst-italic">{{ companyPurpose }}</p>
-      <div class="d-flex justify-content-center align-items-center gap-2 lead-muted">
-        <i class="bi bi-geo-alt-fill text-success" aria-hidden="true"></i>
+    <header class="text-center mb-4 mb-md-5 gsap-reveal">
+      <h2 id="about-heading" class="section-title about-main-title mb-2">{{ 'aboutTitle' | tr }}</h2>
+      <p class="lead lead-muted fst-italic mb-2">{{ companyPurpose }}</p>
+      <div class="about-location lead-muted">
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
         <span>{{ address || ('address' | tr) }}</span>
       </div>
     </header>
 
-    <div class="row g-4 mb-5 align-items-center">
+    <div class="row g-3 g-md-4 mb-4 mb-md-5 align-items-stretch">
       <div class="col-12 col-lg-6 gsap-reveal">
         <div class="card card-custom-dark border-0 p-4 h-100">
-          <div class="company-card-head mb-4">
-            <img [src]="companyLogoUrl" [alt]="companyName" loading="lazy" (error)="useFallbackLogo($event)" />
-            <div>
+          <div class="company-card-head mb-3 mb-md-4">
+            <img [src]="companyLogoUrl" alt="" aria-hidden="true" loading="lazy" (error)="useFallbackLogo($event)" />
+            <div class="company-card-meta">
               <span>{{ 'aboutWhoTitle' | tr }}</span>
               <h3>{{ companyName }}</h3>
             </div>
@@ -24,13 +24,13 @@
       </div>
 
       <div class="col-12 col-lg-6 gsap-reveal">
-        <div class="row g-3">
+        <div class="row g-3 h-100">
           <div class="col-12 col-md-6">
             <div class="mission-vision-card vision-card h-100 p-4 rounded-3 text-center">
               <div class="icon-wrapper mx-auto mb-3">
-                <i class="bi bi-eye icon-main" aria-hidden="true"></i>
+                <i class="fa-solid fa-eye icon-alt" aria-hidden="true"></i>
               </div>
-              <h3 class="h5 fw-bold mb-3">{{ 'visionTitle' | tr }}</h3>
+              <h3 class="h5 fw-bold mb-2 mb-md-3">{{ 'visionTitle' | tr }}</h3>
               <p class="small mb-0">{{ 'visionText' | tr }}</p>
             </div>
           </div>
@@ -38,13 +38,13 @@
           <div class="col-12 col-md-6">
             <div class="mission-vision-card mission-card h-100 p-4 rounded-3 text-center">
               <div class="icon-wrapper mx-auto mb-3">
-                <i class="bi bi-bullseye icon-alt" aria-hidden="true"></i>
+                <i class="fa-solid fa-bullseye icon-main" aria-hidden="true"></i>
               </div>
-              <h3 class="h5 fw-bold mb-3">{{ 'missionTitle' | tr }}</h3>
-              <ul class="list-unstyled text-start small mb-0 message-list">
-                <li><i class="bi bi-check2 text-success me-1" aria-hidden="true"></i>{{ 'mission1' | tr }}</li>
-                <li><i class="bi bi-check2 text-success me-1" aria-hidden="true"></i>{{ 'mission2' | tr }}</li>
-                <li><i class="bi bi-check2 text-success me-1" aria-hidden="true"></i>{{ 'mission3' | tr }}</li>
+              <h3 class="h5 fw-bold mb-2 mb-md-3">{{ 'missionTitle' | tr }}</h3>
+              <ul class="list-unstyled small mb-0 message-list">
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ 'mission1' | tr }}</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ 'mission2' | tr }}</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ 'mission3' | tr }}</span></li>
               </ul>
             </div>
           </div>
@@ -52,58 +52,70 @@
       </div>
     </div>
 
-    <div class="row mb-5 gsap-reveal">
+    <div class="row mb-4 mb-md-5 gsap-reveal">
       <div class="col-12">
-        <div class="rounded-4 p-4 p-md-5 text-center position-relative overflow-hidden why-section">
-          <h2 class="section-title mb-4 mb-md-5 position-relative z-1">{{ 'whyTitle' | tr }}</h2>
-          <div class="row g-3 g-md-4 position-relative z-1">
+        <div class="rounded-4 p-3 p-sm-4 p-md-5 text-center position-relative overflow-hidden why-section">
+          <h2 class="section-title mb-3 mb-md-4 position-relative z-1">{{ 'whyTitle' | tr }}</h2>
+          <div class="row g-2 g-sm-3 g-md-4 position-relative z-1">
             <div class="col-6 col-md-4">
               <div class="feature-item">
-                <i class="bi bi-lightning-charge-fill text-warning fs-3 mb-2" aria-hidden="true"></i>
-                <h3 class="h6 fw-bold">{{ 'why1' | tr }}</h3>
+                <span class="why-icon-badge why-icon-badge--amber" aria-hidden="true">
+                  <i class="fa-solid fa-bolt"></i>
+                </span>
+                <h3 class="h6 fw-bold mb-0">{{ 'why1' | tr }}</h3>
               </div>
             </div>
             <div class="col-6 col-md-4">
               <div class="feature-item">
-                <i class="bi bi-journal-check text-primary fs-3 mb-2" aria-hidden="true"></i>
-                <h3 class="h6 fw-bold">{{ 'why2' | tr }}</h3>
+                <span class="why-icon-badge why-icon-badge--blue" aria-hidden="true">
+                  <i class="fa-solid fa-microscope"></i>
+                </span>
+                <h3 class="h6 fw-bold mb-0">{{ 'why2' | tr }}</h3>
               </div>
             </div>
             <div class="col-6 col-md-4">
               <div class="feature-item">
-                <i class="bi bi-flower1 text-success fs-3 mb-2" aria-hidden="true"></i>
-                <h3 class="h6 fw-bold">{{ 'why3' | tr }}</h3>
+                <span class="why-icon-badge why-icon-badge--green" aria-hidden="true">
+                  <i class="fa-solid fa-seedling"></i>
+                </span>
+                <h3 class="h6 fw-bold mb-0">{{ 'why3' | tr }}</h3>
               </div>
             </div>
             <div class="col-6 col-md-4">
               <div class="feature-item">
-                <i class="bi bi-grid-3x3-gap-fill text-info fs-3 mb-2" aria-hidden="true"></i>
-                <h3 class="h6 fw-bold">{{ 'why4' | tr }}</h3>
+                <span class="why-icon-badge why-icon-badge--teal" aria-hidden="true">
+                  <i class="fa-solid fa-wheat-awn"></i>
+                </span>
+                <h3 class="h6 fw-bold mb-0">{{ 'why4' | tr }}</h3>
               </div>
             </div>
             <div class="col-6 col-md-4">
               <div class="feature-item">
-                <i class="bi bi-headset text-danger fs-3 mb-2" aria-hidden="true"></i>
-                <h3 class="h6 fw-bold">{{ 'why5' | tr }}</h3>
+                <span class="why-icon-badge why-icon-badge--red" aria-hidden="true">
+                  <i class="fa-solid fa-headset"></i>
+                </span>
+                <h3 class="h6 fw-bold mb-0">{{ 'why5' | tr }}</h3>
               </div>
             </div>
             <div class="col-6 col-md-4">
               <div class="feature-item">
-                <i class="bi bi-shield-check text-success fs-3 mb-2" aria-hidden="true"></i>
-                <h3 class="h6 fw-bold">{{ 'why6' | tr }}</h3>
+                <span class="why-icon-badge why-icon-badge--emerald" aria-hidden="true">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </span>
+                <h3 class="h6 fw-bold mb-0">{{ 'why6' | tr }}</h3>
               </div>
             </div>
           </div>
-          <i class="bi bi-tree-fill position-absolute text-success opacity-10 why-watermark" aria-hidden="true"></i>
+          <i class="fa-solid fa-leaf position-absolute why-watermark" aria-hidden="true"></i>
         </div>
       </div>
     </div>
 
     <div class="brochures-section gsap-reveal" id="brochures">
       <div class="brochures-heading">
-        <div>
+        <div class="brochures-heading__copy">
           <span class="brochures-kicker">{{ 'productCatalogPdf' | tr }}</span>
-          <h2 class="section-title">{{ 'brochuresTitle' | tr }}</h2>
+          <h2 class="section-title mb-1">{{ 'brochuresTitle' | tr }}</h2>
           <p class="lead-muted mb-0">{{ 'brochuresSubtitle' | tr }}</p>
         </div>
         @if (products.length) {
@@ -123,7 +135,7 @@
 
       @if (!pdfsLoading && pdfsError) {
         <div class="brochure-empty" role="alert">
-          <i class="bi bi-wifi-off" aria-hidden="true"></i>
+          <i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>
           <p>{{ 'loadErrorText' | tr }}</p>
           <button type="button" class="btn btn-outline-success btn-sm" (click)="reloadPdfs()">{{ 'retry' | tr }}</button>
         </div>
@@ -131,7 +143,7 @@
 
       @if (!pdfsLoading && !pdfsError && products.length === 0) {
         <div class="brochure-empty">
-          <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
           <h3>{{ 'brochureEmptyTitle' | tr }}</h3>
           <p>{{ 'brochureEmptyText' | tr }}</p>
         </div>
@@ -146,23 +158,23 @@
                 <span class="brochure-media">
                   <img [src]="product.image" [alt]="product.name" loading="lazy">
                   <span class="pdf-corner">
-                    <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+                    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
                     {{ fileSizeLabel(product.sizeBytes) }}
                   </span>
                 </span>
                 <span class="brochure-body">
                   <span class="brochure-title-row">
                     <span class="brochure-title">{{ product.name }}</span>
-                    <i class="bi" [ngClass]="brochureArrowIcon" aria-hidden="true"></i>
+                    <i class="fa-solid" [ngClass]="brochureArrowIcon" aria-hidden="true"></i>
                   </span>
                   <span class="brochure-subtitle">{{ 'previewDownload' | tr }}</span>
                   <span class="brochure-actions">
                     <span>
-                      <i class="bi bi-eye" aria-hidden="true"></i>
+                      <i class="fa-solid fa-eye" aria-hidden="true"></i>
                       {{ 'viewCatalog' | tr }}
                     </span>
                     <span>
-                      <i class="bi bi-download" aria-hidden="true"></i>
+                      <i class="fa-solid fa-download" aria-hidden="true"></i>
                       {{ 'downloadPdf' | tr }}
                     </span>
                   </span>
@@ -191,7 +203,7 @@
             }
             @if (!currentPdfLoading && currentPdfError) {
               <div class="pdf-error-state" role="alert">
-                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
                 <h3>{{ 'brochurePreviewErrorTitle' | tr }}</h3>
                 <p>{{ 'brochurePreviewErrorText' | tr }}</p>
               </div>
@@ -203,8 +215,9 @@
           </div>
           <div class="modal-footer pdf-modal-footer zy-modal-footer">
             @if (currentPdfPath) {
-              <a [href]="currentPdfPath" download class="btn btn-success px-4 fw-bold">
-                <i class="bi bi-download me-2" aria-hidden="true"></i>{{ 'downloadPdf' | tr }}
+              <a [href]="currentPdfPath" download class="btn btn-success px-4 fw-bold d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                <span>{{ 'downloadPdf' | tr }}</span>
               </a>
             }
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ 'close' | tr }}</button>
@@ -219,25 +232,33 @@
         <div class="row g-3">
           <div class="col-6">
             <div class="usage-item h-100">
-              <i class="bi bi-flower2" aria-hidden="true"></i>
+              <span class="why-icon-badge why-icon-badge--amber" aria-hidden="true">
+                <i class="fa-solid fa-wheat-awn"></i>
+              </span>
               <span>{{ 'fieldCrops' | tr }}</span>
             </div>
           </div>
           <div class="col-6">
             <div class="usage-item h-100">
-              <i class="bi bi-basket" aria-hidden="true"></i>
+              <span class="why-icon-badge why-icon-badge--green" aria-hidden="true">
+                <i class="fa-solid fa-carrot"></i>
+              </span>
               <span>{{ 'vegetableCrops' | tr }}</span>
             </div>
           </div>
           <div class="col-6">
             <div class="usage-item h-100">
-              <i class="bi bi-tree-fill" aria-hidden="true"></i>
+              <span class="why-icon-badge why-icon-badge--red" aria-hidden="true">
+                <i class="fa-solid fa-apple-whole"></i>
+              </span>
               <span>{{ 'fruitCrops' | tr }}</span>
             </div>
           </div>
           <div class="col-6">
             <div class="usage-item h-100">
-              <i class="bi bi-droplet-half" aria-hidden="true"></i>
+              <span class="why-icon-badge why-icon-badge--teal" aria-hidden="true">
+                <i class="fa-solid fa-mortar-pestle"></i>
+              </span>
               <span>{{ 'medicinalPlants' | tr }}</span>
             </div>
           </div>
@@ -246,22 +267,22 @@
 
       <div class="col-12 col-lg-6 order-lg-1 gsap-reveal">
         <div class="quality-box p-4 rounded-4 h-100 position-relative overflow-hidden">
-          <h2 class="section-title mb-4">{{ 'qualityTitle' | tr }}</h2>
+          <h2 class="section-title mb-3 mb-md-4">{{ 'qualityTitle' | tr }}</h2>
           <ul class="list-unstyled quality-list mb-0">
-            <li class="mb-3 d-flex align-items-center">
-              <i class="bi bi-check-circle-fill text-success me-3 fs-5" aria-hidden="true"></i>
+            <li>
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
               <span>{{ 'quality1' | tr }}</span>
             </li>
-            <li class="mb-3 d-flex align-items-center">
-              <i class="bi bi-check-circle-fill text-success me-3 fs-5" aria-hidden="true"></i>
+            <li>
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
               <span>{{ 'quality2' | tr }}</span>
             </li>
-            <li class="mb-3 d-flex align-items-center">
-              <i class="bi bi-check-circle-fill text-success me-3 fs-5" aria-hidden="true"></i>
+            <li>
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
               <span>{{ 'quality3' | tr }}</span>
             </li>
-            <li class="mb-0 d-flex align-items-center">
-              <i class="bi bi-check-circle-fill text-success me-3 fs-5" aria-hidden="true"></i>
+            <li>
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
               <span>{{ 'quality4' | tr }}</span>
             </li>
           </ul>
@@ -274,27 +295,27 @@
       <div class="contact-strip__grid">
         <div class="contact-method contact-method--address">
           <span class="contact-method__icon">
-            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
           </span>
           <span class="contact-method__value">{{ address || ('address' | tr) }}</span>
         </div>
         <a class="contact-method" [href]="'tel:' + primaryPhone">
           <span class="contact-method__icon">
-            <i class="bi bi-telephone" aria-hidden="true"></i>
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
           </span>
           <span class="contact-method__value" dir="ltr">{{ primaryPhone }}</span>
         </a>
         @if (secondaryPhones) {
           <div class="contact-method">
             <span class="contact-method__icon">
-              <i class="bi bi-telephone-plus" aria-hidden="true"></i>
+              <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
             </span>
             <span class="contact-method__value" dir="ltr">{{ secondaryPhones }}</span>
           </div>
         }
         <a class="contact-method" [href]="'mailto:' + email">
           <span class="contact-method__icon">
-            <i class="bi bi-envelope" aria-hidden="true"></i>
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
           </span>
           <span class="contact-method__value" dir="ltr">{{ email }}</span>
         </a>

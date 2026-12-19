@@ -1,4 +1,10 @@
-<aside class="admin-sidebar" [class.is-open]="isOpen" [class.is-collapsed]="isCollapsed">
+<aside
+  id="admin-sidebar"
+  class="admin-sidebar"
+  [class.is-open]="isOpen"
+  [class.is-collapsed]="isCollapsed"
+  [attr.aria-hidden]="isDrawerMode && !isOpen ? 'true' : null"
+>
   <div class="sidebar-header">
     <a class="sidebar-brand" routerLink="/admin/overview" (click)="onNavItemClick()">
       <span class="brand-mark">
@@ -10,9 +16,13 @@
       </span>
     </a>
 
-    <button class="icon-btn close-sidebar" type="button" (click)="requestClose.emit()"
-      [attr.aria-label]="'adminCloseSidebar' | tr">
-      <i class="bi bi-x-lg"></i>
+    <button
+      class="icon-btn close-sidebar"
+      type="button"
+      (click)="requestClose.emit()"
+      [attr.aria-label]="'adminCloseSidebar' | tr"
+    >
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
     </button>
   </div>
 
@@ -21,11 +31,26 @@
       <section class="nav-group">
         <p class="nav-group-title">{{ group.labelKey | tr }}</p>
         @for (item of group.items; track trackItem($index, item)) {
-          <a class="nav-item" [routerLink]="item.route"
-            routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.exact ?? false }" (click)="onNavItemClick()"
-            [attr.title]="item.labelKey | tr">
-            <i class="bi nav-icon" [ngClass]="item.icon"></i>
+          @let badgeCount = getBadgeCount(item);
+          <a
+            class="nav-item"
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+            (click)="onNavItemClick()"
+            [attr.title]="item.labelKey | tr"
+          >
+            <i class="bi nav-icon" [ngClass]="item.icon" aria-hidden="true"></i>
             <span class="nav-label">{{ item.labelKey | tr }}</span>
+            @if (badgeCount > 0) {
+              <span
+                class="nav-badge"
+                [attr.aria-label]="badgeCount + ' ' + ('adminUnreadMessages' | tr)"
+              >
+                {{ formatBadgeCount(badgeCount) }}
+              </span>
+              <span class="nav-badge-dot" aria-hidden="true"></span>
+            }
           </a>
         }
       </section>
@@ -33,17 +58,22 @@
   </nav>
 
   <div class="sidebar-tools">
-    <button class="collapse-btn" type="button" (click)="requestToggleCollapse.emit()" [attr.aria-label]="
+    <button
+      class="collapse-btn"
+      type="button"
+      (click)="requestToggleCollapse.emit()"
+      [attr.aria-label]="
         (isCollapsed ? 'adminExpandSidebar' : 'adminCollapseSidebar') | tr
-      ">
-      <i class="bi" [class.bi-layout-sidebar-inset]="!isCollapsed"
-      [class.bi-layout-sidebar-inset-reverse]="isCollapsed"></i>
+      "
+      [attr.aria-expanded]="!isCollapsed"
+    >
+      <i
+        class="bi"
+        [class.bi-layout-sidebar-inset]="!isCollapsed"
+        [class.bi-layout-sidebar-inset-reverse]="isCollapsed"
+        aria-hidden="true"
+      ></i>
       <span>{{ isCollapsed ? ('adminExpandSidebar' | tr) : ('adminCollapseSidebar' | tr) }}</span>
-    </button>
-
-    <button class="logout-btn" type="button" (click)="logout()">
-      <i class="bi bi-box-arrow-right"></i>
-      <span>{{ 'adminLogout' | tr }}</span>
     </button>
   </div>
 </aside>

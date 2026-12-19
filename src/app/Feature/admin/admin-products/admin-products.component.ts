@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AdminListControlsComponent } from '../shared/admin-list-controls/admin-list-controls.component';
 import { CommonModule } from '@angular/common';
@@ -39,6 +39,7 @@ export class AdminProductsComponent implements OnInit, OnDestroy {
 
   products: Product[] = [];
   categories: Category[] = [];
+  selectedCategoryId = '';
   operationError = '';
   operationSuccess = '';
   showModal = false;
@@ -81,6 +82,25 @@ export class AdminProductsComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void { this.listRequest?.unsubscribe(); }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.showModal) {
+      this.closeModal();
+    }
+  }
+
+  get displayedProducts(): Product[] {
+    if (!this.selectedCategoryId) {
+      return this.products;
+    }
+    return this.products.filter((p) => String(p.categoryId ?? '') === this.selectedCategoryId);
+  }
+
+  getCategoryName(categoryId?: string | null): string {
+    if (!categoryId) return '';
+    return this.categories.find((c) => String(c.id) === String(categoryId))?.name ?? '';
+  }
 
   applySearch(value: string): void { this.search = value; this.page = 1; this.loadProducts(); }
 
@@ -222,11 +242,9 @@ export class AdminProductsComponent implements OnInit, OnDestroy {
           next: () => {
             this.loadProducts();
             this.closeModal();
-            this.operationSuccess = this.t('adminSaved');
           },
           error: (err) => {
             logError('Error updating product', err);
-            this.operationError = this.t('adminProductUpdateError');
           },
         });
     } else {
@@ -234,11 +252,9 @@ export class AdminProductsComponent implements OnInit, OnDestroy {
         next: () => {
           this.loadProducts();
           this.closeModal();
-          this.operationSuccess = this.t('adminSaved');
         },
         error: (err) => {
           logError('Error creating product', err);
-          this.operationError = this.t('adminProductCreateError');
         },
       });
     }
@@ -255,11 +271,9 @@ export class AdminProductsComponent implements OnInit, OnDestroy {
       this.productService.deleteProduct(product.id).subscribe({
         next: () => {
           this.loadProducts();
-            this.operationSuccess = this.t('adminDeleted');
         },
         error: (err) => {
           logError('Error deleting product', err);
-          this.operationError = this.t('adminProductDeleteError');
         },
       });
     }

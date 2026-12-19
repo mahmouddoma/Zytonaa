@@ -1,111 +1,129 @@
 <div class="audit-container container-fluid px-0">
-  <div class="header-row d-flex flex-column flex-lg-row align-items-stretch align-items-lg-start justify-content-between gap-3 mb-4">
-    <div>
-      <h2 class="page-title">{{ 'adminAuditLogs' | tr }}</h2>
+  <h2 class="visually-hidden">{{ 'adminAuditLogs' | tr }}</h2>
+
+  <header class="toolbar-card">
+    <div class="title-wrap">
+      <span class="head-icon" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
       <p class="page-subtitle">{{ 'adminAuditSubtitle' | tr }}</p>
     </div>
 
-    <div class="toolbar">
-      <input
-        type="text"
-        [(ngModel)]="actionFilter"
-        [placeholder]="'adminAuditSearchAction' | tr"
-        (keyup.enter)="applyFilter()"
-        />
-        <input
-          type="text"
-          [(ngModel)]="entityFilter"
-          [placeholder]="'adminAuditSearchModule' | tr"
-          (keyup.enter)="applyFilter()"
-          />
-          <button type="button" class="secondary-btn" (click)="applyFilter()">{{ 'filter' | tr }}</button>
-          <button type="button" class="secondary-btn" (click)="clearFilters()">{{ 'clear' | tr }}</button>
-          <button type="button" class="secondary-btn" (click)="loadLogs()">{{ 'refresh' | tr }}</button>
-        </div>
+    <div class="filter-bar">
+      <div class="input-wrap">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="text" [(ngModel)]="actionFilter" [placeholder]="'adminAuditSearchAction' | tr" (keyup.enter)="applyFilter()" />
       </div>
-
-      @if (errorMessage) {
-        <div class="alert error">{{ errorMessage }}</div>
-      }
-
-      <div class="audit-panel">
-        @if (isLoading) {
-          <div class="loading">{{ 'loading' | tr }}</div>
-        }
-
-        @if (!isLoading && logs.length) {
-          <div class="table-responsive table-shell">
-            <table class="audit-table table table-hover align-middle mb-0">
-              <thead>
-                <tr>
-                  <th>{{ 'date' | tr }}</th>
-                  <th>{{ 'adminAuditEvent' | tr }}</th>
-                  <th>{{ 'adminAuditModule' | tr }}</th>
-                  <th>{{ 'adminAuditResult' | tr }}</th>
-                  <th>{{ 'adminIp' | tr }}</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (log of logs; track log) {
-                  <tr>
-                    <td class="date-cell">{{ log.log.createdAtUtc | date : "medium" }}</td>
-                    <td class="event-cell">
-                      <strong>{{ log.title }}</strong>
-                      <span>{{ log.description }}</span>
-                    </td>
-                    <td><span class="module-pill">{{ log.module }}</span></td>
-                    <td>
-                      <span class="result-badge" [ngClass]="log.resultClass">
-                        {{ log.result }}
-                      </span>
-                    </td>
-                    <td>{{ log.ipAddress }}</td>
-                    <td>
-                      <button type="button" class="view-btn" (click)="openLog(log)">{{ 'view' | tr }}</button>
-                    </td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        }
-
-        @if (!isLoading && !logs.length) {
-          <div class="empty-state">
-            {{ 'adminNoAuditLogs' | tr }}
-          </div>
-        }
+      <div class="input-wrap">
+        <i class="bi bi-layers" aria-hidden="true"></i>
+        <input type="text" [(ngModel)]="entityFilter" [placeholder]="'adminAuditSearchModule' | tr" (keyup.enter)="applyFilter()" />
       </div>
-
-      @if (totalCount > pageSize) {
-        <div class="pagination">
-          <button type="button" (click)="goToPage(page - 1)" [disabled]="page === 1">{{ 'previous' | tr }}</button>
-          <span>{{ 'page' | tr }} {{ page }} {{ 'of' | tr }} {{ totalPages }}</span>
-          <button type="button" (click)="goToPage(page + 1)" [disabled]="page === totalPages">{{ 'next' | tr }}</button>
-        </div>
-      }
-
-      @if (selectedLog) {
-        <div class="modal-overlay" (click)="closeLog()">
-          <article class="audit-modal" (click)="$event.stopPropagation()">
-            <header class="modal-header">
-              <div>
-                <h3>{{ selectedLog.title }}</h3>
-                <span>{{ selectedLog.log.createdAtUtc | date : "medium" }}</span>
-                <p>{{ selectedLog.description }}</p>
-              </div>
-              <button type="button" class="icon-btn" (click)="closeLog()" [attr.aria-label]="'closeAria' | tr">x</button>
-            </header>
-            <dl class="audit-meta">
-              @for (item of selectedLog.details; track item) {
-                <div>
-                  <dt>{{ item.label }}</dt>
-                  <dd>{{ item.value }}</dd>
-                </div>
-              }
-            </dl>
-          </article>
-        </div>
-      }
+      <div class="filter-actions">
+        <button type="button" class="filter-btn" (click)="applyFilter()">{{ 'filter' | tr }}</button>
+        <button type="button" class="secondary-btn" (click)="clearFilters()">{{ 'clear' | tr }}</button>
+        <button type="button" class="secondary-btn" (click)="loadLogs()" [disabled]="isLoading" [attr.aria-label]="'refresh' | tr">
+          <i class="bi bi-arrow-clockwise" [class.is-spin]="isLoading" aria-hidden="true"></i>
+          <span>{{ 'refresh' | tr }}</span>
+        </button>
+      </div>
     </div>
+  </header>
+
+  <div class="audit-panel">
+    @if (isLoading) {
+      <div class="loading" role="status"><span class="spinner" aria-hidden="true"></span><span>{{ 'loading' | tr }}</span></div>
+    }
+
+    @if (!isLoading && logs.length) {
+      <div class="desktop-table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>{{ 'date' | tr }}</th>
+              <th>{{ 'adminAuditEvent' | tr }}</th>
+              <th>{{ 'adminAuditModule' | tr }}</th>
+              <th>{{ 'adminAuditResult' | tr }}</th>
+              <th>{{ 'adminIp' | tr }}</th>
+              <th>{{ 'actions' | tr }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (log of logs; track log.log.id || $index) {
+              <tr>
+                <td class="date-cell">{{ log.log.createdAtUtc | date : 'medium' }}</td>
+                <td class="event-cell">
+                  <strong>{{ log.title }}</strong>
+                  <span>{{ log.description }}</span>
+                </td>
+                <td><span class="module-pill">{{ log.module }}</span></td>
+                <td><span class="result-badge" [ngClass]="log.resultClass">{{ log.result }}</span></td>
+                <td class="ip-cell">{{ log.ipAddress }}</td>
+                <td>
+                  <button type="button" class="view-btn" (click)="openLog(log)">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                    <span>{{ 'view' | tr }}</span>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="mobile-log-list">
+        @for (log of logs; track log.log.id || $index) {
+          <li class="mobile-log-row">
+            <div class="mobile-log-top">
+              <strong>{{ log.title }}</strong>
+              <span class="result-badge" [ngClass]="log.resultClass">{{ log.result }}</span>
+            </div>
+            <p class="mobile-log-desc">{{ log.description }}</p>
+            <div class="mobile-log-foot">
+              <span class="module-pill">{{ log.module }}</span>
+              <span class="date-cell">{{ log.log.createdAtUtc | date : 'short' }}</span>
+              <button type="button" class="view-btn" (click)="openLog(log)">
+                <i class="bi bi-eye" aria-hidden="true"></i>
+                <span>{{ 'view' | tr }}</span>
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (!isLoading && !logs.length) {
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
+        <p>{{ 'adminNoAuditLogs' | tr }}</p>
+      </div>
+    }
+  </div>
+
+  @if (totalCount > pageSize) {
+    <nav class="pagination">
+      <button type="button" class="secondary-btn" (click)="goToPage(page - 1)" [disabled]="page === 1">{{ 'previous' | tr }}</button>
+      <span>{{ 'page' | tr }} {{ page }} {{ 'of' | tr }} {{ totalPages }}</span>
+      <button type="button" class="secondary-btn" (click)="goToPage(page + 1)" [disabled]="page === totalPages">{{ 'next' | tr }}</button>
+    </nav>
+  }
+
+  @if (selectedLog) {
+    <div class="modal-overlay" (click)="closeLog()">
+      <article class="audit-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+        <header class="modal-header">
+          <div>
+            <h3>{{ selectedLog.title }}</h3>
+            <span class="date-cell">{{ selectedLog.log.createdAtUtc | date : 'medium' }}</span>
+            <p>{{ selectedLog.description }}</p>
+          </div>
+          <button type="button" class="icon-btn" (click)="closeLog()" [attr.aria-label]="'closeAria' | tr">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </header>
+        <dl class="audit-meta">
+          @for (item of selectedLog.details; track item.label) {
+            <div><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
+          }
+        </dl>
+      </article>
+    </div>
+  }
+</div>

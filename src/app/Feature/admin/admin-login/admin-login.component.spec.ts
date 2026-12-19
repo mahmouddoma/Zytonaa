@@ -52,6 +52,21 @@ describe('AdminLoginComponent', () => {
     expect(component.errorMessage).toContain(component.languageService.language === 'ar' ? 'الاتصال' : 'server');
   });
 
+  it('recovers a password without creating an authenticated session', () => {
+    const http = TestBed.inject(HttpTestingController);
+    component.startRecovery(); component.recoveryEmail = 'primary@example.invalid'; component.submitRecovery();
+    http.expectOne(`${environment.apiUrl}/auth/request-password-recovery`).flush(null);
+    expect(component.recoveryMode).toBe('verify');
+    component.recoveryCode = '123456'; component.newPassword = 'new-password-123'; component.confirmPassword = 'new-password-123';
+    component.submitRecovery();
+    const request = http.expectOne(`${environment.apiUrl}/auth/recover-password`);
+    expect(request.request.body).toEqual({ email: 'primary@example.invalid', code: '123456', newPassword: 'new-password-123' });
+    request.flush(null, { status: 204, statusText: 'No Content' });
+    expect(component.recoveryMode).toBe('none');
+    expect(component.newPassword).toBe('');
+    expect(localStorage.getItem('auth_token')).toBeNull();
+  });
+
   it('requires changing the temporary password before completing login', async () => {
     const http = TestBed.inject(HttpTestingController);
     component.username = 'admin';

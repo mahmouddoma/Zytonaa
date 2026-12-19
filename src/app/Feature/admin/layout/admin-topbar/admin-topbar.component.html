@@ -3,10 +3,12 @@
     <button
       class="icon-btn menu-btn"
       type="button"
+      aria-controls="admin-sidebar"
+      [attr.aria-expanded]="isDrawerMode ? isSidebarOpen : null"
+      [attr.aria-label]="(isSidebarOpen && isDrawerMode ? 'adminCloseSidebar' : 'adminOpenMenu') | tr"
       (click)="menuClick.emit()"
-      [attr.aria-label]="'adminOpenMenu' | tr"
     >
-      <i class="bi bi-list"></i>
+      <i class="bi bi-list" aria-hidden="true"></i>
     </button>
 
     <div class="title-copy">
@@ -16,49 +18,138 @@
   </div>
 
   <div class="topbar-actions">
-    <button
-      class="action-btn"
-      type="button"
-      (click)="viewSite()"
-      [attr.title]="'adminViewSite' | tr"
+    <a
+      class="action-btn desktop-only"
+      [href]="siteUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      [attr.title]="'adminViewSiteNewTab' | tr"
+      [attr.aria-label]="'adminViewSiteNewTab' | tr"
     >
-      <i class="bi bi-box-arrow-up-left"></i>
+      <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
       <span>{{ 'adminViewSite' | tr }}</span>
-    </button>
+    </a>
 
     <button
-      class="icon-btn"
+      class="icon-btn desktop-only"
       type="button"
       (click)="toggleTheme()"
-      [attr.title]="(themeService.mode === 'dark' ? 'light' : 'dark') | tr"
+      [attr.title]="(themeService.mode === 'dark' ? 'adminLightMode' : 'adminDarkMode') | tr"
+      [attr.aria-label]="(themeService.mode === 'dark' ? 'adminLightMode' : 'adminDarkMode') | tr"
     >
       <i
         class="bi"
         [class.bi-sun]="themeService.mode === 'dark'"
         [class.bi-moon-stars]="themeService.mode === 'light'"
+        aria-hidden="true"
       ></i>
     </button>
 
     <button
-      class="icon-btn"
+      class="icon-btn desktop-only"
       type="button"
       (click)="toggleLanguage()"
-      [attr.title]="'language' | tr"
+      [attr.title]="'adminSwitchLanguage' | tr"
+      [attr.aria-label]="'adminSwitchLanguage' | tr"
     >
-      <i class="bi bi-translate"></i>
+      <i class="bi bi-translate" aria-hidden="true"></i>
     </button>
 
-    <button
-      class="user-btn"
-      type="button"
-      (click)="logout()"
-      [attr.title]="'adminLogout' | tr"
-    >
-      <span class="user-copy">
-        <strong>{{ currentUser?.displayName || 'Admin' }}</strong>
-        <small>{{ currentUser?.email }}</small>
-      </span>
-      <i class="bi bi-box-arrow-right"></i>
-    </button>
+    <div class="account-menu-wrapper" #accountMenuContainer>
+      <button
+        #accountTrigger
+        class="user-btn"
+        type="button"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="isUserMenuOpen"
+        aria-controls="admin-account-menu"
+        [attr.aria-label]="'adminAccountMenu' | tr"
+        (click)="toggleUserMenu()"
+      >
+        <span class="user-avatar" aria-hidden="true">{{ userInitials }}</span>
+        <span class="user-copy">
+          <strong>{{ currentUser?.displayName || 'Admin' }}</strong>
+          <small>{{ currentUser?.roleName || currentUser?.email }}</small>
+        </span>
+        <i
+          class="bi bi-chevron-down user-chevron"
+          [class.is-open]="isUserMenuOpen"
+          aria-hidden="true"
+        ></i>
+      </button>
+
+      @if (isUserMenuOpen) {
+        <div
+          id="admin-account-menu"
+          class="account-dropdown"
+          role="menu"
+          [attr.aria-label]="'adminAccountMenu' | tr"
+        >
+          <div class="account-header">
+            <span class="account-avatar-lg" aria-hidden="true">{{ userInitials }}</span>
+            <div class="account-meta">
+              <strong>{{ currentUser?.displayName || 'Admin' }}</strong>
+              @if (currentUser?.email) {
+                <small class="account-email">{{ currentUser?.email }}</small>
+              }
+              @if (currentUser?.roleName) {
+                <span class="account-role">{{ currentUser?.roleName }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="dropdown-divider" role="separator"></div>
+
+          <a
+            class="dropdown-item"
+            role="menuitem"
+            [href]="siteUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            (click)="closeUserMenu()"
+          >
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+            <span>{{ 'adminViewSiteNewTab' | tr }}</span>
+          </a>
+
+          <button
+            class="dropdown-item"
+            role="menuitem"
+            type="button"
+            (click)="toggleTheme()"
+          >
+            <i
+              class="bi"
+              [class.bi-sun]="themeService.mode === 'dark'"
+              [class.bi-moon-stars]="themeService.mode === 'light'"
+              aria-hidden="true"
+            ></i>
+            <span>{{ (themeService.mode === 'dark' ? 'adminLightMode' : 'adminDarkMode') | tr }}</span>
+          </button>
+
+          <button
+            class="dropdown-item"
+            role="menuitem"
+            type="button"
+            (click)="toggleLanguage()"
+          >
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span>{{ 'adminSwitchLanguage' | tr }}</span>
+          </button>
+
+          <div class="dropdown-divider" role="separator"></div>
+
+          <button
+            class="dropdown-item dropdown-item-danger"
+            role="menuitem"
+            type="button"
+            (click)="logout()"
+          >
+            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+            <span>{{ 'adminLogout' | tr }}</span>
+          </button>
+        </div>
+      }
+    </div>
   </div>
 </header>

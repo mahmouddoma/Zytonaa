@@ -1,17 +1,23 @@
-<section class="hero hero-split">
+<section class="hero hero-split" aria-labelledby="hero-heading">
   <div class="hero-half hero-half-text">
     <div class="hero-content text-white">
       <span class="badge badge-accent mb-3 hero-in" style="--d: 0ms">{{ 'homeBadge' | tr }}</span>
-      <h1 class="fw-bold mb-3 mb-md-4 hero-title hero-in" style="--d: 120ms">{{ 'homeHeroTitle' | tr }}</h1>
+      <h1 id="hero-heading" class="fw-bold mb-3 mb-md-4 hero-title hero-in" style="--d: 120ms">{{ 'homeHeroTitle' | tr }}</h1>
       <p class="lead mb-4 hero-subtitle hero-in" style="--d: 240ms">{{ 'homeHeroSubtitle' | tr }}</p>
       <div class="d-flex flex-column flex-sm-row gap-3 hero-actions hero-in" style="--d: 360ms">
-        <a href="#products" (click)="navigateToSection($event, 'products')" class="btn btn-brand btn-lg px-4 py-3"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{{ 'browseProducts' | tr }}</a>
-        <a href="#contact" (click)="navigateToSection($event, 'contact')" class="btn btn-hero-secondary btn-lg px-4 py-3"><i class="bi bi-chat-dots me-2" aria-hidden="true"></i>{{ 'contact' | tr }}</a>
+        <a href="#products" (click)="navigateToSection($event, 'products')" class="btn btn-brand btn-lg px-4 py-3">
+          <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+          <span>{{ 'browseProducts' | tr }}</span>
+        </a>
+        <a href="#contact" (click)="navigateToSection($event, 'contact')" class="btn btn-hero-secondary btn-lg px-4 py-3">
+          <i class="fa-solid fa-comments" aria-hidden="true"></i>
+          <span>{{ 'heroContactCta' | tr }}</span>
+        </a>
       </div>
       <ul class="trust-row hero-in" style="--d: 520ms">
-        <li><i class="bi bi-patch-check-fill" aria-hidden="true"></i>{{ 'certifiedProducts' | tr }}</li>
-        <li><i class="bi bi-truck" aria-hidden="true"></i>{{ 'fastSupply' | tr }}</li>
-        <li><i class="bi bi-tag-fill" aria-hidden="true"></i>{{ 'competitivePrices' | tr }}</li>
+        <li><i class="fa-solid fa-certificate" aria-hidden="true"></i><span>{{ 'certifiedProducts' | tr }}</span></li>
+        <li><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>{{ 'fastSupply' | tr }}</span></li>
+        <li><i class="fa-solid fa-tags" aria-hidden="true"></i><span>{{ 'competitivePrices' | tr }}</span></li>
       </ul>
     </div>
   </div>
@@ -26,20 +32,23 @@
     </div>
   </div>
 </section>
-<div class="container container-narrow px-3 px-sm-4">    <section class="categories-section my-5" appReveal>
+<div class="container container-narrow px-3 px-sm-4">
+<section class="categories-section" aria-labelledby="categories-intro-heading" appReveal>
   <div class="row g-4 align-items-center">
-    <div class="col-12 col-lg-5 order-lg-last text-center text-lg-start gsap-reveal">
-      <h2 class="section-title mb-4">{{ 'homeIntroTitle' | tr }}</h2>
-      <p class="lead-muted mb-4">{{ 'homeIntroP1' | tr }}</p>
-      <p class="lead-muted">{{ 'homeIntroP2' | tr }}</p>
+    <div class="col-12 col-lg-5 order-lg-last categories-copy gsap-reveal">
+      <h2 id="categories-intro-heading" class="section-title categories-title mb-3">{{ 'homeIntroTitle' | tr }}</h2>
+      <p class="lead-muted categories-lead mb-3">{{ 'homeIntroP1' | tr }}</p>
+      <p class="lead-muted categories-lead mb-0">{{ 'homeIntroP2' | tr }}</p>
     </div>
 
     <div class="col-12 col-lg-7 order-lg-first gsap-reveal">
       @if (categoriesError) {
         <div class="bento-error" role="alert">
-          <p class="mb-2">{{ 'loadErrorText' | tr }}</p>
-          <button type="button" class="btn btn-sm btn-outline-success" (click)="reloadCategories()">
-            {{ 'retry' | tr }}
+          <i class="fa-solid fa-circle-exclamation mb-2 d-block fs-4" aria-hidden="true"></i>
+          <p class="mb-3">{{ 'loadErrorText' | tr }}</p>
+          <button type="button" class="btn btn-sm btn-outline-success bento-retry-btn" (click)="reloadCategories()">
+            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+            <span>{{ 'retry' | tr }}</span>
           </button>
         </div>
       }
@@ -81,10 +90,11 @@
                 <img [src]="$safeNavigationMigration(selectedCategory?.img)" [alt]="$safeNavigationMigration(selectedCategory?.name)">
               </div>
             }
-            <h4 class="text-success fw-bold mb-3">{{ selectedCategory?.name }}</h4>
+            <h4 class="category-modal-title fw-bold mb-3">{{ selectedCategory?.name }}</h4>
             <a href="#products" data-bs-dismiss="modal" (click)="navigateToSection($event, 'products')"
-              class="btn btn-brand w-100">
-              <i class="bi bi-box-seam me-2" aria-hidden="true"></i>{{ 'browseProducts' | tr }}
+              class="btn btn-brand w-100 d-inline-flex align-items-center justify-content-center gap-2">
+              <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+              <span>{{ 'browseProducts' | tr }}</span>
             </a>
           </div>
         }
@@ -93,85 +103,98 @@
   </div>
 </div>
 
-<section class="my-5 services-section" appReveal>
-  <h2 class="section-title text-center gsap-reveal">{{ 'servicesTitle' | tr }}</h2>
-  <p class="lead-muted mb-5 section-subtitle text-center mx-auto gsap-reveal">
+<section class="my-5 services-section" aria-labelledby="services-heading" appReveal>
+  <h2 id="services-heading" class="section-title text-center gsap-reveal">{{ 'servicesTitle' | tr }}</h2>
+  <p class="lead-muted mb-4 mb-md-5 section-subtitle text-center mx-auto gsap-reveal">
     {{ 'servicesSubtitle' | tr }}
   </p>
 
-  <div class="row g-4 services-grid">
+  <div class="row g-3 g-md-4 services-grid">
     <div class="col-12 col-md-6 service-item gsap-reveal">
       <article class="service-card" role="button" tabindex="0" [class.open]="openService === 0" [attr.aria-expanded]="openService === 0" (click)="toggleService(0)" (keydown.enter)="toggleService(0)" (keydown.space)="toggleService(0); $event.preventDefault()">
-        <div class="service-icon"><i class="bi bi-boxes" aria-hidden="true"></i></div>
+        <div class="service-icon"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></div>
         <div class="service-content">
           <h3 class="service-title">{{ 'service1Title' | tr }}</h3>
           <p class="service-desc">{{ 'service1Desc' | tr }}</p>
-          <span class="service-toggle" aria-hidden="true"><i class="bi bi-chevron-down"></i></span><div class="service-more"><ul class="service-features">
-          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ 'certifiedProducts' | tr }}</li>
-          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ 'fastSupply' | tr }}</li>
-          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ 'competitivePrices' | tr }}</li>
-        </ul></div>
-      </div>
-    </article>
-  </div>
-
-  <div class="col-12 col-md-6 service-item gsap-reveal">
-    <article class="service-card" role="button" tabindex="0" [class.open]="openService === 1" [attr.aria-expanded]="openService === 1" (click)="toggleService(1)" (keydown.enter)="toggleService(1)" (keydown.space)="toggleService(1); $event.preventDefault()">
-      <div class="service-icon"><i class="bi bi-clipboard-data" aria-hidden="true"></i></div>
-      <div class="service-content">
-        <h3 class="service-title">{{ 'service2Title' | tr }}</h3>
-        <p class="service-desc">{{ 'service2Desc' | tr }}</p>
-        <span class="service-toggle" aria-hidden="true"><i class="bi bi-chevron-down"></i></span><div class="service-more"><ul class="service-features">
-        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ 'soilAnalysis' | tr }}</li>
-        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ 'customPrograms' | tr }}</li>
-        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ 'regularFollowup' | tr }}</li>
-      </ul></div>
+          <span class="service-toggle" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+          <div class="service-more">
+            <ul class="service-features">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ 'certifiedProducts' | tr }}</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ 'fastSupply' | tr }}</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ 'competitivePrices' | tr }}</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
     </div>
-  </article>
-</div>
 
-<div class="col-12 col-md-6 service-item gsap-reveal">
-  <article class="service-card" role="button" tabindex="0" [class.open]="openService === 2" [attr.aria-expanded]="openService === 2" (click)="toggleService(2)" (keydown.enter)="toggleService(2)" (keydown.space)="toggleService(2); $event.preventDefault()">
-    <div class="service-icon"><i class="bi bi-headset" aria-hidden="true"></i></div>
-    <div class="service-content">
-      <h3 class="service-title">{{ 'service3Title' | tr }}</h3>
-      <p class="service-desc">{{ 'service3Desc' | tr }}</p>
-      <span class="service-toggle" aria-hidden="true"><i class="bi bi-chevron-down"></i></span><div class="service-more"><ul class="service-features">
-      <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ 'freeConsulting' | tr }}</li>
-      <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ 'fieldVisits' | tr }}</li>
-      <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ 'support247' | tr }}</li>
-    </ul></div>
-  </div>
-</article>
-</div>
+    <div class="col-12 col-md-6 service-item gsap-reveal">
+      <article class="service-card" role="button" tabindex="0" [class.open]="openService === 1" [attr.aria-expanded]="openService === 1" (click)="toggleService(1)" (keydown.enter)="toggleService(1)" (keydown.space)="toggleService(1); $event.preventDefault()">
+        <div class="service-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div>
+        <div class="service-content">
+          <h3 class="service-title">{{ 'service2Title' | tr }}</h3>
+          <p class="service-desc">{{ 'service2Desc' | tr }}</p>
+          <span class="service-toggle" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+          <div class="service-more">
+            <ul class="service-features">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ 'soilAnalysis' | tr }}</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ 'customPrograms' | tr }}</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ 'regularFollowup' | tr }}</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
 
-<div class="col-12 col-md-6 service-item gsap-reveal">
-  <article class="service-card" role="button" tabindex="0" [class.open]="openService === 3" [attr.aria-expanded]="openService === 3" (click)="toggleService(3)" (keydown.enter)="toggleService(3)" (keydown.space)="toggleService(3); $event.preventDefault()">
-    <div class="service-icon"><i class="bi bi-globe2" aria-hidden="true"></i></div>
-    <div class="service-content">
-      <h3 class="service-title">{{ 'service4Title' | tr }}</h3>
-      <p class="service-desc">{{ 'service4Desc' | tr }}</p>
-      <span class="service-toggle" aria-hidden="true"><i class="bi bi-chevron-down"></i></span><div class="service-more"><ul class="service-features">
-      <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ 'ecoSolutions' | tr }}</li>
-      <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ 'sustainableResources' | tr }}</li>
-      <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ 'organicCertificates' | tr }}</li>
-    </ul></div>
+    <div class="col-12 col-md-6 service-item gsap-reveal">
+      <article class="service-card" role="button" tabindex="0" [class.open]="openService === 2" [attr.aria-expanded]="openService === 2" (click)="toggleService(2)" (keydown.enter)="toggleService(2)" (keydown.space)="toggleService(2); $event.preventDefault()">
+        <div class="service-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
+        <div class="service-content">
+          <h3 class="service-title">{{ 'service3Title' | tr }}</h3>
+          <p class="service-desc">{{ 'service3Desc' | tr }}</p>
+          <span class="service-toggle" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+          <div class="service-more">
+            <ul class="service-features">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ 'freeConsulting' | tr }}</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ 'fieldVisits' | tr }}</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ 'support247' | tr }}</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-12 col-md-6 service-item gsap-reveal">
+      <article class="service-card" role="button" tabindex="0" [class.open]="openService === 3" [attr.aria-expanded]="openService === 3" (click)="toggleService(3)" (keydown.enter)="toggleService(3)" (keydown.space)="toggleService(3); $event.preventDefault()">
+        <div class="service-icon"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i></div>
+        <div class="service-content">
+          <h3 class="service-title">{{ 'service4Title' | tr }}</h3>
+          <p class="service-desc">{{ 'service4Desc' | tr }}</p>
+          <span class="service-toggle" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+          <div class="service-more">
+            <ul class="service-features">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ 'ecoSolutions' | tr }}</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ 'sustainableResources' | tr }}</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{{ 'organicCertificates' | tr }}</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
-</article>
-</div>
-</div>
 </section>
 
-<section class="my-5 py-4 cta-section" appReveal>
-  <div class="row g-4 cta-grid">
+<section class="my-4 my-md-5 cta-section" [attr.aria-label]="'ctaSectionAria' | tr" appReveal>
+  <div class="row g-3 g-md-4 cta-grid">
     <div class="col-12 col-md-6 gsap-reveal">
       <div class="cta-card sales-card">
         <div class="cta-content">
-          <div class="icon-wrapper mb-3"><i class="bi bi-bag-check-fill" aria-hidden="true"></i></div>
+          <div class="icon-wrapper"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></div>
           <h3 class="cta-title">{{ 'ctaSalesTitle' | tr }}</h3>
           <p class="cta-desc">{{ 'ctaSalesDesc' | tr }}</p>
           <a href="#products" (click)="navigateToSection($event, 'products')" class="btn btn-primary cta-btn">
-            {{ 'browseProducts' | tr }} <i class="bi ms-2" [ngClass]="directionalArrowIcon" aria-hidden="true"></i>
+            <span>{{ 'browseProducts' | tr }}</span>
+            <i class="fa-solid" [ngClass]="directionalArrowIcon" aria-hidden="true"></i>
           </a>
         </div>
       </div>
@@ -180,11 +203,12 @@
     <div class="col-12 col-md-6 gsap-reveal">
       <div class="cta-card support-card">
         <div class="cta-content">
-          <div class="icon-wrapper mb-3"><i class="bi bi-headset" aria-hidden="true"></i></div>
+          <div class="icon-wrapper"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
           <h3 class="cta-title">{{ 'ctaSupportTitle' | tr }}</h3>
           <p class="cta-desc">{{ 'ctaSupportDesc' | tr }}</p>
           <a href="#contact" (click)="navigateToSection($event, 'contact')" class="btn cta-btn glass-btn">
-            {{ 'contact' | tr }} <i class="bi bi-whatsapp ms-2" aria-hidden="true"></i>
+            <i class="fa-solid fa-comments" aria-hidden="true"></i>
+            <span>{{ 'heroContactCta' | tr }}</span>
           </a>
         </div>
       </div>

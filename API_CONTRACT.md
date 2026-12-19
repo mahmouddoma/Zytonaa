@@ -4,18 +4,22 @@ Reviewed against local source on 2026-12-10. Local base: `http://localhost:5002/
 
 ## Authentication
 
-Only username/password login is supported. OTP request/verification routes return 404.
+Login uses username/password. OTP is only used to recover the primary administrator's password; the legacy OTP login routes remain unavailable. The primary account is identified by `Admin:InitialEmail` and must be configured and active.
 
 | Method | Route | Request and behavior |
 | --- | --- | --- |
 | POST | `/api/auth/login` | JSON `{ username,password }`; normalized username. Invalid credentials: 401. Limit: ten requests per IP per ten minutes, then 429. |
 | POST | `/api/auth/change-initial-password` | Restricted Bearer setup token and JSON `{ currentPassword,newPassword }`. |
 | POST | `/api/auth/change-password` | Normal admin Bearer and same JSON. Revokes prior sessions and returns replacement. |
+| POST | `/api/auth/request-password-recovery` | JSON `{ email }`; generic response. Sends an OTP only to the configured primary admin when SMTP is configured. |
+| POST | `/api/auth/recover-password` | JSON `{ email,code,newPassword }`; accepts an unexpired, single-use primary recovery OTP, revokes existing sessions and returns 204. No login session is issued. |
 | POST | `/api/auth/refresh-token` | HttpOnly cookie, `X-Zytonaa-Request: 1`, credentials enabled; body ignored. Rotates cookie/session. |
 | GET | `/api/auth/me` | Normal admin Bearer; current account DTO. |
 | POST | `/api/auth/logout` | Refresh cookie plus CSRF header; 204 and cookie deletion. Missing header: 400. |
 
 Setup response: `{ requiresPasswordChange:true,accessToken }`. Setup token: five minutes, `scope=change_password`, password authentication method and password-version hash, without admin role/permissions. It cannot authorize admin policies or survive password reset. No refresh cookie is issued.
+
+Recovery codes expire after five minutes and permit five failed attempts; requests are limited per account and IP. Only the primary admin can create, edit, delete, disable or reset managed accounts. The primary account cannot be disabled, deleted, have its email changed or have its password reset through account management. Other admins must contact the primary admin for a temporary password; they must change it on first sign-in.
 
 Normal response: `{ accessToken,expiresInSeconds,user,requiresPasswordChange:false }`. User: `id,email,displayName,roleName,permissions`. New passwords must differ and contain 12–128 characters. No raw refresh token is returned in JSON. Cookie: `zytonaa_refresh`, HttpOnly, SameSite=Strict, Path=/api/auth, Secure outside Development. Defaults: access 15 minutes, refresh 14 days, JWT clock skew one minute. Server stores refresh hashes only.
 

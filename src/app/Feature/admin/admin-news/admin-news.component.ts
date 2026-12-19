@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AdminListControlsComponent } from '../shared/admin-list-controls/admin-list-controls.component';
 import { CommonModule } from '@angular/common';
@@ -76,6 +76,13 @@ export class AdminNewsComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void { this.listRequest?.unsubscribe(); }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.showModal) {
+      this.closeModal();
+    }
+  }
 
   applySearch(value: string): void { this.search = value; this.page = 1; this.loadNews(); }
 
@@ -216,11 +223,9 @@ export class AdminNewsComponent implements OnInit, OnDestroy {
         next: () => {
           this.loadNews();
           this.closeModal();
-          this.operationSuccess = this.t('adminSaved');
         },
         error: (err) => {
           logError('Error updating news', err);
-          this.operationError = this.t('adminNewsUpdateError');
         },
       });
     } else {
@@ -228,11 +233,9 @@ export class AdminNewsComponent implements OnInit, OnDestroy {
         next: () => {
           this.loadNews();
           this.closeModal();
-          this.operationSuccess = this.t('adminSaved');
         },
         error: (err) => {
           logError('Error creating news', err);
-          this.operationError = this.t('adminNewsCreateError');
         },
       });
     }
@@ -246,11 +249,9 @@ export class AdminNewsComponent implements OnInit, OnDestroy {
         this.newsService.deleteNews(article.id).subscribe({
           next: () => {
             this.loadNews();
-            this.operationSuccess = this.t('adminDeleted');
           },
           error: (err) => {
             logError('Error deleting news', err);
-            this.operationError = this.t('adminNewsDeleteError');
           },
         });
       }

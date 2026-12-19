@@ -309,6 +309,7 @@ export interface DashboardOverviewDto {
 }
 
 export interface AdminUserManagementDto {
+  isPrimary?: boolean;
   version: string;
   id: string;
   email: string;

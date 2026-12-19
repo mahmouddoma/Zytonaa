@@ -10,7 +10,7 @@ The backend's existing Development settings select SQLite. Explicitly disable it
 
 ## Authentication
 
-Login uses username/password. First login requires changing the temporary password using a restricted setup token. Normal access tokens are in localStorage; refresh tokens are HttpOnly cookies and are never stored in JavaScript storage. Refresh/logout send `X-Zytonaa-Request: 1` with credentials. `AuthService.changePassword` supports regular password changes; no dedicated settings form is currently provided. OTP routes are absent; old service methods and historic specifications are unsupported contracts.
+Login uses username/password. First login requires changing the temporary password using a restricted setup token. Normal access tokens are in localStorage; refresh tokens are HttpOnly cookies and are never stored in JavaScript storage. Refresh/logout send `X-Zytonaa-Request: 1` with credentials. Signed-in admins can change their own password; only the configured primary admin can manage accounts and reset another admin's temporary password. Only the primary admin can recover a forgotten password using an emailed OTP; configure `Admin:InitialEmail` and SMTP on the backend. Legacy OTP login routes remain unavailable.
 
 ## Verification
 

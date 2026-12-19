@@ -2,10 +2,26 @@
   <div class="login-card">
     <div class="login-language"><button type="button" (click)="languageService.toggle()">{{ 'language' | tr }}</button></div>
     <div class="login-header">
-      <h1>{{ changeRequired ? text('تغيير كلمة المرور', 'Change password') : ('adminLoginTitle' | tr) }}</h1>
-      <p>{{ changeRequired ? text('في أول دخول، اختر كلمة مرور جديدة قبل الدخول للوحة التحكم.', 'Choose a new password before entering the dashboard for the first time.') : text('سجّل الدخول باستخدام اسم المستخدم وكلمة المرور.', 'Sign in with your username and password.') }}</p>
+      <h1>{{ recoveryMode !== 'none' ? text('استعادة كلمة المرور', 'Recover password') : (changeRequired ? text('تغيير كلمة المرور', 'Change password') : ('adminLoginTitle' | tr)) }}</h1>
+      <p>{{ recoveryMode !== 'none' ? text('الاستعادة بالبريد متاحة للمدير الأساسي فقط. يتواصل باقي المديرين معه لإعادة تعيين كلمات المرور.', 'Email recovery is available only to the primary admin. Other admins should contact the primary admin.') : (changeRequired ? text('في أول دخول، اختر كلمة مرور جديدة قبل الدخول للوحة التحكم.', 'Choose a new password before entering the dashboard for the first time.') : text('سجّل الدخول باستخدام اسم المستخدم وكلمة المرور.', 'Sign in with your username and password.')) }}</p>
     </div>
+    @if (recoveryMode !== 'none') {
+    <form (ngSubmit)="submitRecovery()" class="login-form">
+      <div class="form-group"><label for="recoveryEmail">{{ text('البريد الإلكتروني', 'Email') }}</label><input id="recoveryEmail" name="recoveryEmail" type="email" [(ngModel)]="recoveryEmail" class="form-input" dir="ltr" autocomplete="email" [readonly]="recoveryMode === 'verify'" required /></div>
+      @if (recoveryNotice) { <p role="status">{{ recoveryNotice }}</p> }
+      @if (recoveryMode === 'verify') {
+        <div class="form-group"><label for="recoveryCode">{{ text('رمز التحقق', 'Verification code') }}</label><input id="recoveryCode" name="recoveryCode" [(ngModel)]="recoveryCode" class="form-input" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required /></div>
+        <div class="form-group"><label for="recoveryPassword">{{ text('كلمة المرور الجديدة', 'New password') }}</label><input id="recoveryPassword" name="recoveryPassword" type="password" [(ngModel)]="newPassword" class="form-input" dir="ltr" autocomplete="new-password" minlength="12" maxlength="128" required /></div>
+        <div class="form-group"><label for="recoveryConfirm">{{ text('تأكيد كلمة المرور', 'Confirm password') }}</label><input id="recoveryConfirm" name="recoveryConfirm" type="password" [(ngModel)]="confirmPassword" class="form-input" dir="ltr" autocomplete="new-password" minlength="12" maxlength="128" required /></div>
+      }
+      @if (errorMessage) { <div class="error-message" role="alert">{{ errorMessage }}</div> }
+      <button type="submit" class="login-btn" [disabled]="isLoading">{{ isLoading ? ('adminPleaseWait' | tr) : (recoveryMode === 'request' ? text('إرسال الرمز', 'Send code') : text('تغيير كلمة المرور', 'Change password')) }}</button>
+      @if (recoveryMode === 'verify') { <button type="button" class="portfolio-btn" (click)="startRecovery()" [disabled]="isLoading">{{ text('طلب رمز جديد', 'Request a new code') }}</button> }
+      <button type="button" class="portfolio-btn" (click)="cancelRecovery()" [disabled]="isLoading">{{ text('العودة لتسجيل الدخول', 'Back to sign in') }}</button>
+    </form>
+    } @else {
     <form (ngSubmit)="onSubmit()" class="login-form">
+      @if (recoveryNotice) { <p role="status">{{ recoveryNotice }}</p> }
       @if (!changeRequired) {
         <div class="form-group">
           <label for="username">{{ text('اسم المستخدم', 'Username') }}</label>
@@ -37,11 +53,13 @@
           </div>
         </div>
       }
-      @if (errorMessage) {
+      @if (errorMessage && !serverError) {
         <div class="error-message" role="alert">{{ errorMessage }}</div>
       }
       <button type="submit" class="login-btn" [disabled]="isLoading">{{ isLoading ? ('adminPleaseWait' | tr) : (changeRequired ? text('حفظ ودخول', 'Save and sign in') : text('تسجيل الدخول', 'Sign in')) }}</button>
+      @if (!changeRequired) { <button type="button" class="portfolio-btn" (click)="startRecovery()" [disabled]="isLoading">{{ text('نسيت كلمة المرور؟', 'Forgot password?') }}</button> }
       <button type="button" class="portfolio-btn" (click)="goToPortfolio()">{{ 'adminBackToPortfolio' | tr }}</button>
     </form>
+    }
   </div>
 </div>

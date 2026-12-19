@@ -120,8 +120,16 @@ export class NewsComponentComponent implements OnInit, OnDestroy {
     return this.newsArticles.slice(1);
   }
 
+  get sideArticles(): NewsArticle[] {
+    return this.regularArticles.slice(0, 2);
+  }
+
+  get bottomArticles(): NewsArticle[] {
+    return this.regularArticles.slice(2);
+  }
+
   get forwardArrowIcon(): string {
-    return this.languageService.language === 'ar' ? 'bi-arrow-left-short' : 'bi-arrow-right-short';
+    return this.languageService.language === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right';
   }
 
   goToPage(page: number): void {

@@ -10,6 +10,11 @@ export function toBackendAssetUrl(value?: string | null): string {
   const path = value.trim();
   if (!path) return '';
 
+  // Legacy demo data points to a seed file that the API does not ship.
+  if (path === '/uploads/seed/logo.jpg' || path === 'uploads/seed/logo.jpg') {
+    return 'assets/images/logo.jpg';
+  }
+
   if (
     path.startsWith('http://') ||
     path.startsWith('https://') ||

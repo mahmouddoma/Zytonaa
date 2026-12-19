@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import {
@@ -7,6 +7,7 @@ import {
   ContactMessageStatus,
 } from '../../../shared/models/admin/admin.models';
 import { AdminContactMessagesService } from '../../../shared/services/contact-messages/admin-contact-messages.service';
+import { AdminDashboardService } from '../../../shared/services/dashboard/admin-dashboard.service';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { logError } from '../../../shared/utils/logger';
@@ -38,9 +39,17 @@ export class AdminContactMessagesComponent implements OnInit {
 
   constructor(
     private messagesService: AdminContactMessagesService,
+    private dashboardService: AdminDashboardService,
     private route: ActivatedRoute,
     private languageService: LanguageService
   ) {}
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.selectedMessage) {
+      this.closeMessage();
+    }
+  }
 
   t(key: string): string {
     return this.languageService.t(key);
@@ -81,6 +90,12 @@ export class AdminContactMessagesComponent implements OnInit {
       });
   }
 
+  selectStatusFilter(status: ContactMessageStatus | ''): void {
+    if (this.selectedStatus === status) return;
+    this.selectedStatus = status;
+    this.applyFilter();
+  }
+
   applyFilter(): void {
     this.page = 1;
     this.loadMessages();
@@ -95,8 +110,17 @@ export class AdminContactMessagesComponent implements OnInit {
   }
 
   setStatus(message: ContactMessageDto, status: ContactMessageStatus): void {
+    if (message.status === status) return;
+    const previousStatus = message.status;
+
     this.messagesService.setStatus(message.id, status).subscribe({
       next: (updated) => {
+        if (previousStatus === 'New' && updated.status !== 'New') {
+          this.dashboardService.adjustNewMessagesCount(-1);
+        } else if (previousStatus !== 'New' && updated.status === 'New') {
+          this.dashboardService.adjustNewMessagesCount(1);
+        }
+
         this.messages = this.messages.map((item) =>
           item.id === updated.id ? updated : item
         );
@@ -122,6 +146,9 @@ export class AdminContactMessagesComponent implements OnInit {
 
     this.messagesService.deleteMessage(message.id).subscribe({
       next: () => {
+        if (message.status === 'New') {
+          this.dashboardService.adjustNewMessagesCount(-1);
+        }
         this.messages = this.messages.filter((item) => item.id !== message.id);
         this.totalCount = Math.max(0, this.totalCount - 1);
         if (this.selectedMessage?.id === message.id) {

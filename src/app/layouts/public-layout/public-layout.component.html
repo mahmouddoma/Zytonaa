@@ -25,7 +25,7 @@
       [attr.aria-label]="'facebook' | tr"
       [attr.tabindex]="showSocialMenu ? 0 : -1"
       >
-      <i class="bi bi-facebook" aria-hidden="true"></i>
+      <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
     </a>
     @if (info?.linkedInUrl) {
       <a
@@ -37,7 +37,7 @@
         [attr.aria-label]="'linkedIn' | tr"
         [attr.tabindex]="showSocialMenu ? 0 : -1"
         >
-        <i class="bi bi-linkedin" aria-hidden="true"></i>
+        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
       </a>
     }
     <a
@@ -49,7 +49,7 @@
       [attr.aria-label]="'instagram' | tr"
       [attr.tabindex]="showSocialMenu ? 0 : -1"
       >
-      <i class="bi bi-instagram" aria-hidden="true"></i>
+      <i class="fa-brands fa-instagram" aria-hidden="true"></i>
     </a>
   </div>
 
@@ -62,10 +62,10 @@
     [attr.aria-label]="'share' | tr"
     >
     <i
-      class="bi"
+      class="fa-solid"
       aria-hidden="true"
-      [class.bi-share-fill]="!showSocialMenu"
-      [class.bi-x-lg]="showSocialMenu"
+      [class.fa-share-nodes]="!showSocialMenu"
+      [class.fa-xmark]="showSocialMenu"
     ></i>
   </button>
 
@@ -77,6 +77,6 @@
     (click)="scrollToTop()"
     [attr.aria-label]="'backToTop' | tr"
     >
-    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   </button>
 </div>

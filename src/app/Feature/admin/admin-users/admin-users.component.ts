@@ -10,6 +10,8 @@ import { AdminUsersService } from '../../../shared/services/admin-users/admin-us
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { logError } from '../../../shared/utils/logger';
+import { AuthService } from '../../../shared/services/auth/auth.service';
+import { Optional } from '@angular/core';
 
 @Component({
   selector: 'app-admin-users',
@@ -23,6 +25,14 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
   users: AdminUserManagementDto[] = [];
   showModal = false;
   editMode = false;
+  resetMode = false;
+  showOwnPassword = false;
+  ownCurrentPassword = '';
+  ownNewPassword = '';
+  ownConfirmPassword = '';
+  ownPasswordError = '';
+  ownPasswordNotice = '';
+  ownPasswordSaving = false;
   selectedUser: AdminUserManagementDto | null = null;
   isLoading = false;
   errorMessage = '';
@@ -46,8 +56,14 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
 
   constructor(
     private adminUsersService: AdminUsersService,
-    public languageService: LanguageService
+    public languageService: LanguageService,
+    @Optional() private authService: AuthService | null = null
   ) {}
+
+  get canManage(): boolean {
+    const current = this.authService?.getStoredUser();
+    return !!current && this.users.some(user => user.id === current.id && user.isPrimary);
+  }
 
   t(key: string): string {
     return this.languageService.t(key);
@@ -58,9 +74,33 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.clearOwnPassword();
     this.form.temporaryPassword = undefined;
     this.destroyed$.next();
     this.destroyed$.complete();
+  }
+
+  clearOwnPassword(): void {
+    this.ownCurrentPassword = this.ownNewPassword = this.ownConfirmPassword = '';
+  }
+
+  closeOwnPassword(): void {
+    if (this.ownPasswordSaving) return;
+    this.clearOwnPassword(); this.ownPasswordError = ''; this.showOwnPassword = false;
+  }
+
+  changeOwnPassword(): void {
+    if (this.ownPasswordSaving || !this.authService) return;
+    this.ownPasswordError = '';
+    if (!this.ownCurrentPassword || this.ownNewPassword.trim().length === 0 || this.ownNewPassword.length < 12 || this.ownNewPassword.length > 128 || this.ownNewPassword !== this.ownConfirmPassword || this.ownNewPassword === this.ownCurrentPassword) {
+      this.ownPasswordError = this.languageService.language === 'ar' ? 'أدخل كلمة المرور الحالية وكلمة مرور جديدة مختلفة من 12 إلى 128 حرفًا، ثم أكدها.' : 'Enter your current password and a different new password of 12 to 128 characters, then confirm it.';
+      return;
+    }
+    this.ownPasswordSaving = true;
+    this.authService.changePassword(this.ownCurrentPassword, this.ownNewPassword).pipe(takeUntil(this.destroyed$), finalize(() => this.ownPasswordSaving = false)).subscribe({
+      next: () => { this.clearOwnPassword(); this.showOwnPassword = false; this.ownPasswordNotice = this.languageService.language === 'ar' ? 'تم تغيير كلمة المرور وتسجيل الخروج من الجلسات الأخرى.' : 'Password changed and other sessions signed out.'; },
+      error: err => { this.ownPasswordError = err.status === 401 ? (this.languageService.language === 'ar' ? 'كلمة المرور الحالية غير صحيحة.' : 'The current password is incorrect.') : (this.languageService.language === 'ar' ? 'تعذر تغيير كلمة المرور. حاول مجددًا.' : 'Could not change the password. Try again.'); },
+    });
   }
 
   isAccountBlocked(id: string): boolean {
@@ -95,6 +135,7 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
   }
 
   openAddModal(): void {
+    this.resetMode = false;
     this.form.temporaryPassword = undefined;
     this.dialogId++;
     this.modalError = '';
@@ -106,6 +147,7 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
   }
 
   openEditModal(user: AdminUserManagementDto): void {
+    this.resetMode = false;
     if (this.isAccountBlocked(user.id)) return;
     this.form.temporaryPassword = undefined;
     this.dialogId++;
@@ -120,6 +162,12 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
       isActive: user.isActive,
     };
     this.showModal = true;
+  }
+
+  openResetModal(user: AdminUserManagementDto): void {
+    if (!this.canManage || user.isPrimary || this.isAccountBlocked(user.id)) return;
+    this.openEditModal(user);
+    this.resetMode = true;
   }
 
   closeModal(): void {
@@ -138,7 +186,7 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
       return;
     }
 
-    if ((!this.editMode && !this.form.temporaryPassword) || (this.form.temporaryPassword && (this.form.temporaryPassword.length < 12 || this.form.temporaryPassword.length > 128))) {
+    if (((!this.editMode || this.resetMode) && !this.form.temporaryPassword) || (this.form.temporaryPassword && (this.form.temporaryPassword.length < 12 || this.form.temporaryPassword.length > 128))) {
       this.modalError = this.languageService.language === 'ar' ? 'كلمة المرور المؤقتة يجب أن تكون من 12 إلى 128 حرفًا.' : 'The temporary password must contain 12 to 128 characters.';
       return;
     }
@@ -203,10 +251,6 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
           });
           return;
         }
-        const message = err?.error?.message || (typeof err?.error === "string" ? err.error : this.t('adminCouldNotSaveUser'));
-        if (this.showModal && this.dialogId === origin) this.modalError = message;
-        else if (accountId) this.rowErrors[accountId] = message;
-        else this.detachedError = message;
       },
     });
   }
@@ -227,8 +271,6 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
         error: (err) => {
           logError('Could not update admin user status', err);
           if (err.status === 409) { this.rowErrors[id] = "Account changed. Refreshing the list; review before retrying."; this.staleAccounts.add(id); this.loadUsers(); return; }
-          this.rowErrors[id] =
-            err?.error?.message || (typeof err?.error === "string" ? err.error : null) || this.t('adminCouldNotUpdateStatus');
         },
       });
   }
@@ -244,8 +286,6 @@ export class AdminUsersComponent implements OnInit, OnDestroy {
       error: (err) => {
         logError('Could not delete admin user', err);
         if (err.status === 409) { this.rowErrors[id] = "Account changed. Refreshing the list; review before retrying."; this.staleAccounts.add(id); this.loadUsers(); return; }
-        this.rowErrors[id] =
-          err?.error?.message || (typeof err?.error === "string" ? err.error : null) || this.t('adminCouldNotDeleteUser');
       },
     });
   }

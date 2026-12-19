@@ -112,6 +112,14 @@ export class AuthService implements OnDestroy {
     }).pipe(map(response => this.storeAuthResponse(response))));
   }
 
+  requestPasswordRecovery(email: string): Observable<void> {
+    return this.http.post<void>(`${environment.apiUrl}/auth/request-password-recovery`, { email: email.trim().toLowerCase() });
+  }
+
+  recoverPassword(email: string, code: string, newPassword: string): Observable<void> {
+    return this.http.post<void>(`${environment.apiUrl}/auth/recover-password`, { email: email.trim().toLowerCase(), code: code.trim(), newPassword });
+  }
+
   verifyOtp(email: string, code: string): Observable<OtpAuthResponse> {
     return this.http
       .post<OtpAuthResponse>(`${environment.apiUrl}/auth/verify-otp`, {

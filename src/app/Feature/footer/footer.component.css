@@ -11,17 +11,31 @@
   min-width: 0;
 }
 
+.footer-row {
+  text-align: center;
+}
+
+@media (min-width: 992px) {
+  .footer-row {
+    text-align: start;
+  }
+}
+
 /* Description */
 .footer-desc {
-  font-size: 0.86rem;
-  line-height: 1.6;
+  font-size: 0.88rem;
+  line-height: 1.7;
   color: #a8bdb3;
   overflow-wrap: anywhere;
   max-width: 32rem;
 }
 
-/* Brand text */
+/* Brand text (extra vertical padding prevents Arabic descender clipping) */
 .gradient-text {
+  display: inline-block;
+  font-weight: 800;
+  line-height: 1.5;
+  padding-block: 0.08em 0.22em;
   background: linear-gradient(135deg, #2ea35f, #f8a116);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -52,7 +66,6 @@
 .footer-links li a:hover {
   color: #ffb84d;
   transform: translateX(-3px);
-  padding-inline-end: 5px;
 }
 
 :host-context(body.lang-en) .footer-links li a:hover {
@@ -157,7 +170,7 @@
 
 :host-context(body.theme-light) .footer-links li a:hover,
 :host-context(body.theme-light) .footer-contact li a:hover {
-  color: var(--zy-accent-2) !important;
+  color: var(--zy-primary-2) !important;
 }
 
 :host-context(body.theme-light) .footer-contact li a,

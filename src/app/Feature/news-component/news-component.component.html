@@ -1,20 +1,21 @@
-<div class="news-page py-5">
+<div class="news-page" aria-labelledby="news-heading">
   <div class="container container-narrow px-3 px-sm-4">
     <header class="news-heading text-center gsap-reveal">
-      <span class="badge news-badge mb-3">{{ 'newsBadge' | tr }}</span>
-      <h2 class="section-title mb-2">{{ 'newsTitle' | tr }}</h2>
+      <span class="badge news-badge">{{ 'newsBadge' | tr }}</span>
+      <h2 id="news-heading" class="section-title">{{ 'newsTitle' | tr }}</h2>
       <p class="lead-muted mb-0">{{ 'newsSubtitle' | tr }}</p>
     </header>
 
     @if (loading) {
       <div class="loading-state news-state" role="status" aria-live="polite">
-        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>{{ 'loading' | tr }}
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        <span>{{ 'loading' | tr }}</span>
       </div>
     }
 
     @if (!loading && loadError) {
       <div class="card-zy news-empty-state" role="alert">
-        <i class="bi bi-wifi-off" aria-hidden="true"></i>
+        <i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>
         <p>{{ 'loadErrorText' | tr }}</p>
         <button type="button" class="btn btn-outline-success btn-sm" (click)="loadNews()">{{ 'retry' | tr }}</button>
       </div>
@@ -23,61 +24,105 @@
     @if (!loading && !loadError) {
       @if (newsArticles.length === 0) {
         <article class="card-zy news-empty-state">
-          <i class="bi bi-newspaper" aria-hidden="true"></i>
+          <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
           <h3>{{ 'newsEmptyTitle' | tr }}</h3>
           <p>{{ 'newsEmptyText' | tr }}</p>
         </article>
       }
       @if (featuredArticle; as featured) {
-        <article class="card-zy news-feature-card gsap-reveal">
-          <div class="news-feature-copy">
-            <div class="news-eyebrow">
-              <i class="bi bi-stars" aria-hidden="true"></i>
-              <span>{{ 'featuredReport' | tr }}</span>
+        <div class="news-editorial" [class.news-editorial--single]="sideArticles.length === 0">
+          <article class="card-zy news-feature-card gsap-reveal"
+            [class.news-feature-card--solo]="sideArticles.length === 0">
+            <div class="news-feature-media">
+              <img [src]="imageSource(featured)" alt="" loading="lazy" (error)="useFallbackImage($event)">
+              <span class="news-media-badge">
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                <span>{{ 'featuredReport' | tr }}</span>
+              </span>
             </div>
-            <h3 class="news-title">{{ featured.title }}</h3>
-            <p class="news-text">{{ articleExcerpt(featured, 260) }}</p>
-            <div class="news-meta-row">
-              <span class="news-tag">{{ featured.author || ('brandFull' | tr) }}</span>
-              @if (featured.publishDate) {
-                <time class="news-tag" [attr.datetime]="featured.publishDate">
-                  {{ formatDate(featured.publishDate) }}
-                </time>
+            <div class="news-feature-copy">
+              <div class="news-meta-line">
+                @if (featured.publishDate) {
+                  <time class="news-meta-item" [attr.datetime]="featured.publishDate">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                    <span>{{ formatDate(featured.publishDate) }}</span>
+                  </time>
+                }
+                <span class="news-meta-item">
+                  <i class="fa-regular fa-user" aria-hidden="true"></i>
+                  <span>{{ featured.author || ('brandFull' | tr) }}</span>
+                </span>
+              </div>
+              <h3 class="news-title">{{ featured.title }}</h3>
+              <p class="news-text">{{ articleExcerpt(featured, 200) }}</p>
+              <div class="news-card-footer">
+                <button type="button" class="news-read-more stretched-link" data-bs-toggle="modal"
+                  data-bs-target="#newsDetailsModal" (click)="openDetails(featured)">
+                  <span>{{ 'readArticle' | tr }}</span>
+                  <i class="fa-solid" [ngClass]="forwardArrowIcon" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          @if (sideArticles.length > 0) {
+            <ul class="news-side-list list-unstyled" [class.news-side-list--single]="sideArticles.length === 1">
+              @for (article of sideArticles; track trackByArticle($index, article)) {
+                <li class="gsap-reveal">
+                  <article class="card-zy news-side-card">
+                    <div class="news-side-media">
+                      <img [src]="imageSource(article)" alt="" loading="lazy" (error)="useFallbackImage($event)">
+                    </div>
+                    <div class="news-side-body">
+                      @if (article.publishDate) {
+                        <time class="news-meta-item" [attr.datetime]="article.publishDate">
+                          <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                          <span>{{ formatDate(article.publishDate) }}</span>
+                        </time>
+                      }
+                      <h4 class="news-mini-title">{{ article.title }}</h4>
+                      <p class="news-mini-text">{{ articleExcerpt(article, 95) }}</p>
+                      <button type="button" class="news-inline-action stretched-link" data-bs-toggle="modal"
+                        data-bs-target="#newsDetailsModal" (click)="openDetails(article)">
+                        <span>{{ 'readArticle' | tr }}</span>
+                        <i class="fa-solid" [ngClass]="forwardArrowIcon" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </article>
+                </li>
               }
-            </div>
-            <button type="button" class="news-read-more stretched-link" data-bs-toggle="modal"
-              data-bs-target="#newsDetailsModal" (click)="openDetails(featured)">
-              <span>{{ 'readArticle' | tr }}</span>
-              <i class="bi" [ngClass]="forwardArrowIcon" aria-hidden="true"></i>
-            </button>
-          </div>
-          <div class="news-feature-media">
-            <img [src]="imageSource(featured)" alt="" loading="lazy" (error)="useFallbackImage($event)">
-          </div>
-        </article>
-        @if (regularArticles.length > 0) {
-          <ul class="news-grid list-unstyled">
-            @for (article of regularArticles; track trackByArticle($index, article)) {
+            </ul>
+          }
+        </div>
+
+        @if (bottomArticles.length > 0) {
+          <ul class="news-bottom-grid list-unstyled"
+            [class.news-bottom-grid--two]="bottomArticles.length === 2"
+            [class.news-bottom-grid--one]="bottomArticles.length === 1">
+            @for (article of bottomArticles; track trackByArticle($index, article)) {
               <li class="gsap-reveal">
-                <article class="card-zy news-tile">
-                  <div class="news-tile-media">
+                <article class="card-zy news-grid-card">
+                  <div class="news-grid-media">
                     <img [src]="imageSource(article)" alt="" loading="lazy" (error)="useFallbackImage($event)">
                   </div>
-                  <div class="news-tile-body">
-                    <div class="news-meta-row">
+                  <div class="news-grid-body">
+                    <div class="news-meta-line">
                       @if (article.publishDate) {
-                        <time class="news-tag" [attr.datetime]="article.publishDate">
-                          {{ formatDate(article.publishDate) }}
+                        <time class="news-meta-item" [attr.datetime]="article.publishDate">
+                          <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                          <span>{{ formatDate(article.publishDate) }}</span>
                         </time>
                       }
                     </div>
                     <h4 class="news-mini-title">{{ article.title }}</h4>
-                    <p class="news-mini-text">{{ articleExcerpt(article, 130) }}</p>
-                    <button type="button" class="news-inline-action stretched-link" data-bs-toggle="modal"
-                      data-bs-target="#newsDetailsModal" (click)="openDetails(article)">
-                      {{ 'readArticle' | tr }}
-                      <i class="bi" [ngClass]="forwardArrowIcon" aria-hidden="true"></i>
-                    </button>
+                    <p class="news-mini-text">{{ articleExcerpt(article, 110) }}</p>
+                    <div class="news-card-footer">
+                      <button type="button" class="news-inline-action stretched-link" data-bs-toggle="modal"
+                        data-bs-target="#newsDetailsModal" (click)="openDetails(article)">
+                        <span>{{ 'readArticle' | tr }}</span>
+                        <i class="fa-solid" [ngClass]="forwardArrowIcon" aria-hidden="true"></i>
+                      </button>
+                    </div>
                   </div>
                 </article>
               </li>
@@ -99,15 +144,15 @@
 
 <div class="modal fade" id="newsDetailsModal" tabindex="-1" aria-labelledby="newsDetailsModalLabel"
   aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable modal-fullscreen-md-down">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-md-down">
     <div class="modal-content news-modal zy-modal-content">
       <div class="modal-header news-modal-header zy-modal-header">
         <div class="min-w-0">
           <span class="news-modal-kicker">{{ 'news' | tr }}</span>
           <h5 class="modal-title" id="newsDetailsModalLabel">{{ selectedArticle?.title }}</h5>
         </div>
-        <button type="button" class="btn-close zy-modal-close m-0" data-bs-dismiss="modal"
-        [attr.aria-label]="'closeAria' | tr"></button>
+        <button type="button" class="btn-close zy-modal-close" data-bs-dismiss="modal"
+          [attr.aria-label]="'closeAria' | tr"></button>
       </div>
       <div class="modal-body news-modal-body">
         @if (detailsLoading) {
@@ -119,11 +164,15 @@
               <img [src]="imageSource(article)" [alt]="article.title" (error)="useFallbackImage($event)">
             </div>
             <div class="news-modal-copy">
-              <div class="news-meta-row">
-                <span class="news-tag">{{ article.author || ('brandFull' | tr) }}</span>
+              <div class="news-meta-line news-meta-line--modal">
+                <span class="news-meta-item">
+                  <i class="fa-regular fa-user" aria-hidden="true"></i>
+                  <span>{{ article.author || ('brandFull' | tr) }}</span>
+                </span>
                 @if (article.publishDate) {
-                  <time class="news-tag" [attr.datetime]="article.publishDate">
-                    {{ formatDate(article.publishDate) }}
+                  <time class="news-meta-item" [attr.datetime]="article.publishDate">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                    <span>{{ formatDate(article.publishDate) }}</span>
                   </time>
                 }
               </div>
@@ -131,6 +180,11 @@
             </div>
           </div>
         }
+      </div>
+      <div class="modal-footer zy-modal-footer news-modal-footer">
+        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
+          {{ 'close' | tr }}
+        </button>
       </div>
     </div>
   </div>

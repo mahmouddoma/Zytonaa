@@ -1,45 +1,172 @@
-﻿<div class="overview-container container-fluid px-0">
-  <p class="overview-intro">{{ 'adminOverviewIntro' | tr }}</p>
+<div class="overview-container container-fluid px-0">
+  <header class="overview-toolbar">
+    <p class="overview-intro">{{ 'adminOverviewIntro' | tr }}</p>
+    <div class="overview-toolbar-actions">
+      @if (!loading && overview?.generatedAtUtc) {
+        <span class="overview-updated">
+          <i class="bi bi-clock-history" aria-hidden="true"></i>
+          <span>{{ 'adminLastUpdated' | tr }}: {{ overview!.generatedAtUtc | date:'shortTime' }}</span>
+        </span>
+      }
+      <button
+        type="button"
+        class="refresh-btn"
+        [disabled]="loading"
+        (click)="loadStats()"
+        [attr.aria-label]="'refresh' | tr"
+      >
+        <i class="bi bi-arrow-clockwise" [class.is-spinning]="loading" aria-hidden="true"></i>
+        <span>{{ 'refresh' | tr }}</span>
+      </button>
+    </div>
+  </header>
+
   @if (loading) {
-    <p role="status" class="overview-state">{{ 'loading' | tr }}</p>
-  }
-  @if (loadError) {
-    <div role="alert" class="overview-state">
-      <p>{{ 'loadErrorText' | tr }}</p>
-      <button type="button" class="btn btn-outline-success" (click)="loadStats()">{{ 'retry' | tr }}</button>
+    <div role="status" class="overview-skeleton" [attr.aria-label]="'loading' | tr">
+      <span class="visually-hidden">{{ 'loading' | tr }}</span>
+      <div class="skeleton-kpi-bar"></div>
+      <div class="skeleton-split">
+        <div class="skeleton-panel"></div>
+        <div class="skeleton-panel"></div>
+      </div>
     </div>
   }
+
+  @if (loadError) {
+    <div role="alert" class="overview-error">
+      <div class="error-copy">
+        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+        <p>{{ 'loadErrorText' | tr }}</p>
+      </div>
+      <button type="button" class="retry-btn" (click)="loadStats()">
+        <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+        <span>{{ 'retry' | tr }}</span>
+      </button>
+    </div>
+  }
+
   @if (!loading && overview; as data) {
-    <section aria-labelledby="content-summary-title">
-      <div class="section-heading"><h2 id="content-summary-title">{{ 'adminContentSummary' | tr }}</h2><p>{{ 'adminTotalsHint' | tr }}</p></div>
+    <!-- Single unified KPI strip (dashboard density, not separate magazine cards) -->
+    <section class="overview-section" aria-labelledby="content-summary-title">
+      <div class="section-heading">
+        <h2 id="content-summary-title">{{ 'adminContentSummary' | tr }}</h2>
+        <p>{{ 'adminTotalsHint' | tr }}</p>
+      </div>
+
       <div class="overview-stats">
-        @for (card of cards; track card) {
+        @for (card of cards; track card.key) {
           @if (auth.hasPermission('content:write')) {
             <a class="overview-stat" [routerLink]="card.route">
-              <span class="overview-stat-icon"><i class="bi" [ngClass]="card.icon" aria-hidden="true"></i></span>
-              <span class="overview-stat-copy"><span>{{ card.label | tr }}</span><strong>{{ data[card.key] }}</strong></span>
-              <i class="bi bi-arrow-up-left overview-stat-arrow" aria-hidden="true"></i>
+              <span class="stat-icon">
+                <i class="bi" [ngClass]="card.icon" aria-hidden="true"></i>
+              </span>
+              <span class="stat-body">
+                <span class="stat-label">{{ card.label | tr }}</span>
+                <strong class="stat-value">{{ data[card.key] }}</strong>
+              </span>
+              <i class="bi bi-chevron-left stat-chevron" aria-hidden="true"></i>
             </a>
           } @else {
-            <div class="overview-stat"><span class="overview-stat-icon"><i class="bi" [ngClass]="card.icon" aria-hidden="true"></i></span><span class="overview-stat-copy"><span>{{ card.label | tr }}</span><strong>{{ data[card.key] }}</strong></span></div>
+            <div class="overview-stat">
+              <span class="stat-icon">
+                <i class="bi" [ngClass]="card.icon" aria-hidden="true"></i>
+              </span>
+              <span class="stat-body">
+                <span class="stat-label">{{ card.label | tr }}</span>
+                <strong class="stat-value">{{ data[card.key] }}</strong>
+              </span>
+            </div>
           }
         }
       </div>
     </section>
+
+    <!-- Dense 2-column operational workspace -->
     <div class="overview-workspace">
       @if (auth.hasPermission('messages:manage')) {
-        <section class="overview-panel" aria-labelledby="messages-title">
-          <div class="panel-heading"><span class="panel-icon"><i class="bi bi-chat-left-text" aria-hidden="true"></i></span><div><h2 id="messages-title">{{ 'adminMessages' | tr }}</h2><p>{{ 'adminMessagesSummary' | tr }}</p></div></div>
-          <div class="message-count"><strong>{{ data.newContactMessagesCount }}</strong><span>{{ 'adminNewMessages' | tr }}</span></div>
-          <a class="overview-link" routerLink="/admin/contact-messages" [queryParams]="{ status: 'New' }">{{ 'adminViewNewMessages' | tr }} <i class="bi bi-arrow-up-left" aria-hidden="true"></i></a>
+        <section
+          class="workspace-panel messages-panel"
+          [class.has-new]="data.newContactMessagesCount > 0"
+          aria-labelledby="messages-title"
+        >
+          <header class="panel-header">
+            <div class="panel-title">
+              <i class="bi bi-chat-left-text" aria-hidden="true"></i>
+              <h2 id="messages-title">{{ 'adminMessages' | tr }}</h2>
+            </div>
+            <span class="panel-meta">
+              {{ 'adminTotalMessagesLabel' | tr }}: <strong>{{ data.contactMessagesCount }}</strong>
+            </span>
+          </header>
+
+          <div class="messages-summary">
+            <div class="message-count">
+              <strong>{{ data.newContactMessagesCount }}</strong>
+              <span>{{ 'adminNewMessages' | tr }}</span>
+            </div>
+            <p class="messages-note">
+              {{ (data.newContactMessagesCount > 0 ? 'adminMessagesSummary' : 'adminNoNewMessagesHint') | tr }}
+            </p>
+          </div>
+
+          <footer class="panel-footer">
+            <a
+              class="action-btn"
+              [class.is-primary]="data.newContactMessagesCount > 0"
+              routerLink="/admin/contact-messages"
+              [queryParams]="{ status: 'New' }"
+            >
+              <span>{{ 'adminViewNewMessages' | tr }}</span>
+              <i class="bi bi-chevron-left stat-chevron" aria-hidden="true"></i>
+            </a>
+            <a class="action-btn is-ghost" routerLink="/admin/contact-messages">
+              <span>{{ 'adminAllMessages' | tr }}</span>
+            </a>
+          </footer>
         </section>
       }
+
       @if (auth.hasPermission('content:write')) {
-        <section class="overview-panel" aria-labelledby="quick-actions-title">
-          <div class="panel-heading"><span class="panel-icon"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span><div><h2 id="quick-actions-title">{{ 'adminQuickActions' | tr }}</h2><p>{{ 'adminQuickActionsHint' | tr }}</p></div></div>
-          <div class="quick-actions">
-            <a routerLink="/admin/products" [queryParams]="{ action: 'create' }"><i class="bi bi-plus-lg" aria-hidden="true"></i>{{ 'adminAddProduct' | tr }}</a>
-            <a routerLink="/admin/news" [queryParams]="{ action: 'create' }"><i class="bi bi-plus-lg" aria-hidden="true"></i>{{ 'adminAddArticle' | tr }}</a>
+        <section class="workspace-panel" aria-labelledby="quick-actions-title">
+          <header class="panel-header">
+            <div class="panel-title">
+              <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+              <h2 id="quick-actions-title">{{ 'adminQuickActions' | tr }}</h2>
+            </div>
+            <span class="panel-meta">{{ 'adminQuickActionsHint' | tr }}</span>
+          </header>
+
+          <div class="quick-actions action-list">
+            @for (action of quickActions; track action.label) {
+              <a
+                class="action-row"
+                [class.is-primary]="action.primary"
+                [routerLink]="action.route"
+                [queryParams]="action.queryParams"
+              >
+                <i class="bi row-icon" [ngClass]="action.icon" aria-hidden="true"></i>
+                <span class="row-label">{{ action.label | tr }}</span>
+                <i class="bi bi-chevron-left stat-chevron row-arrow" aria-hidden="true"></i>
+              </a>
+            }
+          </div>
+
+          <div class="inline-metrics" aria-labelledby="site-status-title">
+            <h3 id="site-status-title" class="sub-heading">{{ 'adminSiteStatus' | tr }}</h3>
+            <div class="metric-row-list">
+              <a class="metric-row" routerLink="/admin/live-editor">
+                <span><i class="bi bi-pencil-square" aria-hidden="true"></i> {{ 'adminLiveEditsCount' | tr }}</span>
+                <strong>{{ data.liveEditsCount }}</strong>
+              </a>
+              <a class="metric-row" routerLink="/admin/live-editor">
+                <span><i class="bi bi-translate" aria-hidden="true"></i> {{ 'adminTranslationsCount' | tr }}</span>
+                <strong>{{ data.translationsCount }}</strong>
+              </a>
+              <a class="metric-row" routerLink="/admin/info">
+                <span><i class="bi bi-building" aria-hidden="true"></i> {{ 'adminCompanyInfo' | tr }}</span>
+                <i class="bi bi-chevron-left stat-chevron" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
         </section>
       }

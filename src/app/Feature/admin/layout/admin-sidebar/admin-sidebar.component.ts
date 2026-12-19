@@ -21,6 +21,8 @@ import { AuthService } from '../../../../shared/services/auth/auth.service';
 export class AdminSidebarComponent {
   @Input() isOpen = true;
   @Input() isCollapsed = false;
+  @Input() isDrawerMode = false;
+  @Input() newMessagesCount: number | null = null;
   @Output() requestClose = new EventEmitter<void>();
   @Output() requestToggleCollapse = new EventEmitter<void>();
 
@@ -37,12 +39,21 @@ export class AdminSidebarComponent {
       .filter((group) => group.items.length > 0);
   }
 
-  onNavItemClick(): void {
-    this.requestClose.emit();
+  getBadgeCount(item: AdminNavItem): number {
+    if (item.route !== '/admin/contact-messages' || !this.newMessagesCount || this.newMessagesCount <= 0) {
+      return 0;
+    }
+    return this.newMessagesCount;
   }
 
-  logout(): void {
-    this.authService.logout();
+  formatBadgeCount(count: number): string {
+    return count > 99 ? '99+' : String(count);
+  }
+
+  onNavItemClick(): void {
+    if (this.isDrawerMode) {
+      this.requestClose.emit();
+    }
   }
 
   trackGroup(_: number, group: AdminNavGroup): string {

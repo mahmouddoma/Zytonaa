@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AdminListControlsComponent } from '../shared/admin-list-controls/admin-list-controls.component';
 import { CommonModule } from '@angular/common';
@@ -66,6 +66,13 @@ export class AdminPdfsComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void { this.listRequest?.unsubscribe(); }
 
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.showModal) {
+      this.closeModal();
+    }
+  }
+
   applySearch(value: string): void { this.search = value; this.page = 1; this.loadPdfs(); }
 
   loadPdfs(): void {
@@ -107,7 +114,7 @@ export class AdminPdfsComponent implements OnInit, OnDestroy {
     this.operationSuccess = '';
     this.editMode = true;
     this.selectedPdf = pdf;
-    this.formData = { ...pdf };
+    this.formData = { ...pdf, name: pdf.nameAr || pdf.name || '' };
     this.selectedFile = null;
     this.showModal = true;
   }
@@ -137,7 +144,7 @@ export class AdminPdfsComponent implements OnInit, OnDestroy {
 
   savePdf(): void {
     this.operationError = '';
-    const nameAr = (this.formData.nameAr || this.formData.name || '').trim();
+    const nameAr = (this.formData.name || '').trim();
     const nameEn = (this.formData.nameEn || '').trim();
 
     if (!nameAr || (!this.selectedFile && !this.editMode)) {
@@ -160,11 +167,9 @@ export class AdminPdfsComponent implements OnInit, OnDestroy {
         next: () => {
           this.loadPdfs();
           this.closeModal();
-          this.operationSuccess = this.t('adminSaved');
         },
         error: (err) => {
           logError('Error updating pdf', err);
-          this.operationError = this.t('adminPdfUpdateError');
         },
       });
     } else {
@@ -172,11 +177,9 @@ export class AdminPdfsComponent implements OnInit, OnDestroy {
         next: () => {
           this.loadPdfs();
           this.closeModal();
-          this.operationSuccess = this.t('adminSaved');
         },
         error: (err) => {
           logError('Error creating pdf', err);
-          this.operationError = this.t('adminPdfCreateError');
         },
       });
     }
@@ -190,11 +193,9 @@ export class AdminPdfsComponent implements OnInit, OnDestroy {
         this.pdfService.deletePdf(pdf.id).subscribe({
           next: () => {
             this.loadPdfs();
-            this.operationSuccess = this.t('adminDeleted');
           },
           error: (err) => {
             logError('Error deleting pdf', err);
-            this.operationError = this.t('adminPdfDeleteError');
           },
         });
       }

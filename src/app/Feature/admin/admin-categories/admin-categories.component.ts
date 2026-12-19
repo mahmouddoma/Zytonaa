@@ -181,11 +181,9 @@ export class AdminCategoriesComponent implements OnInit, OnDestroy {
           next: (res) => {
             this.loadCategories();
             this.closeModal();
-            this.operationSuccess = this.t('adminSaved');
           },
           error: (err) => {
             logError('Error updating category', err);
-            this.operationError = this.t('adminCategoryUpdateError');
           },
         });
     } else {
@@ -193,11 +191,9 @@ export class AdminCategoriesComponent implements OnInit, OnDestroy {
         next: (res) => {
           this.loadCategories();
           this.closeModal();
-          this.operationSuccess = this.t('adminSaved');
         },
         error: (err) => {
           logError('Error creating category', err);
-          this.operationError = this.t('adminCategoryCreateError');
         },
       });
     }
@@ -211,11 +207,9 @@ export class AdminCategoriesComponent implements OnInit, OnDestroy {
         this.categoryService.deleteCategory(category.id).subscribe({
           next: () => {
             this.loadCategories();
-            this.operationSuccess = this.t('adminDeleted');
           },
           error: (err) => {
             logError('Error deleting category', err);
-            this.operationError = this.t('adminCategoryDeleteError');
           },
         });
       }

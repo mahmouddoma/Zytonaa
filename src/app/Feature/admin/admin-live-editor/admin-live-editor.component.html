@@ -1,114 +1,408 @@
-<div class="live-editor-shell container-fluid px-0" [attr.dir]="languageService.language === 'ar' ? 'rtl' : 'ltr'">
-  <div class="live-toolbar d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center justify-content-between gap-3 mb-3">
-    <div>
-      <h2>{{ 'adminLiveEditor' | tr }}</h2>
-      <p>{{ 'adminLiveEditorHint' | tr }}</p>
+<div class="live-editor-shell" [attr.dir]="languageService.language === 'ar' ? 'rtl' : 'ltr'">
+  <!-- Compact Top Toolbar -->
+  <header class="live-toolbar">
+    <div class="toolbar-primary">
+      <div class="route-select-wrap">
+        <i class="bi bi-window" aria-hidden="true"></i>
+        <label for="live-route" class="visually-hidden">{{ 'adminPageLabel' | tr }}</label>
+        <select id="live-route" [(ngModel)]="selectedRoute" (change)="changeRoute()">
+          @for (route of routes; track route.path) {
+            <option [value]="route.path">{{ route.labelKey | tr }}</option>
+          }
+        </select>
+      </div>
+
+      <button
+        type="button"
+        class="tool-icon-btn"
+        (click)="reloadFrame()"
+        [attr.title]="'adminLiveReloadPreview' | tr"
+        [attr.aria-label]="'adminLiveReloadPreview' | tr"
+      >
+        <i class="bi bi-arrow-clockwise" [class.is-spin]="isFrameLoading" aria-hidden="true"></i>
+      </button>
     </div>
 
-    <div class="route-picker">
-      <label for="route">{{ 'adminPageLabel' | tr }}</label>
-      <select id="route" [(ngModel)]="selectedRoute" (change)="changeRoute()">
-        @for (route of routes; track route) {
-          <option [value]="route.path">
-            {{ route.labelKey | tr }}
-          </option>
-        }
-      </select>
-    </div>
-  </div>
+    <div class="toolbar-controls">
+      <!-- Select vs Browse mode toggle -->
+      <div class="seg-group" role="group">
+        <button
+          type="button"
+          class="seg-btn"
+          [class.active]="interactionMode === 'select'"
+          [attr.aria-pressed]="interactionMode === 'select'"
+          (click)="setInteractionMode('select')"
+        >
+          <i class="bi bi-cursor" aria-hidden="true"></i>
+          <span>{{ 'adminLiveEditMode' | tr }}</span>
+        </button>
+        <button
+          type="button"
+          class="seg-btn"
+          [class.active]="interactionMode === 'browse'"
+          [attr.aria-pressed]="interactionMode === 'browse'"
+          (click)="setInteractionMode('browse')"
+        >
+          <i class="bi bi-hand-index" aria-hidden="true"></i>
+          <span>{{ 'adminLiveBrowseMode' | tr }}</span>
+        </button>
+      </div>
 
+      <!-- Desktop preview viewport switcher -->
+      <div class="seg-group viewport-switcher" role="group">
+        <button
+          type="button"
+          class="seg-btn icon-only"
+          [class.active]="previewViewport === 'desktop'"
+          [attr.title]="'adminLiveViewportDesktop' | tr"
+          [attr.aria-label]="'adminLiveViewportDesktop' | tr"
+          (click)="setPreviewViewport('desktop')"
+        >
+          <i class="bi bi-display" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          class="seg-btn icon-only"
+          [class.active]="previewViewport === 'tablet'"
+          [attr.title]="'adminLiveViewportTablet' | tr"
+          [attr.aria-label]="'adminLiveViewportTablet' | tr"
+          (click)="setPreviewViewport('tablet')"
+        >
+          <i class="bi bi-tablet" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          class="seg-btn icon-only"
+          [class.active]="previewViewport === 'mobile'"
+          [attr.title]="'adminLiveViewportMobile' | tr"
+          [attr.aria-label]="'adminLiveViewportMobile' | tr"
+          (click)="setPreviewViewport('mobile')"
+        >
+          <i class="bi bi-phone" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile / Tablet Workspace Switcher (< 1024px) -->
+  <nav class="mobile-pane-tabs" role="tablist" [attr.aria-label]="'adminLiveEditor' | tr">
+    <button
+      type="button"
+      role="tab"
+      class="pane-tab"
+      [class.active]="mobilePane === 'preview'"
+      [attr.aria-selected]="mobilePane === 'preview'"
+      (click)="setMobilePane('preview')"
+    >
+      <i class="bi bi-eye" aria-hidden="true"></i>
+      <span>{{ 'adminLivePreviewTab' | tr }}</span>
+    </button>
+    <button
+      type="button"
+      role="tab"
+      class="pane-tab"
+      [class.active]="mobilePane === 'editor'"
+      [attr.aria-selected]="mobilePane === 'editor'"
+      (click)="setMobilePane('editor')"
+    >
+      <i class="bi bi-pencil-square" aria-hidden="true"></i>
+      <span>{{ 'edit' | tr }}</span>
+      @if (selected) {
+        <span class="active-dot" aria-hidden="true"></span>
+      }
+    </button>
+    <button
+      type="button"
+      role="tab"
+      class="pane-tab"
+      [class.active]="mobilePane === 'saved'"
+      [attr.aria-selected]="mobilePane === 'saved'"
+      (click)="setMobilePane('saved')"
+    >
+      <i class="bi bi-bookmarks" aria-hidden="true"></i>
+      <span>{{ 'adminSavedEdits' | tr }}</span>
+      <span class="tab-badge">{{ routeEdits.length }}</span>
+    </button>
+  </nav>
+
+  <!-- Main Workspace -->
   <div class="editor-grid">
-    <section class="preview-panel">
-      <iframe
-        #previewFrame
-        class="preview-frame"
-        [src]="safePreviewUrl"
-        [attr.title]="'adminPreviewTitle' | tr"
-        (load)="onFrameLoad()"
-      ></iframe>
+    <!-- Live Preview Stage (always mounted to preserve scroll & state) -->
+    <section
+      class="preview-panel"
+      [class.is-hidden-mobile]="mobilePane !== 'preview'"
+    >
+      <div class="preview-bar">
+        <span class="mode-pill" [class.is-browse]="interactionMode === 'browse'">
+          <span class="mode-dot" aria-hidden="true"></span>
+          <span>{{ interactionMode === 'select' ? ('adminLiveEditMode' | tr) : ('adminLiveBrowseMode' | tr) }}</span>
+        </span>
+        <code class="route-pill" dir="ltr">{{ selectedRoute }}</code>
+        @if (isFrameLoading) {
+          <span class="mini-spinner" aria-hidden="true"></span>
+        }
+      </div>
+
+      @if (interactionMode === 'select') {
+        <p class="mobile-tap-hint">
+          <i class="bi bi-hand-index-thumb" aria-hidden="true"></i>
+          <span>{{ 'adminLiveTapHintMobile' | tr }}</span>
+        </p>
+      }
+
+      <div class="preview-stage" [attr.data-vp]="previewViewport">
+        <div class="frame-shell">
+          <iframe
+            #previewFrame
+            class="preview-frame"
+            [src]="safePreviewUrl"
+            [attr.title]="'adminPreviewTitle' | tr"
+            (load)="onFrameLoad()"
+          ></iframe>
+        </div>
+      </div>
     </section>
 
-    <aside class="side-panel">
-      <div class="panel-section">
-        <h3>{{ 'adminSelectedElement' | tr }}</h3>
+    <!-- Inspector Panel -->
+    <aside
+      class="side-panel"
+      [class.is-hidden-mobile]="mobilePane === 'preview'"
+    >
+      <!-- Desktop inspector tabs -->
+      <nav class="inspector-tabs" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          class="insp-tab"
+          [class.active]="inspectorTab === 'element'"
+          [attr.aria-selected]="inspectorTab === 'element'"
+          (click)="setInspectorTab('element')"
+        >
+          <i class="bi bi-pencil-square" aria-hidden="true"></i>
+          <span>{{ 'adminSelectedElement' | tr }}</span>
+          @if (selected) {
+            <span class="active-dot" aria-hidden="true"></span>
+          }
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="insp-tab"
+          [class.active]="inspectorTab === 'saved'"
+          [attr.aria-selected]="inspectorTab === 'saved'"
+          (click)="setInspectorTab('saved')"
+        >
+          <i class="bi bi-bookmarks" aria-hidden="true"></i>
+          <span>{{ 'adminSavedEdits' | tr }}</span>
+          <span class="tab-badge">{{ routeEdits.length }}</span>
+        </button>
+      </nav>
+
+      <!-- Element Editor Pane -->
+      <div
+        class="panel-body"
+        [class.is-hidden]="inspectorTab !== 'element'"
+        [class.is-hidden-mobile]="mobilePane !== 'editor'"
+      >
+        <button
+          type="button"
+          class="back-preview-btn"
+          (click)="setMobilePane('preview')"
+        >
+          <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+          <span>{{ 'adminLiveBackToPreview' | tr }}</span>
+        </button>
 
         @if (!selected) {
           <div class="empty-state">
-            {{ 'adminSelectElementHint' | tr }}
+            <span class="empty-icon" aria-hidden="true">
+              <i class="bi bi-cursor"></i>
+            </span>
+            <strong>{{ 'adminSelectedElement' | tr }}</strong>
+            <p>{{ 'adminSelectElementHint' | tr }}</p>
+            @if (routeEdits.length) {
+              <button type="button" class="ghost-btn" (click)="setInspectorTab('saved')">
+                <i class="bi bi-bookmarks" aria-hidden="true"></i>
+                <span>{{ 'adminSavedEdits' | tr }} ({{ routeEdits.length }})</span>
+              </button>
+            }
           </div>
         }
 
         @if (selected) {
           <form class="edit-form" (ngSubmit)="saveSelected()">
-            <label>
-              {{ 'adminLabel' | tr }}
+            <div class="selected-chip">
+              <span class="el-icon" aria-hidden="true">
+                <i class="bi" [class.bi-image]="selected.type === 'image'" [class.bi-fonts]="selected.type === 'text'"></i>
+              </span>
+              <div class="el-meta">
+                <span class="el-type">{{ typeLabel(selected.type) }}</span>
+                <strong>{{ selected.label || ('adminSelectedElement' | tr) }}</strong>
+              </div>
+              <button
+                type="button"
+                class="icon-close-btn"
+                (click)="clearSelection()"
+                [attr.title]="'adminLiveClearSelection' | tr"
+                [attr.aria-label]="'adminLiveClearSelection' | tr"
+              >
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <label class="field">
+              <span class="field-lbl">{{ 'adminLabel' | tr }}</span>
               <input type="text" [(ngModel)]="selected.label" name="label" />
             </label>
-            <label>
-              {{ 'adminSelector' | tr }}
-              <input type="text" [(ngModel)]="selected.selector" name="selector" readonly />
-            </label>
-            <label>
-              {{ 'adminType' | tr }}
-              <select [(ngModel)]="selected.type" name="type">
-                <option value="text">{{ 'adminText' | tr }}</option>
-                <option value="image">{{ 'adminImage' | tr }}</option>
-              </select>
-            </label>
+
+            <div class="field">
+              <span class="field-lbl">{{ 'adminType' | tr }}</span>
+              <div class="type-switch" role="group">
+                <button
+                  type="button"
+                  class="type-btn"
+                  [class.active]="selected.type === 'text'"
+                  [attr.aria-pressed]="selected.type === 'text'"
+                  (click)="selected.type = 'text'"
+                >
+                  <i class="bi bi-fonts" aria-hidden="true"></i>
+                  <span>{{ 'adminText' | tr }}</span>
+                </button>
+                <button
+                  type="button"
+                  class="type-btn"
+                  [class.active]="selected.type === 'image'"
+                  [attr.aria-pressed]="selected.type === 'image'"
+                  (click)="selected.type = 'image'"
+                >
+                  <i class="bi bi-image" aria-hidden="true"></i>
+                  <span>{{ 'adminImage' | tr }}</span>
+                </button>
+              </div>
+            </div>
+
             @if (selected.type === 'text') {
-              <label>
-                {{ 'adminContent' | tr }}
-                <textarea rows="6" [(ngModel)]="selected.value" name="value"></textarea>
+              <label class="field">
+                <span class="field-lbl">{{ 'adminContent' | tr }}</span>
+                <textarea rows="5" [(ngModel)]="selected.value" name="value"></textarea>
               </label>
             }
+
             @if (selected.type === 'image') {
-              <label>
-                {{ 'adminExistingLogoUrl' | tr }}
-                <input type="text" [(ngModel)]="selected.value" name="imageValue" />
-              </label>
+              <div class="img-editor-card">
+                <input
+                  #imgFileInput
+                  type="file"
+                  accept="image/*"
+                  class="visually-hidden"
+                  (change)="onImageSelect($event)"
+                />
+                @if (selectedImagePreview) {
+                  <div class="img-thumb">
+                    <img [src]="selectedImagePreview" [alt]="selected.label" />
+                  </div>
+                }
+                <button
+                  type="button"
+                  class="ghost-btn w-100"
+                  [disabled]="isUploading"
+                  (click)="imgFileInput.click()"
+                >
+                  <i class="bi bi-upload" aria-hidden="true"></i>
+                  <span>{{ isUploading ? ('adminLiveUploading' | tr) : ('adminLiveUploadImage' | tr) }}</span>
+                </button>
+                <label class="field">
+                  <span class="field-lbl">{{ 'adminExistingLogoUrl' | tr }}</span>
+                  <input type="text" class="ltr-input" [(ngModel)]="selected.value" name="imageValue" />
+                </label>
+              </div>
             }
-            @if (selected.type === 'image') {
-              <label>
-                {{ 'adminImage' | tr }}
-                <input type="file" accept="image/*" (change)="onImageSelect($event)" />
-              </label>
-            }
-            <button type="submit" class="primary-btn">{{ 'adminSaveEdit' | tr }}</button>
+
+            <details class="selector-details">
+              <summary>
+                <i class="bi bi-code-slash" aria-hidden="true"></i>
+                <span>{{ 'adminLiveAdvancedSelector' | tr }}</span>
+              </summary>
+              <input type="text" class="ltr-input selector-box" [(ngModel)]="selected.selector" name="selector" readonly />
+            </details>
+
             @if (statusMessage) {
-              <span class="status">{{ statusMessage }}</span>
+              <div
+                class="status-banner"
+                [class.is-error]="statusKind === 'error'"
+                [attr.role]="statusKind === 'error' ? 'alert' : 'status'"
+              >
+                <i class="bi" [class.bi-check-circle]="statusKind === 'success'" [class.bi-exclamation-triangle]="statusKind === 'error'" aria-hidden="true"></i>
+                <span>{{ statusMessage }}</span>
+              </div>
             }
+
+            <div class="form-footer">
+              <button type="submit" class="primary-btn" [disabled]="isSaving || isUploading">
+                <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                <span>{{ isSaving ? ('saving' | tr) : ('adminSaveEdit' | tr) }}</span>
+              </button>
+              <button type="button" class="ghost-btn" (click)="clearSelection()">
+                {{ 'adminLiveClearSelection' | tr }}
+              </button>
+            </div>
           </form>
         }
       </div>
 
-      <div class="panel-section">
-        <div class="section-heading">
-          <h3>{{ 'adminSavedEdits' | tr }}</h3>
+      <!-- Saved Edits Pane -->
+      <div
+        class="panel-body"
+        [class.is-hidden]="inspectorTab !== 'saved'"
+        [class.is-hidden-mobile]="mobilePane !== 'saved'"
+      >
+        <div class="saved-head">
+          <span class="saved-count">{{ 'adminSavedEdits' | tr }} ({{ routeEdits.length }})</span>
           @if (routeEdits.length) {
-            <button type="button" class="danger-link" (click)="clearRoute()">
-              {{ 'adminClearPage' | tr }}
+            <button type="button" class="danger-btn" (click)="clearRoute()">
+              <i class="bi bi-trash3" aria-hidden="true"></i>
+              <span>{{ 'adminClearPage' | tr }}</span>
             </button>
           }
         </div>
 
         @if (!routeEdits.length) {
-          <div class="empty-state">{{ 'adminNoSavedEdits' | tr }}</div>
+          <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">
+              <i class="bi bi-bookmarks"></i>
+            </span>
+            <p>{{ 'adminNoSavedEdits' | tr }}</p>
+          </div>
+        } @else {
+          <div class="edit-list">
+            @for (edit of routeEdits; track edit.id) {
+              <article
+                class="edit-item"
+                [class.is-active]="selected?.selector === edit.selector"
+              >
+                <div class="edit-item-head">
+                  <span class="el-icon sm" aria-hidden="true">
+                    <i class="bi" [class.bi-image]="edit.type === 'image'" [class.bi-fonts]="edit.type === 'text'"></i>
+                  </span>
+                  <div class="el-meta">
+                    <strong>{{ edit.label }}</strong>
+                    <span>{{ typeLabel(edit.type) }} · {{ edit.updatedAt | date : 'short' }}</span>
+                  </div>
+                </div>
+                <div class="item-actions">
+                  <button type="button" class="ghost-btn" (click)="editRecord(edit)">
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                    <span>{{ 'edit' | tr }}</span>
+                  </button>
+                  <button type="button" class="danger-btn" (click)="deleteRecord(edit)">
+                    <i class="bi bi-trash3" aria-hidden="true"></i>
+                    <span>{{ 'delete' | tr }}</span>
+                  </button>
+                </div>
+              </article>
+            }
+          </div>
         }
-
-        <div class="edit-list">
-          @for (edit of routeEdits; track edit) {
-            <article class="edit-item">
-              <div>
-                <strong>{{ edit.label }}</strong>
-                <span>{{ typeLabel(edit.type) }} · {{ edit.updatedAt | date : "short" }}</span>
-              </div>
-              <div class="item-actions">
-                <button type="button" (click)="editRecord(edit)">{{ 'edit' | tr }}</button>
-                <button type="button" class="danger" (click)="deleteRecord(edit)">{{ 'delete' | tr }}</button>
-              </div>
-            </article>
-          }
-        </div>
       </div>
     </aside>
   </div>

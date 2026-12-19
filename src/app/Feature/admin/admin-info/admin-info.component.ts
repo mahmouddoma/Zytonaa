@@ -36,6 +36,25 @@ export class AdminInfoComponent implements OnInit {
   isSaving = false;
   submitSuccess = false;
   submitError = '';
+  activeTab: 'basic' | 'links' | 'addresses' | 'phones' = 'basic';
+
+  setTab(tab: 'basic' | 'links' | 'addresses' | 'phones'): void {
+    this.activeTab = tab;
+  }
+
+  hasTabError(tab: 'basic' | 'links' | 'addresses' | 'phones'): boolean {
+    if (!this.infoForm) return false;
+    if (tab === 'basic') {
+      return Boolean(this.infoForm.get('companyNameAr')?.invalid);
+    }
+    if (tab === 'links') {
+      return Boolean(this.infoForm.get('email')?.invalid);
+    }
+    if (tab === 'addresses') {
+      return this.addresses.invalid;
+    }
+    return this.phones.invalid;
+  }
 
   constructor(
     private fb: FormBuilder,
@@ -96,7 +115,7 @@ export class AdminInfoComponent implements OnInit {
       },
       error: (err) => {
         logError('Could not load main info', err);
-        this.submitError = this.t('adminCouldNotLoadCompany');
+
         this.isLoading = false;
       },
     });
@@ -211,14 +230,13 @@ export class AdminInfoComponent implements OnInit {
       next: (info) => {
         this.patchForm(info);
         this.selectedLogo = null;
-        this.submitSuccess = true;
+
         this.isSaving = false;
-        setTimeout(() => (this.submitSuccess = false), 3000);
+
       },
       error: (err) => {
         logError('Could not save main info', err);
-        this.submitError =
-          err?.error?.message || err?.error || this.t('adminCouldNotSaveCompany');
+
         this.isSaving = false;
       },
     });

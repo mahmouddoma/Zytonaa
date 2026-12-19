@@ -1,186 +1,215 @@
 <div class="products-container container-fluid px-0">
-  <div class="header-row d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-3 mb-4">
-    <h2 class="page-title">{{ 'adminProducts' | tr }}</h2>
-    <button class="add-btn" type="button" (click)="openAddModal()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M12 5V19M5 12H19"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          />
-        </svg>
-        {{ 'adminAddProduct' | tr }}
-      </button>
-    </div>
+  <h2 class="visually-hidden">{{ 'adminProducts' | tr }}</h2>
 
-    @if (!showModal && operationError) {
-      <div class="alert alert-danger" role="alert">{{ operationError }}</div>
+  @if (!showModal && operationError) {
+    <div class="alert alert-danger" role="alert">{{ operationError }}</div>
+  }
+  <app-admin-list-controls
+    [loading]="isListLoading"
+    [error]="listError"
+    [itemCount]="displayedProducts.length"
+    [page]="page"
+    [totalPages]="totalPages"
+    label="adminProducts"
+    (retry)="loadProducts()"
+    (pageChange)="goToPage($event)"
+    (searchChange)="applySearch($event)"
+  >
+    @if (categories.length) {
+      <select
+        class="toolbar-filter"
+        [(ngModel)]="selectedCategoryId"
+        [attr.aria-label]="'adminProductCategory' | tr"
+      >
+        <option value="">{{ 'adminAllCategories' | tr }}</option>
+        @for (category of categories; track category.id) {
+          <option [value]="category.id">{{ category.name }}</option>
+        }
+      </select>
     }
-    @if (!showModal && operationSuccess) {
-      <div class="alert alert-success" role="status">{{ operationSuccess }}</div>
-    }
-    <app-admin-list-controls [loading]="isListLoading" [error]="listError" [itemCount]="products.length" [page]="page" [totalPages]="totalPages" label="adminProducts" (retry)="loadProducts()" (pageChange)="goToPage($event)" (searchChange)="applySearch($event)"></app-admin-list-controls>
-    @if (!isListLoading && !listError) {
-      <div class="products-grid">
-        @for (product of products; track product) {
-          <div class="product-card">
+    <button class="add-btn" type="button" (click)="openAddModal()">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i>
+      <span>{{ 'adminAddProduct' | tr }}</span>
+    </button>
+  </app-admin-list-controls>
+  @if (!isListLoading && !listError) {
+    <div class="products-grid">
+      @for (product of displayedProducts; track product.id ?? product) {
+        @let categoryName = getCategoryName(product.categoryId);
+        <article class="product-card" [class.is-inactive]="product.isActive === false">
+          <div class="product-body">
             <div class="product-image">
               <img [src]="product.img" [alt]="product.name" (error)="useFallbackImage($event)" />
             </div>
             <div class="product-info">
-              <h3>{{ product.name }}</h3>
-              <p>
-                {{ product.desc | slice : 0 : 100
-                }}{{ product.desc.length > 100 ? "..." : "" }}
-              </p>
-            </div>
-            <div class="product-actions">
-              <button class="edit-btn" (click)="openEditModal(product)">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    />
-                    <path
-                      d="M18.5 2.5C18.8978 2.10217 19.4374 1.87868 20 1.87868C20.5626 1.87868 21.1022 2.10217 21.5 2.5C21.8978 2.89782 22.1213 3.43739 22.1213 4C22.1213 4.56261 21.8978 5.10217 21.5 5.5L12 15L8 16L9 12L18.5 2.5Z"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      />
-                    </svg>
-                    {{ 'edit' | tr }}
-                  </button>
-                  <button class="delete-btn" (click)="deleteProduct(product)">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M3 6H5H21M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        />
-                      </svg>
-                      {{ 'delete' | tr }}
-                    </button>
-                  </div>
-                </div>
+              <div class="product-head">
+                <h3>{{ product.name }}</h3>
+                @if (product.isActive === false) {
+                  <span class="status-badge is-inactive">{{ 'adminInactive' | tr }}</span>
+                }
+              </div>
+              @if (categoryName) {
+                <span class="category-chip">{{ categoryName }}</span>
               }
+              <p>{{ product.desc }}</p>
             </div>
-          }
+          </div>
+          <div class="product-actions">
+            <button class="edit-btn" type="button" (click)="openEditModal(product)">
+              <i class="bi bi-pencil-square" aria-hidden="true"></i>
+              <span>{{ 'edit' | tr }}</span>
+            </button>
+            <button class="delete-btn" type="button" (click)="deleteProduct(product)">
+              <i class="bi bi-trash3" aria-hidden="true"></i>
+              <span>{{ 'delete' | tr }}</span>
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
 
-          <!-- Modal -->
-          @if (showModal) {
-            <div class="modal-overlay" (click)="closeModal()">
-              <div class="modal-content" (click)="$event.stopPropagation()">
-                <div class="modal-header">
-                  <h3>{{ editMode ? ('adminEditProduct' | tr) : ('adminAddProduct' | tr) }}</h3>
-                  <button class="close-modal-btn" (click)="closeModal()">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M18 6L6 18M6 6L18 18"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        />
-                      </svg>
-                    </button>
+  <!-- Modal -->
+  @if (showModal) {
+    <div class="modal-overlay" (click)="closeModal()">
+      <div
+        class="modal-content product-modal"
+        role="dialog"
+        aria-modal="true"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="modal-header">
+          <h3>{{ editMode ? ('adminEditProduct' | tr) : ('adminAddProduct' | tr) }}</h3>
+          <button
+            class="close-modal-btn"
+            type="button"
+            (click)="closeModal()"
+            [attr.aria-label]="'closeAria' | tr"
+          >
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <form class="modal-form" (ngSubmit)="saveProduct()">
+          <div class="modal-body-scroll">
+            @if (operationError) {
+              <div class="alert alert-danger" role="alert">{{ operationError }}</div>
+            }
+
+            <div class="field-grid-2">
+              <div class="form-group">
+                <label>{{ 'adminProductNameAr' | tr }}</label>
+                <input
+                  type="text"
+                  [(ngModel)]="formData.nameAr"
+                  name="nameAr"
+                  [placeholder]="'adminProductNameArPlaceholder' | tr"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>{{ 'adminProductNameEn' | tr }}</label>
+                <input
+                  type="text"
+                  class="ltr-field"
+                  [(ngModel)]="formData.nameEn"
+                  name="nameEn"
+                  [placeholder]="'adminProductNameEnPlaceholder' | tr"
+                />
+              </div>
+            </div>
+
+            <div class="field-grid-meta">
+              <div class="form-group">
+                <label>{{ 'adminProductCategory' | tr }}</label>
+                <select [(ngModel)]="formData.categoryId" name="categoryId">
+                  <option [ngValue]="null">{{ 'adminNoCategory' | tr }}</option>
+                  @for (category of categories; track category.id) {
+                    <option [ngValue]="category.id">{{ category.name }}</option>
+                  }
+                </select>
+              </div>
+              <div class="form-group">
+                <label>{{ 'adminDisplayOrder' | tr }}</label>
+                <input
+                  type="number"
+                  min="0"
+                  [(ngModel)]="formData.displayOrder"
+                  name="displayOrder"
+                  [placeholder]="'adminDisplayOrderPlaceholder' | tr"
+                />
+              </div>
+              <label class="checkbox-group active-toggle">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="formData.isActive"
+                  name="isActive"
+                />
+                <span>{{ 'adminActive' | tr }}</span>
+              </label>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="form-group">
+                <label>{{ 'adminDescriptionAr' | tr }}</label>
+                <textarea
+                  [(ngModel)]="formData.descriptionAr"
+                  name="descriptionAr"
+                  [placeholder]="'adminProductDescriptionArPlaceholder' | tr"
+                  rows="3"
+                  required
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label>{{ 'adminDescriptionEn' | tr }}</label>
+                <textarea
+                  class="ltr-field"
+                  [(ngModel)]="formData.descriptionEn"
+                  name="descriptionEn"
+                  [placeholder]="'adminProductDescriptionEnPlaceholder' | tr"
+                  rows="3"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-group image-field">
+              <span class="field-label">{{ 'adminImage' | tr }}</span>
+              <div class="image-picker-row">
+                @if (formData.img) {
+                  <div class="image-preview">
+                    <img [src]="formData.img" [alt]="'adminImage' | tr" />
                   </div>
-                  <form class="modal-form" (ngSubmit)="saveProduct()">
-                    @if (operationError) {
-                      <div class="alert alert-danger" role="alert">{{ operationError }}</div>
-                    }
-                    <div class="form-group">
-                      <label>{{ 'adminProductNameAr' | tr }}</label>
-                      <input
-                        type="text"
-                        [(ngModel)]="formData.nameAr"
-                        name="nameAr"
-                        [placeholder]="'adminProductNameArPlaceholder' | tr"
-                        required
-                        />
-                      </div>
-                      <div class="form-group">
-                        <label>{{ 'adminProductNameEn' | tr }}</label>
-                        <input
-                          type="text"
-                          class="ltr-field"
-                          [(ngModel)]="formData.nameEn"
-                          name="nameEn"
-                          [placeholder]="'adminProductNameEnPlaceholder' | tr"
-                          />
-                        </div>
-                        <div class="form-group">
-                          <label>{{ 'adminProductCategory' | tr }}</label>
-                          <select [(ngModel)]="formData.categoryId" name="categoryId">
-                            <option [ngValue]="null">{{ 'adminNoCategory' | tr }}</option>
-                            @for (category of categories; track category) {
-                              <option [ngValue]="category.id">
-                                {{ category.name }}
-                              </option>
-                            }
-                          </select>
-                        </div>
-                        <div class="form-group">
-                          <label>{{ 'adminDescriptionAr' | tr }}</label>
-                          <textarea
-                            [(ngModel)]="formData.descriptionAr"
-                            name="descriptionAr"
-                            [placeholder]="'adminProductDescriptionArPlaceholder' | tr"
-                            rows="4"
-                            required
-                          ></textarea>
-                        </div>
-                        <div class="form-group">
-                          <label>{{ 'adminDescriptionEn' | tr }}</label>
-                          <textarea
-                            class="ltr-field"
-                            [(ngModel)]="formData.descriptionEn"
-                            name="descriptionEn"
-                            [placeholder]="'adminProductDescriptionEnPlaceholder' | tr"
-                            rows="4"
-                          ></textarea>
-                        </div>
-                        <div class="form-row">
-                          <div class="form-group">
-                            <label>{{ 'adminDisplayOrder' | tr }}</label>
-                            <input
-                              type="number"
-                              min="0"
-                              [(ngModel)]="formData.displayOrder"
-                              name="displayOrder"
-                              [placeholder]="'adminDisplayOrderPlaceholder' | tr"
-                              />
-                            </div>
-                            <label class="checkbox-group">
-                              <input
-                                type="checkbox"
-                                [(ngModel)]="formData.isActive"
-                                name="isActive"
-                                />
-                                <span>{{ 'adminActive' | tr }}</span>
-                              </label>
-                            </div>
-                            <div class="form-group">
-                              <label>{{ 'adminImage' | tr }}</label>
-                              <input
-                                type="file"
-                                accept="image/*"
-                                (change)="onImageSelect($event)"
-                                />
-                                @if (formData.img) {
-                                  <div class="image-preview">
-                                    <img [src]="formData.img" [alt]="'adminImage' | tr" />
-                                  </div>
-                                }
-                              </div>
-                              <div class="modal-actions">
-                                <button type="button" class="cancel-btn" (click)="closeModal()">
-                                  {{ 'cancel' | tr }}
-                                </button>
-                                <button type="submit" class="save-btn">
-                                  {{ editMode ? ('update' | tr) : ('save' | tr) }}
-                                </button>
-                              </div>
-                            </form>
-                          </div>
-                        </div>
-                      }
+                }
+                <label class="file-drop-control" for="product-image-input">
+                  <input
+                    id="product-image-input"
+                    type="file"
+                    accept="image/*"
+                    class="visually-hidden"
+                    (change)="onImageSelect($event)"
+                  />
+                  <span class="file-trigger">
+                    <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+                    <span>{{ 'adminChooseFile' | tr }}</span>
+                  </span>
+                  <span class="file-name">
+                    {{ selectedFile?.name || ('adminNoFileChosen' | tr) }}
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="cancel-btn" (click)="closeModal()">
+              {{ 'cancel' | tr }}
+            </button>
+            <button type="submit" class="save-btn">
+              {{ editMode ? ('update' | tr) : ('save' | tr) }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
                     </div>

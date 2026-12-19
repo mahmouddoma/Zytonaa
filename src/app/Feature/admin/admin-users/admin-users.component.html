@@ -1,102 +1,188 @@
 <div class="users-container container-fluid px-0">
-  <div class="header-row d-flex flex-column flex-md-row align-items-stretch align-items-md-start justify-content-between gap-3 mb-4">
-    <div>
-      <h2 class="page-title">{{ 'adminUsers' | tr }}</h2>
+  <h2 class="visually-hidden">{{ 'adminUsers' | tr }}</h2>
+
+  <header class="toolbar-card">
+    <div class="title-wrap">
+      <span class="head-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
       <p class="page-subtitle">{{ 'adminUsersSubtitle' | tr }}</p>
     </div>
 
-    <button class="add-btn" type="button" (click)="openAddModal()">
-      <span>+</span>
-      {{ 'adminAddAdmin' | tr }}
-    </button>
-  </div>
+    <div class="actions">
+      <button class="toggle-btn" type="button" (click)="ownPasswordNotice = ''; showOwnPassword = true">
+        <i class="bi bi-key" aria-hidden="true"></i>
+        <span>{{ languageService.language === 'ar' ? 'تغيير كلمة مروري' : 'Change my password' }}</span>
+      </button>
+      @if (canManage) {
+        <button class="add-btn" type="button" (click)="openAddModal()">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          <span>{{ 'adminAddAdmin' | tr }}</span>
+        </button>
+      }
+    </div>
+  </header>
 
   @if (errorMessage) {
-    <div class="alert error">{{ errorMessage }}</div>
-    <button type="button" (click)="loadUsers()">{{ languageService.language === 'ar' ? 'إعادة المحاولة' : 'Retry' }}</button>
+    <div class="alert error retry-bar" role="alert">
+      <span>{{ errorMessage }}</span>
+      <button type="button" class="toggle-btn" (click)="loadUsers()">{{ languageService.language === 'ar' ? 'إعادة المحاولة' : 'Retry' }}</button>
+    </div>
   }
   @if (detachedError) { <div class="alert error" role="alert">{{ detachedError }}</div> }
+  @if (ownPasswordNotice) { <div class="alert success" role="status"><i class="bi bi-check-circle" aria-hidden="true"></i><span>{{ ownPasswordNotice }}</span></div> }
+
+  @if (showOwnPassword) {
+    <div class="modal-overlay" (click)="closeOwnPassword()">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="ownPasswordTitle" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3 id="ownPasswordTitle">{{ languageService.language === 'ar' ? 'تغيير كلمة مروري' : 'Change my password' }}</h3>
+          <button type="button" class="close-modal-btn" (click)="closeOwnPassword()" [disabled]="ownPasswordSaving" [attr.aria-label]="'closeAria' | tr">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </div>
+        <form class="modal-form" (ngSubmit)="changeOwnPassword()">
+          @if (ownPasswordError) { <div class="alert error" role="alert">{{ ownPasswordError }}</div> }
+          <div class="form-group"><label for="ownCurrent">{{ languageService.language === 'ar' ? 'كلمة المرور الحالية' : 'Current password' }}</label><input id="ownCurrent" name="ownCurrent" type="password" [(ngModel)]="ownCurrentPassword" autocomplete="current-password" required /></div>
+          <div class="form-group"><label for="ownNew">{{ languageService.language === 'ar' ? 'كلمة المرور الجديدة' : 'New password' }}</label><input id="ownNew" name="ownNew" type="password" [(ngModel)]="ownNewPassword" autocomplete="new-password" minlength="12" maxlength="128" required /></div>
+          <div class="form-group"><label for="ownConfirm">{{ languageService.language === 'ar' ? 'تأكيد كلمة المرور' : 'Confirm password' }}</label><input id="ownConfirm" name="ownConfirm" type="password" [(ngModel)]="ownConfirmPassword" autocomplete="new-password" minlength="12" maxlength="128" required /></div>
+          <div class="modal-actions">
+            <button type="button" class="cancel-btn" (click)="closeOwnPassword()" [disabled]="ownPasswordSaving">{{ 'cancel' | tr }}</button>
+            <button type="submit" class="save-btn" [disabled]="ownPasswordSaving">{{ 'save' | tr }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
 
   <div class="users-panel">
     @if (isLoading) {
-      <div class="loading">{{ 'loading' | tr }}</div>
+      <div class="loading" role="status"><span class="spinner" aria-hidden="true"></span><span>{{ 'loading' | tr }}</span></div>
     }
 
     @if (!isLoading) {
-      <div class="table-responsive users-table-wrapper">
-        <table class="users-table table table-hover align-middle mb-0">
+      <div class="desktop-table-wrap">
+        <table class="users-table">
           <thead>
             <tr>
               <th>{{ 'name' | tr }}</th>
               <th>{{ 'email' | tr }}</th>
               <th>{{ 'status' | tr }}</th>
               <th>{{ 'adminLastLogin' | tr }}</th>
-              <th>{{ 'actions' | tr }}</th>
+              @if (canManage) { <th>{{ 'actions' | tr }}</th> }
             </tr>
           </thead>
           <tbody>
-            @for (user of users; track user) {
+            @for (user of users; track user.id) {
               <tr>
-                <td>{{ user.displayName }}</td>
-                <td>{{ user.email }}</td>
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar" aria-hidden="true">{{ (user.displayName || user.email || '?').slice(0, 1).toUpperCase() }}</span>
+                    <div class="user-meta">
+                      <strong>{{ user.displayName }}</strong>
+                      @if (user.isPrimary) {
+                        <span class="primary-badge">{{ languageService.language === 'ar' ? 'المدير الأساسي' : 'Primary' }}</span>
+                      }
+                    </div>
+                  </div>
+                </td>
+                <td class="ltr-cell">{{ user.email }}</td>
                 <td>
                   <span class="status" [class.active]="user.isActive" [class.inactive]="!user.isActive">
                     {{ user.isActive ? ('adminActive' | tr) : ('adminDisabled' | tr) }}
                   </span>
                 </td>
-                <td>{{ user.lastLoginAtUtc ? (user.lastLoginAtUtc | date : "medium") : "-" }}</td>
-                <td>
-                  <div class="actions">
-                    <button type="button" class="edit-btn" [disabled]="isAccountBlocked(user.id)" (click)="openEditModal(user)">{{ 'edit' | tr }}</button>
-                    <button type="button" class="toggle-btn" [disabled]="isAccountBlocked(user.id)" (click)="toggleActive(user)">
-                      {{ user.isActive ? ('adminDisable' | tr) : ('adminEnable' | tr) }}
-                    </button>
-                    <button type="button" class="delete-btn" [disabled]="isAccountBlocked(user.id)" (click)="deleteUser(user)">{{ 'delete' | tr }}</button>
-                  </div>
-                  @if (rowErrors[user.id]) { <div class="alert error" role="alert">{{ rowErrors[user.id] }}</div> }
-                </td>
+                <td class="date-cell">{{ user.lastLoginAtUtc ? (user.lastLoginAtUtc | date : 'medium') : '-' }}</td>
+                @if (canManage) {
+                  <td>
+                    <div class="actions">
+                      <button type="button" class="edit-btn" [disabled]="isAccountBlocked(user.id)" (click)="openEditModal(user)">{{ 'edit' | tr }}</button>
+                      @if (!user.isPrimary) {
+                        <button type="button" class="toggle-btn" [disabled]="isAccountBlocked(user.id)" (click)="openResetModal(user)">{{ languageService.language === 'ar' ? 'إعادة تعيين كلمة المرور' : 'Reset password' }}</button>
+                        <button type="button" class="toggle-btn" [disabled]="isAccountBlocked(user.id)" (click)="toggleActive(user)">{{ user.isActive ? ('adminDisable' | tr) : ('adminEnable' | tr) }}</button>
+                        <button type="button" class="delete-btn" [disabled]="isAccountBlocked(user.id)" (click)="deleteUser(user)">{{ 'delete' | tr }}</button>
+                      }
+                    </div>
+                    @if (rowErrors[user.id]) { <div class="alert error row-err" role="alert">{{ rowErrors[user.id] }}</div> }
+                  </td>
+                }
               </tr>
             }
           </tbody>
         </table>
       </div>
+
+      <ul class="mobile-user-list">
+        @for (user of users; track user.id) {
+          <li class="mobile-user-row">
+            <div class="mobile-user-top">
+              <div class="user-cell">
+                <span class="avatar" aria-hidden="true">{{ (user.displayName || user.email || '?').slice(0, 1).toUpperCase() }}</span>
+                <div class="user-meta">
+                  <strong>{{ user.displayName }}</strong>
+                  <span class="ltr-cell">{{ user.email }}</span>
+                </div>
+              </div>
+              <span class="status" [class.active]="user.isActive" [class.inactive]="!user.isActive">
+                {{ user.isActive ? ('adminActive' | tr) : ('adminDisabled' | tr) }}
+              </span>
+            </div>
+            <div class="mobile-user-sub">
+              @if (user.isPrimary) {
+                <span class="primary-badge">{{ languageService.language === 'ar' ? 'المدير الأساسي' : 'Primary' }}</span>
+              }
+              <span class="date-cell">{{ 'adminLastLogin' | tr }}: {{ user.lastLoginAtUtc ? (user.lastLoginAtUtc | date : 'short') : '-' }}</span>
+            </div>
+            @if (canManage) {
+              <div class="actions mobile-actions">
+                <button type="button" class="edit-btn" [disabled]="isAccountBlocked(user.id)" (click)="openEditModal(user)">{{ 'edit' | tr }}</button>
+                @if (!user.isPrimary) {
+                  <button type="button" class="toggle-btn" [disabled]="isAccountBlocked(user.id)" (click)="openResetModal(user)">{{ languageService.language === 'ar' ? 'إعادة تعيين كلمة المرور' : 'Reset password' }}</button>
+                  <button type="button" class="toggle-btn" [disabled]="isAccountBlocked(user.id)" (click)="toggleActive(user)">{{ user.isActive ? ('adminDisable' | tr) : ('adminEnable' | tr) }}</button>
+                  <button type="button" class="delete-btn" [disabled]="isAccountBlocked(user.id)" (click)="deleteUser(user)">{{ 'delete' | tr }}</button>
+                }
+              </div>
+              @if (rowErrors[user.id]) { <div class="alert error row-err" role="alert">{{ rowErrors[user.id] }}</div> }
+            }
+          </li>
+        }
+      </ul>
     }
   </div>
 
   @if (showModal) {
     <div class="modal-overlay" (click)="closeModal()">
-      <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-content" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
         <div class="modal-header">
-          <h3>{{ editMode ? ('adminEditAdmin' | tr) : ('adminAddAdmin' | tr) }}</h3>
-          <button class="close-modal-btn" type="button" (click)="closeModal()" [attr.aria-label]="'closeAria' | tr">x</button>
+          <h3>{{ resetMode ? (languageService.language === 'ar' ? 'إعادة تعيين كلمة المرور' : 'Reset password') : (editMode ? ('adminEditAdmin' | tr) : ('adminAddAdmin' | tr)) }}</h3>
+          <button class="close-modal-btn" type="button" (click)="closeModal()" [attr.aria-label]="'closeAria' | tr">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
         </div>
         <form class="modal-form" (ngSubmit)="saveUser()">
           @if (conflictUser) {
-            <div role="alert">Current account values: {{ conflictUser.displayName }} | {{ conflictUser.email }} | {{ conflictUser.username }} | {{ conflictUser.isActive ? "Active" : "Inactive" }}
-              <button type="button" (click)="acceptCurrentVersion()">Review my edits and retry</button>
+            <div class="alert error" role="alert">
+              <span>Current account values: {{ conflictUser.displayName }} | {{ conflictUser.email }} | {{ conflictUser.username }} | {{ conflictUser.isActive ? 'Active' : 'Inactive' }}</span>
+              <button type="button" class="toggle-btn" (click)="acceptCurrentVersion()">Review my edits and retry</button>
             </div>
           }
           @if (modalError) { <div class="alert error" role="alert">{{ modalError }}</div> }
-          <div class="form-group">
-            <label>{{ 'adminDisplayName' | tr }}</label>
-            <input type="text" name="displayName" [(ngModel)]="form.displayName" required />
-          </div>
-          <div class="form-group">
-            <label>{{ 'email' | tr }}</label>
-            <input type="email" name="email" [(ngModel)]="form.email" required />
-          </div>
-          <div class="form-group">
-            <label for="adminUsername">{{ languageService.language === 'ar' ? 'اسم المستخدم' : 'Username' }}</label>
-            <input id="adminUsername" type="text" name="username" [(ngModel)]="form.username" maxlength="100" autocomplete="off" required />
-          </div>
-          <div class="form-group">
-            <label for="temporaryPassword">{{ languageService.language === 'ar' ? (editMode ? 'كلمة مرور مؤقتة جديدة (اختياري)' : 'كلمة المرور المؤقتة') : (editMode ? 'New temporary password (optional)' : 'Temporary password') }}</label>
-            <input id="temporaryPassword" type="password" name="temporaryPassword" [(ngModel)]="form.temporaryPassword" minlength="12" maxlength="128" autocomplete="new-password" [required]="!editMode" />
-          </div>
-          <label class="checkbox-row">
-            <input type="checkbox" name="isActive" [(ngModel)]="form.isActive" />
-            {{ 'adminActiveAdmin' | tr }}
-          </label>
+          @if (!resetMode) {
+            <div class="form-group"><label>{{ 'adminDisplayName' | tr }}</label><input type="text" name="displayName" [(ngModel)]="form.displayName" required /></div>
+            <div class="form-group"><label>{{ 'email' | tr }}</label><input type="email" name="email" class="ltr-input" [(ngModel)]="form.email" required [disabled]="!!selectedUser?.isPrimary" /></div>
+            <div class="form-group"><label for="adminUsername">{{ languageService.language === 'ar' ? 'اسم المستخدم' : 'Username' }}</label><input id="adminUsername" type="text" name="username" class="ltr-input" [(ngModel)]="form.username" maxlength="100" autocomplete="off" required /></div>
+          }
+          @if (!editMode || resetMode) {
+            <div class="form-group">
+              <label for="temporaryPassword">{{ languageService.language === 'ar' ? 'كلمة المرور المؤقتة' : 'Temporary password' }}</label>
+              <input id="temporaryPassword" type="password" name="temporaryPassword" [(ngModel)]="form.temporaryPassword" minlength="12" maxlength="128" autocomplete="new-password" required />
+              @if (resetMode) { <small class="field-hint">{{ languageService.language === 'ar' ? 'سلّم كلمة المرور المؤقتة للمدير بطريقة آمنة؛ سيُطلب منه تغييرها عند الدخول.' : 'Share this temporary password securely. The admin must change it at sign-in.' }}</small> }
+            </div>
+          }
+          @if (!resetMode) {
+            <label class="checkbox-row">
+              <input type="checkbox" name="isActive" [(ngModel)]="form.isActive" [disabled]="!!selectedUser?.isPrimary" />
+              <span>{{ 'adminActiveAdmin' | tr }}</span>
+            </label>
+          }
           <div class="modal-actions">
             <button type="button" class="cancel-btn" (click)="closeModal()">{{ 'cancel' | tr }}</button>
             <button type="submit" class="save-btn" [disabled]="isSaving">{{ editMode ? ('update' | tr) : ('save' | tr) }}</button>

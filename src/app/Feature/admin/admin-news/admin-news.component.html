@@ -1,174 +1,191 @@
 <div class="news-container container-fluid px-0">
-  <div class="header-row d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-3 mb-4">
-    <h2 class="page-title">{{ 'adminNews' | tr }}</h2>
+  <h2 class="visually-hidden">{{ 'adminNews' | tr }}</h2>
+
+  @if (!showModal && operationError) {
+    <div class="alert alert-danger" role="alert">{{ operationError }}</div>
+  }
+  <app-admin-list-controls
+    [loading]="isListLoading"
+    [error]="listError"
+    [itemCount]="newsArticles.length"
+    [page]="page"
+    [totalPages]="totalPages"
+    label="adminNews"
+    (retry)="loadNews()"
+    (pageChange)="goToPage($event)"
+    (searchChange)="applySearch($event)"
+  >
     <button class="add-btn" type="button" (click)="openAddModal()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M12 5V19M5 12H19"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          />
-        </svg>
-        {{ 'adminAddArticle' | tr }}
-      </button>
-    </div>
+      <i class="bi bi-plus-lg" aria-hidden="true"></i>
+      <span>{{ 'adminAddArticle' | tr }}</span>
+    </button>
+  </app-admin-list-controls>
 
-    @if (!showModal && operationError) {
-      <div class="alert alert-danger" role="alert">{{ operationError }}</div>
-    }
-    @if (!showModal && operationSuccess) {
-      <div class="alert alert-success" role="status">{{ operationSuccess }}</div>
-    }
-    <app-admin-list-controls [loading]="isListLoading" [error]="listError" [itemCount]="newsArticles.length" [page]="page" [totalPages]="totalPages" label="adminNews" (retry)="loadNews()" (pageChange)="goToPage($event)" (searchChange)="applySearch($event)"></app-admin-list-controls>
-    @if (!isListLoading && !listError) {
-      <div class="news-list">
-        @for (article of newsArticles; track article) {
-          <div class="news-card">
-            <div class="news-image">
-              <img [src]="article.image" [alt]="article.title" />
-            </div>
-            <div class="news-content">
+  @if (!isListLoading && !listError) {
+    <div class="news-list">
+      @for (article of newsArticles; track article.id ?? article) {
+        <article class="news-card" [class.is-draft]="article.isPublished === false">
+          <div class="news-image">
+            <img [src]="article.image" [alt]="article.title" />
+          </div>
+          <div class="news-content">
+            <div class="news-head">
               <h3>{{ article.title }}</h3>
-              <p class="news-date">{{ article.publishDate | date : "yyyy/MM/dd" }}</p>
-              <p class="news-text">
-                {{ article.content | slice : 0 : 150
-                }}{{ article.content.length > 150 ? "..." : "" }}
-              </p>
-              <div class="news-actions">
-                <button class="edit-btn" (click)="openEditModal(article)">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      />
-                      <path
-                        d="M18.5 2.5C18.8978 2.10217 19.4374 1.87868 20 1.87868C20.5626 1.87868 21.1022 2.10217 21.5 2.5C21.8978 2.89782 22.1213 3.43739 22.1213 4C22.1213 4.56261 21.8978 5.10217 21.5 5.5L12 15L8 16L9 12L18.5 2.5Z"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        />
-                      </svg>
-                      {{ 'edit' | tr }}
-                    </button>
-                    <button class="delete-btn" (click)="deleteArticle(article)">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M3 6H5H21M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          />
-                        </svg>
-                        {{ 'delete' | tr }}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              }
+              <span class="news-badge" [class.is-draft]="article.isPublished === false">
+                {{ (article.isPublished === false ? 'adminDraft' : 'adminPublished') | tr }}
+              </span>
             </div>
-          }
+            <p class="news-date">
+              <i class="bi bi-calendar3" aria-hidden="true"></i>
+              <span>{{ article.publishDate | date:'yyyy/MM/dd' }}</span>
+            </p>
+            <p class="news-text">{{ article.content }}</p>
+            <div class="news-actions">
+              <button class="edit-btn" type="button" (click)="openEditModal(article)">
+                <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                <span>{{ 'edit' | tr }}</span>
+              </button>
+              <button class="delete-btn" type="button" (click)="deleteArticle(article)">
+                <i class="bi bi-trash3" aria-hidden="true"></i>
+                <span>{{ 'delete' | tr }}</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
 
-          <!-- Modal -->(
-          @if (showModal) {
-            <div class="modal-overlay" (click)="closeModal()">
-              <div class="modal-content" (click)="$event.stopPropagation()">
-                <div class="modal-header">
-                  <h3>{{ editMode ? ('adminEditArticle' | tr) : ('adminAddArticle' | tr) }}</h3>
-                  <button class="close-modal-btn" (click)="closeModal()">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M18 6L6 18M6 6L18 18"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        />
-                      </svg>
-                    </button>
+  @if (showModal) {
+    <div class="modal-overlay" (click)="closeModal()">
+      <div
+        class="modal-content news-modal"
+        role="dialog"
+        aria-modal="true"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="modal-header">
+          <h3>{{ editMode ? ('adminEditArticle' | tr) : ('adminAddArticle' | tr) }}</h3>
+          <button
+            class="close-modal-btn"
+            type="button"
+            (click)="closeModal()"
+            [attr.aria-label]="'closeAria' | tr"
+          >
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <form class="modal-form" (ngSubmit)="saveArticle()">
+          <div class="modal-body-scroll">
+            @if (operationError) {
+              <div class="alert alert-danger" role="alert">{{ operationError }}</div>
+            }
+
+            <div class="field-grid-2">
+              <div class="form-group">
+                <label>{{ 'adminArticleTitleAr' | tr }}</label>
+                <input
+                  type="text"
+                  [(ngModel)]="formData.titleAr"
+                  name="titleAr"
+                  [placeholder]="'adminArticleTitleArPlaceholder' | tr"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>{{ 'adminArticleTitleEn' | tr }}</label>
+                <input
+                  type="text"
+                  class="ltr-field"
+                  [(ngModel)]="formData.titleEn"
+                  name="titleEn"
+                  [placeholder]="'adminArticleTitleEnPlaceholder' | tr"
+                />
+              </div>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="form-group">
+                <label>{{ 'adminContentAr' | tr }}</label>
+                <textarea
+                  [(ngModel)]="formData.contentAr"
+                  name="contentAr"
+                  [placeholder]="'adminArticleContentArPlaceholder' | tr"
+                  rows="4"
+                  required
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label>{{ 'adminContentEn' | tr }}</label>
+                <textarea
+                  class="ltr-field"
+                  [(ngModel)]="formData.contentEn"
+                  name="contentEn"
+                  [placeholder]="'adminArticleContentEnPlaceholder' | tr"
+                  rows="4"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="field-grid-meta">
+              <div class="form-group">
+                <label>{{ 'adminPublishDate' | tr }}</label>
+                <input
+                  type="datetime-local"
+                  class="ltr-field"
+                  [(ngModel)]="formData.publishDateUtc"
+                  name="publishDateUtc"
+                />
+              </div>
+              <label class="checkbox-group active-toggle">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="formData.isPublished"
+                  name="isPublished"
+                />
+                <span>{{ 'adminPublished' | tr }}</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <span class="field-label">{{ 'adminImage' | tr }}</span>
+              <div class="image-picker-row">
+                @if (formData.image) {
+                  <div class="image-preview">
+                    <img [src]="formData.image" [alt]="'adminImage' | tr" />
                   </div>
-                  <form class="modal-form" (ngSubmit)="saveArticle()">
-                    @if (operationError) {
-                      <div class="alert alert-danger" role="alert">{{ operationError }}</div>
-                    }
-                    <div class="form-group">
-                      <label>{{ 'adminArticleTitleAr' | tr }}</label>
-                      <input
-                        type="text"
-                        [(ngModel)]="formData.titleAr"
-                        name="titleAr"
-                        [placeholder]="'adminArticleTitleArPlaceholder' | tr"
-                        required
-                        />
-                      </div>
-                      <div class="form-group">
-                        <label>{{ 'adminArticleTitleEn' | tr }}</label>
-                        <input
-                          type="text"
-                          class="ltr-field"
-                          [(ngModel)]="formData.titleEn"
-                          name="titleEn"
-                          [placeholder]="'adminArticleTitleEnPlaceholder' | tr"
-                          />
-                        </div>
-                        <div class="form-group">
-                          <label>{{ 'adminContentAr' | tr }}</label>
-                          <textarea
-                            [(ngModel)]="formData.contentAr"
-                            name="contentAr"
-                            [placeholder]="'adminArticleContentArPlaceholder' | tr"
-                            rows="6"
-                            required
-                          ></textarea>
-                        </div>
-                        <div class="form-group">
-                          <label>{{ 'adminContentEn' | tr }}</label>
-                          <textarea
-                            class="ltr-field"
-                            [(ngModel)]="formData.contentEn"
-                            name="contentEn"
-                            [placeholder]="'adminArticleContentEnPlaceholder' | tr"
-                            rows="6"
-                          ></textarea>
-                        </div>
-                        <div class="form-row">
-                          <div class="form-group">
-                            <label>{{ 'adminPublishDate' | tr }}</label>
-                            <input
-                              type="datetime-local"
-                              [(ngModel)]="formData.publishDateUtc"
-                              name="publishDateUtc"
-                              />
-                            </div>
-                            <label class="checkbox-group">
-                              <input
-                                type="checkbox"
-                                [(ngModel)]="formData.isPublished"
-                                name="isPublished"
-                                />
-                                <span>{{ 'adminPublished' | tr }}</span>
-                              </label>
-                            </div>
-                            <div class="form-group">
-                              <label>{{ 'adminImage' | tr }}</label>
-                              <input
-                                type="file"
-                                accept="image/*"
-                                (change)="onImageSelect($event)"
-                                />
-                                @if (formData.image) {
-                                  <div class="image-preview">
-                                    <img [src]="formData.image" [alt]="'adminImage' | tr" />
-                                  </div>
-                                }
-                              </div>
-                              <div class="modal-actions">
-                                <button type="button" class="cancel-btn" (click)="closeModal()">
-                                  {{ 'cancel' | tr }}
-                                </button>
-                                <button type="submit" class="save-btn">
-                                  {{ editMode ? ('update' | tr) : ('adminPublish' | tr) }}
-                                </button>
-                              </div>
-                            </form>
-                          </div>
-                        </div>
-                      }
-                    </div>
+                }
+                <label class="file-drop-control" for="news-image-input">
+                  <input
+                    id="news-image-input"
+                    type="file"
+                    accept="image/*"
+                    class="visually-hidden"
+                    (change)="onImageSelect($event)"
+                  />
+                  <span class="file-trigger">
+                    <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+                    <span>{{ 'adminChooseFile' | tr }}</span>
+                  </span>
+                  <span class="file-name">
+                    {{ selectedFile?.name || ('adminNoFileChosen' | tr) }}
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="cancel-btn" (click)="closeModal()">
+              {{ 'cancel' | tr }}
+            </button>
+            <button type="submit" class="save-btn">
+              {{ editMode ? ('update' | tr) : ('adminPublish' | tr) }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

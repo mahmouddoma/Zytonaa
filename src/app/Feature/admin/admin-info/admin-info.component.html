@@ -1,191 +1,480 @@
 <div class="info-container container-fluid px-0">
-  <div class="header-row d-flex flex-column flex-md-row align-items-stretch align-items-md-start justify-content-between gap-3 mb-4">
-    <div>
-      <h2 class="page-title">{{ 'adminInfoTitle' | tr }}</h2>
-      <p class="page-subtitle">{{ 'adminInfoSubtitle' | tr }}</p>
-    </div>
-  </div>
+  <h2 class="visually-hidden">{{ 'adminInfoTitle' | tr }}</h2>
 
   @if (submitError) {
-    <div class="alert error">{{ submitError }}</div>
+    <div class="alert error" role="alert">
+      <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+      <span>{{ submitError }}</span>
+    </div>
   }
-  @if (submitSuccess) {
-    <div class="alert success">{{ 'adminInfoSaved' | tr }}</div>
-  }
+
   @if (isLoading) {
-    <div class="loading">{{ 'loading' | tr }}</div>
+    <div class="loading-shell" role="status" aria-live="polite">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <span>{{ 'loading' | tr }}</span>
+    </div>
   }
 
   @if (!isLoading) {
     <form class="info-panel" [formGroup]="infoForm" (ngSubmit)="onSubmit()">
-      <section class="form-section">
-        <div class="section-heading">
-          <h3>{{ 'adminBasicDetails' | tr }}</h3>
-          <span>{{ 'adminBasicDetailsHint' | tr }}</span>
-        </div>
-        <div class="form-grid">
-          <label class="form-field">
-            <span>{{ 'adminCompanyNameAr' | tr }}</span>
-            <input type="text" formControlName="companyNameAr" />
-            @if (infoForm.get('companyNameAr')?.invalid && infoForm.get('companyNameAr')?.touched) {
-              <small>
-                {{ 'required' | tr }}
-              </small>
-            }
-          </label>
-          <label class="form-field">
-            <span>{{ 'adminCompanyNameEn' | tr }}</span>
-            <input type="text" formControlName="companyNameEn" />
-          </label>
-          <label class="form-field wide">
-            <span>{{ 'adminWhoWeAreAr' | tr }}</span>
-            <textarea rows="4" formControlName="whoWeAreAr"></textarea>
-          </label>
-          <label class="form-field wide">
-            <span>{{ 'adminWhoWeAreEn' | tr }}</span>
-            <textarea rows="4" formControlName="whoWeAreEn"></textarea>
-          </label>
-          <label class="form-field wide">
-            <span>{{ 'adminPurposeAr' | tr }}</span>
-            <textarea rows="4" formControlName="purposeAr"></textarea>
-          </label>
-          <label class="form-field wide">
-            <span>{{ 'adminPurposeEn' | tr }}</span>
-            <textarea rows="4" formControlName="purposeEn"></textarea>
-          </label>
-        </div>
-      </section>
-      <section class="form-section">
-        <div class="section-heading">
-          <h3>{{ 'adminLogoLinks' | tr }}</h3>
-          <span>{{ 'adminLogoLinksHint' | tr }}</span>
-        </div>
-        <div class="logo-row">
-          <label class="logo-upload">
-            <input type="file" accept="image/*" (change)="onLogoSelect($event)" />
-            @if (selectedLogoPreview) {
-              <img [src]="selectedLogoPreview" [alt]="'adminUploadLogo' | tr" />
-            }
-            @if (!selectedLogoPreview) {
-              <span>{{ 'adminUploadLogo' | tr }}</span>
-            }
-            <small>{{ 'adminImageHint' | tr }}</small>
-          </label>
-          <div class="form-grid logo-fields">
-            <label class="form-field">
-              <span>{{ 'adminExistingLogoUrl' | tr }}</span>
-              <input type="text" formControlName="logoUrl" />
-            </label>
-            <label class="form-field">
-              <span>{{ 'email' | tr }}</span>
-              <input type="email" formControlName="email" />
-            </label>
-            <label class="form-field">
-              <span>{{ 'adminWhatsappPhone' | tr }}</span>
-              <input type="text" formControlName="whatsAppPhone" />
-            </label>
-            <label class="form-field">
-              <span>{{ 'adminFacebookUrl' | tr }}</span>
-              <input type="url" formControlName="facebookUrl" />
-            </label>
-            <label class="form-field">
-              <span>{{ 'adminInstagramUrl' | tr }}</span>
-              <input type="url" formControlName="instagramUrl" />
-            </label>
-            <label class="form-field">
-              <span>{{ 'adminLinkedInUrl' | tr }}</span>
-              <input type="url" formControlName="linkedInUrl" />
-            </label>
-            <label class="form-field">
-              <span>{{ 'adminMapUrl' | tr }}</span>
-              <input type="url" formControlName="mapUrl" />
-            </label>
-          </div>
-        </div>
-      </section>
-      <section class="form-section">
-        <div class="section-heading inline">
-          <div>
-            <h3>{{ 'adminAddresses' | tr }}</h3>
-            <span>{{ 'adminAddressesHint' | tr }}</span>
-          </div>
-          <button class="secondary-btn" type="button" (click)="addAddress()">{{ 'adminAddAddress' | tr }}</button>
-        </div>
-        <div formArrayName="addresses" class="stack-list">
-          @for (address of addresses.controls; track address; let i = $index) {
-            <article
-              class="nested-card"
-              [formGroupName]="i"
-              >
-              <div class="nested-header">
-                <strong>{{ 'adminAddress' | tr }} {{ i + 1 }}</strong>
-                <button class="danger-link" type="button" (click)="removeAddress(i)">{{ 'adminRemove' | tr }}</button>
-              </div>
-              <div class="form-grid">
-                <label class="form-field address-field">
-                  <span>{{ 'adminFullAddress' | tr }}</span>
-                  <textarea rows="3" formControlName="line1Ar" [placeholder]="'adminFullAddressPlaceholder' | tr"></textarea>
-                  @if (address.get('line1Ar')?.invalid && address.get('line1Ar')?.touched) {
-                    <small>{{ 'required' | tr }}</small>
-                  }
-                </label>
-              </div>
-              <label class="checkbox-row">
-                <input type="checkbox" formControlName="isPrimary" />
-                {{ 'adminPrimaryAddress' | tr }}
-              </label>
-            </article>
+      <!-- Unified card-header tab bar -->
+      <nav class="settings-tabs" role="tablist" [attr.aria-label]="'adminInfoTitle' | tr">
+        <button
+          type="button"
+          role="tab"
+          id="info-tab-basic"
+          aria-controls="info-panel-basic"
+          class="tab-btn"
+          [class.active]="activeTab === 'basic'"
+          [attr.aria-selected]="activeTab === 'basic'"
+          (click)="setTab('basic')"
+        >
+          <i class="bi bi-building" aria-hidden="true"></i>
+          <span class="tab-label">{{ 'adminBasicDetails' | tr }}</span>
+          @if (hasTabError('basic')) {
+            <span class="tab-error-dot" aria-hidden="true"></span>
           }
-        </div>
-      </section>
-      <section class="form-section">
-        <div class="section-heading inline">
-          <div>
-            <h3>{{ 'adminPhones' | tr }}</h3>
-            <span>{{ 'adminPhonesHint' | tr }}</span>
-          </div>
-          <button class="secondary-btn" type="button" (click)="addPhone()">{{ 'adminAddPhone' | tr }}</button>
-        </div>
-        <div formArrayName="phones" class="stack-list">
-          @for (phone of phones.controls; track phone; let i = $index) {
-            <article
-              class="nested-card"
-              [formGroupName]="i"
-              >
-              <div class="nested-header">
-                <strong>{{ 'adminPhone' | tr }} {{ i + 1 }}</strong>
-                <button class="danger-link" type="button" (click)="removePhone(i)">{{ 'adminRemove' | tr }}</button>
-              </div>
-              <div class="form-grid">
-                <label class="form-field">
-                  <span>{{ 'adminNumber' | tr }}</span>
-                  <input type="text" formControlName="number" />
-                  @if (phone.get('number')?.invalid && phone.get('number')?.touched) {
-                    <small>{{ 'required' | tr }}</small>
-                  }
-                </label>
-                <label class="form-field">
-                  <span>{{ 'adminLabelAr' | tr }}</span>
-                  <input type="text" formControlName="labelAr" />
-                </label>
-                <label class="form-field">
-                  <span>{{ 'adminLabelEn' | tr }}</span>
-                  <input type="text" formControlName="labelEn" />
-                </label>
-              </div>
-              <label class="checkbox-row">
-                <input type="checkbox" formControlName="isPrimary" />
-                {{ 'adminPrimaryPhone' | tr }}
-              </label>
-            </article>
-          }
-        </div>
-      </section>
-      <div class="form-actions">
-        <button class="save-btn" type="submit" [disabled]="infoForm.invalid || isSaving">
-          {{ isSaving ? ('saving' | tr) : ('adminSaveCompanyInfo' | tr) }}
         </button>
-      </div>
+
+        <button
+          type="button"
+          role="tab"
+          id="info-tab-links"
+          aria-controls="info-panel-links"
+          class="tab-btn"
+          [class.active]="activeTab === 'links'"
+          [attr.aria-selected]="activeTab === 'links'"
+          (click)="setTab('links')"
+        >
+          <i class="bi bi-link-45deg" aria-hidden="true"></i>
+          <span class="tab-label">{{ 'adminLogoLinks' | tr }}</span>
+          @if (hasTabError('links')) {
+            <span class="tab-error-dot" aria-hidden="true"></span>
+          }
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="info-tab-addresses"
+          aria-controls="info-panel-addresses"
+          class="tab-btn"
+          [class.active]="activeTab === 'addresses'"
+          [attr.aria-selected]="activeTab === 'addresses'"
+          (click)="setTab('addresses')"
+        >
+          <i class="bi bi-geo-alt" aria-hidden="true"></i>
+          <span class="tab-label">{{ 'adminAddresses' | tr }}</span>
+          <span class="tab-count">{{ addresses.length }}</span>
+          @if (hasTabError('addresses')) {
+            <span class="tab-error-dot" aria-hidden="true"></span>
+          }
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="info-tab-phones"
+          aria-controls="info-panel-phones"
+          class="tab-btn"
+          [class.active]="activeTab === 'phones'"
+          [attr.aria-selected]="activeTab === 'phones'"
+          (click)="setTab('phones')"
+        >
+          <i class="bi bi-telephone" aria-hidden="true"></i>
+          <span class="tab-label">{{ 'adminPhones' | tr }}</span>
+          <span class="tab-count">{{ phones.length }}</span>
+          @if (hasTabError('phones')) {
+            <span class="tab-error-dot" aria-hidden="true"></span>
+          }
+        </button>
+      </nav>
+
+      <!-- Tab 1: Basic Details -->
+      @if (activeTab === 'basic') {
+        <section
+          class="tab-panel"
+          id="info-panel-basic"
+          role="tabpanel"
+          aria-labelledby="info-tab-basic"
+        >
+          <header class="panel-head">
+            <div class="panel-head-main">
+              <span class="panel-icon" aria-hidden="true">
+                <i class="bi bi-building"></i>
+              </span>
+              <div class="panel-head-copy">
+                <h3>{{ 'adminBasicDetails' | tr }}</h3>
+                <p class="tab-hint">{{ 'adminBasicDetailsHint' | tr }}</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="group-stack">
+            <div class="field-group-card">
+              <div class="pair-grid">
+                <label class="form-field">
+                  <span class="field-label">{{ 'adminCompanyNameAr' | tr }}</span>
+                  <input type="text" formControlName="companyNameAr" />
+                  @if (infoForm.get('companyNameAr')?.invalid && infoForm.get('companyNameAr')?.touched) {
+                    <small class="field-error">{{ 'required' | tr }}</small>
+                  }
+                </label>
+                <label class="form-field">
+                  <span class="field-label">{{ 'adminCompanyNameEn' | tr }}</span>
+                  <input type="text" class="ltr-field" formControlName="companyNameEn" />
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group-card">
+              <div class="pair-grid">
+                <label class="form-field">
+                  <span class="field-label">{{ 'adminWhoWeAreAr' | tr }}</span>
+                  <textarea rows="3" formControlName="whoWeAreAr"></textarea>
+                </label>
+                <label class="form-field">
+                  <span class="field-label">{{ 'adminWhoWeAreEn' | tr }}</span>
+                  <textarea rows="3" class="ltr-field" formControlName="whoWeAreEn"></textarea>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group-card">
+              <div class="pair-grid">
+                <label class="form-field">
+                  <span class="field-label">{{ 'adminPurposeAr' | tr }}</span>
+                  <textarea rows="3" formControlName="purposeAr"></textarea>
+                </label>
+                <label class="form-field">
+                  <span class="field-label">{{ 'adminPurposeEn' | tr }}</span>
+                  <textarea rows="3" class="ltr-field" formControlName="purposeEn"></textarea>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      }
+
+      <!-- Tab 2: Logo & Links -->
+      @if (activeTab === 'links') {
+        <section
+          class="tab-panel"
+          id="info-panel-links"
+          role="tabpanel"
+          aria-labelledby="info-tab-links"
+        >
+          <header class="panel-head">
+            <div class="panel-head-main">
+              <span class="panel-icon" aria-hidden="true">
+                <i class="bi bi-link-45deg"></i>
+              </span>
+              <div class="panel-head-copy">
+                <h3>{{ 'adminLogoLinks' | tr }}</h3>
+                <p class="tab-hint">{{ 'adminLogoLinksHint' | tr }}</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="logo-card">
+            <input
+              #logoFileInput
+              type="file"
+              accept="image/*"
+              class="visually-hidden"
+              (change)="onLogoSelect($event)"
+            />
+
+            <button
+              type="button"
+              class="logo-preview-btn"
+              [attr.title]="'adminUploadLogo' | tr"
+              [attr.aria-label]="'adminUploadLogo' | tr"
+              (click)="logoFileInput.click()"
+            >
+              @if (selectedLogoPreview) {
+                <img [src]="selectedLogoPreview" [alt]="'adminUploadLogo' | tr" />
+                <span class="logo-preview-overlay" aria-hidden="true">
+                  <i class="bi bi-camera"></i>
+                </span>
+              } @else {
+                <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+              }
+            </button>
+
+            <div class="logo-meta">
+              <label class="form-field">
+                <span class="field-label">{{ 'adminExistingLogoUrl' | tr }}</span>
+                <div class="input-with-icon is-ltr">
+                  <i class="bi bi-image input-icon" aria-hidden="true"></i>
+                  <input type="text" class="ltr-field" formControlName="logoUrl" />
+                </div>
+              </label>
+
+              <div class="logo-actions-row">
+                <button
+                  type="button"
+                  class="secondary-btn upload-trigger-btn"
+                  (click)="logoFileInput.click()"
+                >
+                  <i class="bi bi-upload" aria-hidden="true"></i>
+                  <span>{{ 'adminUploadLogo' | tr }}</span>
+                </button>
+                <small class="logo-hint">{{ 'adminImageHint' | tr }}</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group-card">
+            <div class="links-grid">
+              <label class="form-field">
+                <span class="field-label">{{ 'email' | tr }}</span>
+                <div class="input-with-icon is-ltr">
+                  <i class="bi bi-envelope input-icon" aria-hidden="true"></i>
+                  <input type="email" class="ltr-field" formControlName="email" />
+                </div>
+                @if (infoForm.get('email')?.invalid && infoForm.get('email')?.touched) {
+                  <small class="field-error">{{ 'required' | tr }}</small>
+                }
+              </label>
+
+              <label class="form-field">
+                <span class="field-label">{{ 'adminWhatsappPhone' | tr }}</span>
+                <div class="input-with-icon is-ltr">
+                  <i class="bi bi-whatsapp input-icon" aria-hidden="true"></i>
+                  <input type="text" class="ltr-field" inputmode="tel" formControlName="whatsAppPhone" />
+                </div>
+              </label>
+
+              <label class="form-field">
+                <span class="field-label">{{ 'adminFacebookUrl' | tr }}</span>
+                <div class="input-with-icon is-ltr">
+                  <i class="bi bi-facebook input-icon" aria-hidden="true"></i>
+                  <input type="url" class="ltr-field" formControlName="facebookUrl" />
+                </div>
+              </label>
+
+              <label class="form-field">
+                <span class="field-label">{{ 'adminInstagramUrl' | tr }}</span>
+                <div class="input-with-icon is-ltr">
+                  <i class="bi bi-instagram input-icon" aria-hidden="true"></i>
+                  <input type="url" class="ltr-field" formControlName="instagramUrl" />
+                </div>
+              </label>
+
+              <label class="form-field">
+                <span class="field-label">{{ 'adminLinkedInUrl' | tr }}</span>
+                <div class="input-with-icon is-ltr">
+                  <i class="bi bi-linkedin input-icon" aria-hidden="true"></i>
+                  <input type="url" class="ltr-field" formControlName="linkedInUrl" />
+                </div>
+              </label>
+
+              <label class="form-field">
+                <span class="field-label">{{ 'adminMapUrl' | tr }}</span>
+                <div class="input-with-icon is-ltr">
+                  <i class="bi bi-geo-alt input-icon" aria-hidden="true"></i>
+                  <input type="url" class="ltr-field" formControlName="mapUrl" />
+                </div>
+              </label>
+            </div>
+          </div>
+        </section>
+      }
+
+      <!-- Tab 3: Addresses -->
+      @if (activeTab === 'addresses') {
+        <section
+          class="tab-panel"
+          id="info-panel-addresses"
+          role="tabpanel"
+          aria-labelledby="info-tab-addresses"
+        >
+          <header class="panel-head">
+            <div class="panel-head-main">
+              <span class="panel-icon" aria-hidden="true">
+                <i class="bi bi-geo-alt"></i>
+              </span>
+              <div class="panel-head-copy">
+                <h3>{{ 'adminAddresses' | tr }}</h3>
+                <p class="tab-hint">{{ 'adminAddressesHint' | tr }}</p>
+              </div>
+            </div>
+            <button class="secondary-btn add-item-btn" type="button" (click)="addAddress()">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+              <span>{{ 'adminAddAddress' | tr }}</span>
+            </button>
+          </header>
+
+          @if (addresses.length === 0) {
+            <div class="empty-list">
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              <p>{{ 'adminAddressesHint' | tr }}</p>
+              <button class="secondary-btn add-item-btn" type="button" (click)="addAddress()">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                <span>{{ 'adminAddAddress' | tr }}</span>
+              </button>
+            </div>
+          } @else {
+            <div formArrayName="addresses" class="item-list">
+              @for (address of addresses.controls; track address; let i = $index) {
+                <article
+                  class="item-card"
+                  [class.is-primary]="address.get('isPrimary')?.value"
+                  [formGroupName]="i"
+                >
+                  <div class="item-card-head">
+                    <div class="item-title">
+                      <span class="item-index">{{ i + 1 }}</span>
+                      <strong>{{ 'adminAddress' | tr }} {{ i + 1 }}</strong>
+                    </div>
+
+                    <div class="item-controls">
+                      <label
+                        class="primary-pill"
+                        [class.is-checked]="address.get('isPrimary')?.value"
+                      >
+                        <input type="checkbox" formControlName="isPrimary" />
+                        <span class="pill-text">{{ 'adminPrimaryAddress' | tr }}</span>
+                      </label>
+
+                      <button
+                        class="danger-icon-btn"
+                        type="button"
+                        (click)="removeAddress(i)"
+                        [attr.aria-label]="'adminRemove' | tr"
+                        [attr.title]="'adminRemove' | tr"
+                      >
+                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <label class="form-field">
+                    <span class="visually-hidden">{{ 'adminFullAddress' | tr }}</span>
+                    <textarea
+                      rows="2"
+                      formControlName="line1Ar"
+                      [placeholder]="'adminFullAddressPlaceholder' | tr"
+                    ></textarea>
+                    @if (address.get('line1Ar')?.invalid && address.get('line1Ar')?.touched) {
+                      <small class="field-error">{{ 'required' | tr }}</small>
+                    }
+                  </label>
+                </article>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      <!-- Tab 4: Phones -->
+      @if (activeTab === 'phones') {
+        <section
+          class="tab-panel"
+          id="info-panel-phones"
+          role="tabpanel"
+          aria-labelledby="info-tab-phones"
+        >
+          <header class="panel-head">
+            <div class="panel-head-main">
+              <span class="panel-icon" aria-hidden="true">
+                <i class="bi bi-telephone"></i>
+              </span>
+              <div class="panel-head-copy">
+                <h3>{{ 'adminPhones' | tr }}</h3>
+                <p class="tab-hint">{{ 'adminPhonesHint' | tr }}</p>
+              </div>
+            </div>
+            <button class="secondary-btn add-item-btn" type="button" (click)="addPhone()">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+              <span>{{ 'adminAddPhone' | tr }}</span>
+            </button>
+          </header>
+
+          @if (phones.length === 0) {
+            <div class="empty-list">
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              <p>{{ 'adminPhonesHint' | tr }}</p>
+              <button class="secondary-btn add-item-btn" type="button" (click)="addPhone()">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                <span>{{ 'adminAddPhone' | tr }}</span>
+              </button>
+            </div>
+          } @else {
+            <div formArrayName="phones" class="item-list">
+              @for (phone of phones.controls; track phone; let i = $index) {
+                <article
+                  class="item-card"
+                  [class.is-primary]="phone.get('isPrimary')?.value"
+                  [formGroupName]="i"
+                >
+                  <div class="item-card-head">
+                    <div class="item-title">
+                      <span class="item-index">{{ i + 1 }}</span>
+                      <strong>{{ 'adminPhone' | tr }} {{ i + 1 }}</strong>
+                    </div>
+
+                    <div class="item-controls">
+                      <label
+                        class="primary-pill"
+                        [class.is-checked]="phone.get('isPrimary')?.value"
+                      >
+                        <input type="checkbox" formControlName="isPrimary" />
+                        <span class="pill-text">{{ 'adminPrimaryPhone' | tr }}</span>
+                      </label>
+
+                      <button
+                        class="danger-icon-btn"
+                        type="button"
+                        (click)="removePhone(i)"
+                        [attr.aria-label]="'adminRemove' | tr"
+                        [attr.title]="'adminRemove' | tr"
+                      >
+                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="phone-grid">
+                    <label class="form-field">
+                      <span class="field-label">{{ 'adminNumber' | tr }}</span>
+                      <div class="input-with-icon is-ltr">
+                        <i class="bi bi-telephone input-icon" aria-hidden="true"></i>
+                        <input type="text" class="ltr-field" inputmode="tel" formControlName="number" />
+                      </div>
+                      @if (phone.get('number')?.invalid && phone.get('number')?.touched) {
+                        <small class="field-error">{{ 'required' | tr }}</small>
+                      }
+                    </label>
+
+                    <label class="form-field">
+                      <span class="field-label">{{ 'adminLabelAr' | tr }}</span>
+                      <input type="text" formControlName="labelAr" />
+                    </label>
+
+                    <label class="form-field">
+                      <span class="field-label">{{ 'adminLabelEn' | tr }}</span>
+                      <input type="text" class="ltr-field" formControlName="labelEn" />
+                    </label>
+                  </div>
+                </article>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      <footer class="form-actions">
+        <span class="save-hint">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          <span>{{ 'adminInfoSubtitle' | tr }}</span>
+        </span>
+        <button class="save-btn" type="submit" [disabled]="infoForm.invalid || isSaving">
+          <i class="bi bi-check2-circle" aria-hidden="true"></i>
+          <span>{{ isSaving ? ('saving' | tr) : ('adminSaveCompanyInfo' | tr) }}</span>
+        </button>
+      </footer>
     </form>
   }
 </div>

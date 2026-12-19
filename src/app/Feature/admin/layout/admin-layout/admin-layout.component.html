@@ -1,11 +1,13 @@
 <div
   class="admin-container admin-shell"
-  [class.is-sidebar-collapsed]="isSidebarCollapsed"
+  [class.is-sidebar-collapsed]="isSidebarCollapsed && !isDrawerMode"
   [class.is-sidebar-open]="isSidebarOpen"
 >
   <app-admin-sidebar
     [isOpen]="isSidebarOpen"
-    [isCollapsed]="isSidebarCollapsed"
+    [isCollapsed]="isSidebarCollapsed && !isDrawerMode"
+    [isDrawerMode]="isDrawerMode"
+    [newMessagesCount]="newMessagesCount"
     (requestClose)="closeSidebar()"
     (requestToggleCollapse)="toggleSidebar()"
   ></app-admin-sidebar>
@@ -13,16 +15,57 @@
   <button
     class="sidebar-backdrop"
     type="button"
-    [class.is-visible]="isMobile && isSidebarOpen"
+    tabindex="-1"
+    [class.is-visible]="isDrawerMode && isSidebarOpen"
+    [attr.aria-hidden]="!(isDrawerMode && isSidebarOpen)"
     (click)="closeSidebar()"
-  [attr.aria-label]="'adminCloseSidebar' | tr"
+    [attr.aria-label]="'adminCloseSidebar' | tr"
   ></button>
 
   <div class="admin-workspace">
-    <app-admin-topbar (menuClick)="toggleSidebar()"></app-admin-topbar>
+    <app-admin-topbar
+      [isDrawerMode]="isDrawerMode"
+      [isSidebarOpen]="isSidebarOpen"
+      (menuClick)="toggleSidebar()"
+    ></app-admin-topbar>
 
     <section class="admin-content">
       <router-outlet></router-outlet>
     </section>
   </div>
+
+  <nav
+    class="mobile-bottom-nav"
+    [attr.aria-label]="'adminDashboard' | tr"
+  >
+    @for (item of mobileNavItems; track item.route) {
+      <a
+        class="bottom-nav-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+      >
+        <span class="bottom-nav-icon-wrap">
+          <i class="bi" [class]="item.icon" aria-hidden="true"></i>
+          @if (item.route === '/admin/contact-messages' && newMessagesCount && newMessagesCount > 0) {
+            <span class="bottom-nav-badge">{{ formatBadgeCount(newMessagesCount) }}</span>
+          }
+        </span>
+        <span class="bottom-nav-label">{{ item.labelKey | tr }}</span>
+      </a>
+    }
+    <button
+      class="bottom-nav-item"
+      type="button"
+      [class.active]="isDrawerMode && isSidebarOpen"
+      aria-controls="admin-sidebar"
+      [attr.aria-expanded]="isDrawerMode ? isSidebarOpen : false"
+      (click)="toggleSidebar()"
+    >
+      <span class="bottom-nav-icon-wrap">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </span>
+      <span class="bottom-nav-label">{{ 'adminMore' | tr }}</span>
+    </button>
+  </nav>
 </div>

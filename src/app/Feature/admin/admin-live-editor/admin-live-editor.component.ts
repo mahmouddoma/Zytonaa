@@ -6,7 +6,7 @@ import {
   NgZone,
   OnInit,
   ViewChild,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -20,6 +20,7 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { isAllowedImageFile } from '../../../shared/utils/file-validation';
 import { logError } from '../../../shared/utils/logger';
 import { isLiveEditImageSource, isLiveEditTextTarget } from '../../../shared/utils/live-edit-security';
+import { toBackendAssetUrl } from '../../../shared/utils/api-url';
 
 interface SelectedEditable {
   selector: string;
@@ -53,6 +54,19 @@ export class AdminLiveEditorComponent implements OnInit {
   selected: SelectedEditable | null = null;
   routeEdits: LiveEditRecord[] = [];
   statusMessage = '';
+  statusKind: 'success' | 'error' | '' = '';
+
+  // Responsive & interactive workspace states
+  mobilePane: 'preview' | 'editor' | 'saved' = 'preview';
+  inspectorTab: 'element' | 'saved' = 'element';
+  interactionMode: 'select' | 'browse' = 'select';
+  previewViewport: 'desktop' | 'tablet' | 'mobile' = 'desktop';
+  isFrameLoading = true;
+  isSaving = false;
+  isUploading = false;
+
+  private pointerStartX = 0;
+  private pointerStartY = 0;
 
   constructor(
     private liveEditorService: LiveEditorService,
@@ -72,37 +86,113 @@ export class AdminLiveEditorComponent implements OnInit {
     return type === 'image' ? this.t('adminImage') : this.t('adminText');
   }
 
+  get selectedImagePreview(): string {
+    if (!this.selected || this.selected.type !== 'image' || !this.selected.value) return '';
+    return toBackendAssetUrl(this.selected.value);
+  }
+
   ngOnInit(): void {
     this.loadRouteEdits();
   }
 
+  setMobilePane(pane: 'preview' | 'editor' | 'saved'): void {
+    this.mobilePane = pane;
+    if (pane === 'editor') this.inspectorTab = 'element';
+    if (pane === 'saved') this.inspectorTab = 'saved';
+  }
+
+  setInspectorTab(tab: 'element' | 'saved'): void {
+    this.inspectorTab = tab;
+    this.mobilePane = tab === 'saved' ? 'saved' : 'editor';
+  }
+
+  setInteractionMode(mode: 'select' | 'browse'): void {
+    this.interactionMode = mode;
+    const doc = this.previewFrame?.nativeElement.contentDocument;
+    if (doc) {
+      doc.documentElement.classList.toggle('zytonaa-live-select-active', mode === 'select');
+    }
+  }
+
+  setPreviewViewport(vp: 'desktop' | 'tablet' | 'mobile'): void {
+    this.previewViewport = vp;
+  }
+
   changeRoute(): void {
-    if (!this.routes.some(route => route.path === this.selectedRoute)) return;
+    if (!this.routes.some((route) => route.path === this.selectedRoute)) return;
     this.previewUrl = this.selectedRoute;
     this.safePreviewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.previewUrl);
     this.selected = null;
+    this.clearStatus();
+    this.isFrameLoading = true;
+    this.mobilePane = 'preview';
     this.loadRouteEdits();
   }
 
+  reloadFrame(): void {
+    const frame = this.previewFrame?.nativeElement;
+    if (frame) {
+      this.isFrameLoading = true;
+      frame.src = this.previewUrl;
+    }
+  }
+
+  clearSelection(): void {
+    this.selected = null;
+    this.clearStatus();
+    const doc = this.previewFrame?.nativeElement.contentDocument;
+    doc
+      ?.querySelectorAll('.zytonaa-live-selected')
+      .forEach((item) => item.classList.remove('zytonaa-live-selected'));
+  }
+
   onFrameLoad(): void {
+    this.isFrameLoading = false;
     const frame = this.previewFrame?.nativeElement;
     const doc = frame?.contentDocument;
     if (!doc) return;
 
     this.liveEditorService.applyToDocument(doc, this.selectedRoute);
     this.injectEditorStyles(doc);
+    doc.documentElement.classList.toggle(
+      'zytonaa-live-select-active',
+      this.interactionMode === 'select'
+    );
 
-    const selectionHandler = (event: Event) => this.handleFrameSelection(event);
-    doc.addEventListener('pointerdown', selectionHandler, true);
-    doc.addEventListener('click', selectionHandler, true);
+    // Track pointer start without preventing default so native touch scrolling works
+    doc.addEventListener(
+      'pointerdown',
+      (event: PointerEvent) => {
+        this.pointerStartX = event.clientX;
+        this.pointerStartY = event.clientY;
+      },
+      true
+    );
+
+    doc.addEventListener(
+      'click',
+      (event: MouseEvent) => {
+        if (this.interactionMode !== 'select') return;
+        const dx = Math.abs(event.clientX - this.pointerStartX);
+        const dy = Math.abs(event.clientY - this.pointerStartY);
+        if (dx > 10 || dy > 10) return;
+        this.handleFrameSelection(event);
+      },
+      true
+    );
   }
 
   saveSelected(): void {
-    if (!this.selected) return;
+    if (!this.selected || this.isSaving) return;
 
     const existing = this.routeEdits.find(
-      (edit) => edit.selector === this.selected?.selector && edit.language === this.languageService.language
+      (edit) =>
+        edit.selector === this.selected?.selector &&
+        edit.language === this.languageService.language
     );
+
+    this.isSaving = true;
+    this.clearStatus();
 
     this.liveEditorService
       .save({
@@ -116,13 +206,15 @@ export class AdminLiveEditorComponent implements OnInit {
       })
       .subscribe({
         next: () => {
+          this.isSaving = false;
           this.applySelectedToFrame();
+          this.setStatus(this.t('adminSaved'), 'success');
           this.loadRouteEdits();
-          this.statusMessage = this.t('adminSaved');
         },
         error: (err) => {
+          this.isSaving = false;
+          this.setStatus(this.t('adminSaveFailed'), 'error');
           logError('Live edit save error:', err);
-          this.statusMessage = this.t('adminSaveFailed');
         },
       });
   }
@@ -134,15 +226,31 @@ export class AdminLiveEditorComponent implements OnInit {
       type: record.type,
       value: record.value,
     };
+    this.inspectorTab = 'element';
+    this.mobilePane = 'editor';
+    this.clearStatus();
+
+    const doc = this.previewFrame?.nativeElement.contentDocument;
+    if (doc) {
+      const element = this.querySelectorSafely(doc, record.selector);
+      if (element) this.highlightElement(element);
+    }
   }
 
   deleteRecord(record: LiveEditRecord): void {
     this.liveEditorService.delete(record.id).subscribe({
       next: () => {
+        if (this.selected?.selector === record.selector) {
+          this.selected = null;
+        }
+        this.setStatus(this.t('adminDeleted'), 'success');
         this.loadRouteEdits();
         this.reloadFrame();
       },
-      error: (err) => logError('Live edit delete error:', err),
+      error: (err) => {
+        this.setStatus(this.t('adminSaveFailed'), 'error');
+        logError('Live edit delete error:', err);
+      },
     });
   }
 
@@ -151,10 +259,15 @@ export class AdminLiveEditorComponent implements OnInit {
 
     this.liveEditorService.clearRoute(this.selectedRoute).subscribe({
       next: () => {
+        this.selected = null;
+        this.clearStatus();
         this.loadRouteEdits();
         this.reloadFrame();
       },
-      error: (err) => logError('Live edit clear route error:', err),
+      error: (err) => {
+        this.setStatus(this.t('adminSaveFailed'), 'error');
+        logError('Live edit clear route error:', err);
+      },
     });
   }
 
@@ -164,21 +277,44 @@ export class AdminLiveEditorComponent implements OnInit {
     if (!file || !this.selected) return;
 
     if (!isAllowedImageFile(file)) {
-      this.statusMessage = this.t('adminImageUploadError');
+      this.setStatus(this.t('adminImageUploadError'), 'error');
+      input.value = '';
       return;
     }
+
+    this.isUploading = true;
+    this.clearStatus();
 
     this.liveEditorService.uploadImage(file).subscribe({
       next: (url) => {
         this.zone.run(() => {
+          this.isUploading = false;
           if (this.selected) {
             this.selected.value = url;
             this.cdr.detectChanges();
           }
+          input.value = '';
         });
       },
-      error: (err) => logError('Live editor image upload error:', err),
+      error: (err) => {
+        this.zone.run(() => {
+          this.isUploading = false;
+          this.setStatus(this.t('adminImageUploadError'), 'error');
+          input.value = '';
+        });
+        logError('Live editor image upload error:', err);
+      },
     });
+  }
+
+  private setStatus(message: string, kind: 'success' | 'error'): void {
+    this.statusMessage = message;
+    this.statusKind = kind;
+  }
+
+  private clearStatus(): void {
+    this.statusMessage = '';
+    this.statusKind = '';
   }
 
   private loadRouteEdits(): void {
@@ -193,7 +329,9 @@ export class AdminLiveEditorComponent implements OnInit {
 
   private selectElement(element: HTMLElement): void {
     const selector = this.getSelector(element);
-    const existing = this.routeEdits.find((edit) => edit.selector === selector && edit.language === this.languageService.language);
+    const existing = this.routeEdits.find(
+      (edit) => edit.selector === selector && edit.language === this.languageService.language
+    );
     const isImage = this.isImageElement(element);
 
     this.selected = {
@@ -207,8 +345,13 @@ export class AdminLiveEditorComponent implements OnInit {
           : element.textContent?.trim() ?? ''),
     };
 
+    this.inspectorTab = 'element';
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      this.mobilePane = 'editor';
+    }
+
     this.highlightElement(element);
-    this.statusMessage = '';
+    this.clearStatus();
     this.cdr.detectChanges();
   }
 
@@ -240,17 +383,14 @@ export class AdminLiveEditorComponent implements OnInit {
     const element = this.querySelectorSafely(doc, this.selected.selector);
     if (!element) return;
 
-    if (this.selected.type === 'image' && this.isImageElement(element) && isLiveEditImageSource(this.selected.value)) {
+    if (
+      this.selected.type === 'image' &&
+      this.isImageElement(element) &&
+      isLiveEditImageSource(this.selected.value)
+    ) {
       element.setAttribute('src', this.selected.value);
     } else if (this.selected.type === 'text' && isLiveEditTextTarget(element)) {
       element.textContent = this.selected.value;
-    }
-  }
-
-  private reloadFrame(): void {
-    const frame = this.previewFrame?.nativeElement;
-    if (frame) {
-      frame.src = this.previewUrl;
     }
   }
 
@@ -260,8 +400,19 @@ export class AdminLiveEditorComponent implements OnInit {
     const style = doc.createElement('style');
     style.id = 'zytonaa-live-editor-style';
     style.textContent = `
-      img:hover, h1:hover, h2:hover, h3:hover, h4:hover, h5:hover, h6:hover,
-      p:hover, span:hover, a:hover, button:hover, li:hover, label:hover {
+      html.zytonaa-live-select-active img:hover,
+      html.zytonaa-live-select-active h1:hover,
+      html.zytonaa-live-select-active h2:hover,
+      html.zytonaa-live-select-active h3:hover,
+      html.zytonaa-live-select-active h4:hover,
+      html.zytonaa-live-select-active h5:hover,
+      html.zytonaa-live-select-active h6:hover,
+      html.zytonaa-live-select-active p:hover,
+      html.zytonaa-live-select-active span:hover,
+      html.zytonaa-live-select-active a:hover,
+      html.zytonaa-live-select-active button:hover,
+      html.zytonaa-live-select-active li:hover,
+      html.zytonaa-live-select-active label:hover {
         outline: 2px solid #f8a116 !important;
         outline-offset: 3px !important;
         cursor: pointer !important;

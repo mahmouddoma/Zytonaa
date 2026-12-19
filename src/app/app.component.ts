@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { LanguageService } from './shared/services/language/language.service';
 import { AuthService } from './shared/services/auth/auth.service';
 import { ThemeService } from './shared/services/theme/theme.service';
+import { ToastService } from './shared/services/toast/toast.service';
 
 @Component({
   selector: 'app-root',
@@ -17,6 +18,7 @@ export class AppComponent {
   constructor(
     public auth: AuthService,
     public language: LanguageService,
+    public toast: ToastService,
     private themeService: ThemeService,
     private languageService: LanguageService,
   ) {}

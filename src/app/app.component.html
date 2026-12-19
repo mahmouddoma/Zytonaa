@@ -5,3 +5,11 @@
   </div>
 }
 <router-outlet></router-outlet>
+<div class="toast-stack" aria-live="polite" aria-relevant="additions">
+  @for (item of toast.items(); track item.id) {
+    <div class="app-toast" [class.toast-error]="item.kind === 'error'" [attr.role]="item.kind === 'error' ? 'alert' : 'status'">
+      <span>{{ item.message }}</span>
+      <button type="button" (click)="toast.dismiss(item.id)" [attr.aria-label]="language.language === 'ar' ? 'إغلاق' : 'Dismiss'">×</button>
+    </div>
+  }
+</div>

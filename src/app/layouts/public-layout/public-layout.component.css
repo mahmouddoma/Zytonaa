@@ -181,13 +181,14 @@
 }
 
 :host-context(body.theme-light) .social-toggle-btn {
-  background: #ffffff;
+  background: #f8faf8;
   color: var(--zy-heading);
-  border: 1px solid var(--zy-border);
+  border: 1px solid rgba(16, 38, 28, 0.16);
 }
 
 :host-context(body.theme-light) .social-toggle-btn:hover {
   background: var(--zy-primary);
+  border-color: var(--zy-primary);
   color: #ffffff;
 }
 

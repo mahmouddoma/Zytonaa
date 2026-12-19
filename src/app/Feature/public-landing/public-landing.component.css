@@ -9,7 +9,7 @@
   position: relative;
   width: 100%;
   min-width: 0;
-  scroll-margin-top: calc(var(--public-nav-offset, 80px) + 8px);
+  scroll-margin-top: calc(var(--public-nav-offset, 80px) + 20px);
 }
 
 .landing-section--alt {

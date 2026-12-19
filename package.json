@@ -18,6 +18,7 @@
     "@angular/platform-browser": "22.3.3",
     "@angular/platform-browser-dynamic": "22.3.3",
     "@angular/router": "22.3.3",
+    "@fortawesome/fontawesome-free": "^7.3.1",
     "@types/three": "^0.187.0",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.1",

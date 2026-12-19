@@ -199,8 +199,8 @@ export class AboutComponentComponent implements OnInit, OnDestroy {
 
   get brochureArrowIcon(): string {
     return this.languageService.language === 'ar'
-      ? 'bi-arrow-up-left-circle'
-      : 'bi-arrow-up-right-circle';
+      ? 'fa-circle-arrow-left'
+      : 'fa-circle-arrow-right';
   }
 
   useFallbackLogo(event: Event): void {

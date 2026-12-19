@@ -22,7 +22,7 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   // request under credentials whose session continuity cannot be established.
   const auth = inject(AuthService);
   return next(authorizedRequest).pipe(catchError((error: HttpErrorResponse) => {
-    if (error.status === 401 && !/\/auth\/(login|change-password|change-initial-password)(?:[?#]|$)/.test(request.url)) auth.expireSession(token);
+    if (error.status === 401 && !/\/auth\/(login|change-password|change-initial-password|recover-password|request-password-recovery)(?:[?#]|$)/.test(request.url)) auth.expireSession(token);
     return throwError(() => error);
   }));
 };

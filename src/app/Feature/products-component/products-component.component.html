@@ -1,6 +1,6 @@
-<div class="container container-narrow products-section py-5 px-3 px-sm-4">
-  <header class="text-center mb-5 gsap-reveal">
-    <h2 class="section-title">{{ 'productsTitle' | tr }}</h2>
+<div class="container container-narrow products-section py-5 px-3 px-sm-4" aria-labelledby="products-heading">
+  <header class="text-center mb-4 mb-md-5 gsap-reveal">
+    <h2 id="products-heading" class="section-title">{{ 'productsTitle' | tr }}</h2>
     <p class="lead-muted mb-0 section-lead">{{ 'productsSubtitle' | tr }}</p>
   </header>
 
@@ -14,7 +14,7 @@
 
   @if (!loading && loadError) {
     <div class="state-card" role="alert">
-      <i class="bi bi-wifi-off" aria-hidden="true"></i>
+      <i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>
       <p>{{ 'loadErrorText' | tr }}</p>
       <button type="button" class="btn btn-outline-success btn-sm" (click)="retry()">{{ 'retry' | tr }}</button>
     </div>
@@ -22,11 +22,14 @@
 
   @if (!loadError && (products.length > 0 || searchQuery)) {
     <label class="product-search">
-      <i class="bi bi-search" aria-hidden="true"></i><input type="search" [(ngModel)]="searchQuery" (ngModelChange)="onSearchChange()" [placeholder]="'productSearch' | tr" [attr.aria-label]="'productSearch' | tr">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" [(ngModel)]="searchQuery" (ngModelChange)="onSearchChange()" [placeholder]="'productSearch' | tr" [attr.aria-label]="'productSearch' | tr">
     </label>
   }
   @if (!loading && !loadError && products.length > 0 && filtered.length === 0) {
-    <p class="text-center lead-muted">{{ 'productNoResults' | tr }}</p>
+    <div class="state-card" role="status">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <p>{{ 'productNoResults' | tr }}</p>
+    </div>
   }
   @if (!loading && !loadError && filtered.length > 0) {
     <ul class="products-grid list-unstyled">
@@ -43,7 +46,7 @@
               <span class="product-desc">{{ p.desc }}</span>
               <span class="product-cta">
                 {{ 'viewDetails' | tr }}
-                <i class="bi bi-arrow-up-right-square dir-icon" aria-hidden="true"></i>
+                <i class="fa-solid fa-arrow-up-right-from-square dir-icon" aria-hidden="true"></i>
               </span>
             </span>
           </button>
@@ -54,7 +57,7 @@
 
   @if (!loading && !loadError && products.length === 0) {
     <div class="state-card">
-      <i class="bi bi-box-seam" aria-hidden="true"></i>
+      <i class="fa-solid fa-box-open" aria-hidden="true"></i>
       <p>{{ (searchQuery ? 'productNoResults' : 'productsEmpty') | tr }}</p>
     </div>
   }
@@ -77,31 +80,35 @@
         <button type="button" class="btn-close zy-modal-close" data-bs-dismiss="modal"
         [attr.aria-label]="'closeAria' | tr"></button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body p-3 p-md-4">
         @if (detailsLoading) {
           <div class="loading-state" role="status">{{ 'loading' | tr }}</div>
         }
         @if (!detailsLoading) {
-          <div class="row g-4 align-items-center">
-            <div class="col-12 col-md-6">
+          <div class="row g-3 g-md-4 align-items-center">
+            <div class="col-12 col-md-7">
               <div class="modal-img-wrapper">
                 <img [src]="$safeNavigationMigration(selectedProduct?.img)" [alt]="$safeNavigationMigration(selectedProduct?.name)"
                   class="img-fluid w-100 product-modal-img" (error)="useFallbackImage($event)">
-                </div>
-              </div>
-              <div class="col-12 col-md-6 text-center text-md-start">
-                <h4 class="text-success mb-3 fw-bold">{{ selectedProduct?.name }}</h4>
-                <p class="lead-muted mb-4 product-modal-desc">{{ selectedProduct?.desc }}</p>
               </div>
             </div>
-          }
-        </div>
-        <div class="modal-footer zy-modal-footer">
-          <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"
-            class="btn btn-success rounded-pill fw-bold w-100">
-            <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>{{ 'orderWhatsapp' | tr }}
-          </a>
-        </div>
+            <div class="col-12 col-md-5 product-modal-info">
+              <h4 class="product-modal-title mb-2 mb-md-3 fw-bold">{{ selectedProduct?.name }}</h4>
+              <p class="lead-muted mb-0 product-modal-desc">{{ selectedProduct?.desc }}</p>
+            </div>
+          </div>
+        }
+      </div>
+      <div class="modal-footer zy-modal-footer product-modal-footer">
+        <button type="button" class="btn btn-outline-secondary rounded-pill px-4 product-close-btn" data-bs-dismiss="modal">
+          {{ 'close' | tr }}
+        </button>
+        <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"
+          class="btn rounded-pill fw-bold product-wa-btn">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          <span>{{ 'orderWhatsapp' | tr }}</span>
+        </a>
+      </div>
       </div>
     </div>
   </div>

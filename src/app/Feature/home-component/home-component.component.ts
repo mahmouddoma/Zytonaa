@@ -161,6 +161,6 @@ export class HomeComponentComponent implements OnInit, OnDestroy {
   }
 
   get directionalArrowIcon(): string {
-    return this.languageService.language === 'ar' ? 'bi-arrow-left' : 'bi-arrow-right';
+    return this.languageService.language === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right';
   }
 }
